@@ -1,0 +1,17 @@
+{
+  "name": "color-gel-data-readiness",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "netlify:dev": "netlify dev",
+    "build": "echo Static app, no build step"
+  },
+  "dependencies": {
+    "@netlify/blobs": "latest",
+    "mysql2": "latest"
+  },
+  "devDependencies": {
+    "@netlify/functions": "latest",
+    "netlify-cli": "latest"
+  }
+}

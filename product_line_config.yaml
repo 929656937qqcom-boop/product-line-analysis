@@ -1,0 +1,396 @@
+# ================================================================
+# product_line_config.yaml - 品线配置（所有代码的唯一数据源）
+# ================================================================
+
+global:
+  source_tables:
+    info: "dws.dws_pro_competition_product_info_basic_df"
+    sales: "dws.dws_pro_competition_product_sales_info_basic_df"
+  source_table_aliases:
+    info: "raw_info"
+    sales: "raw_sales"
+  middle_tables:
+    product_master: "mid_product_master"
+    monthly_sales: "mid_monthly_sales"
+    monthly_summary: "mid_monthly_summary"
+  analysis_product_line: "color_gel"
+  sales_amount_field: "amount_from_by"
+  sales_revenue_field: "sales_from_by"
+  asp_field: "asp_from_by"
+  price_field: "price_from_by_p"
+  price_range_field: "price_from_by_range"
+  country_filter: "US"
+  batch_size: 50000
+  bt_brands:
+    - "beetles gel polish"
+    - "btartbox"
+    - "btartboxnails"
+  brand_repair:
+    enabled: true
+    only_when_brand_missing: true
+    raw_brand_field: "brand_raw"
+    rules:
+      - brand: "OPI"
+        title_prefixes:
+          - "OPI "
+          - "OPI-"
+          - "OPI GelColor"
+      - brand: "Canni"
+        title_prefixes:
+          - "CANNI "
+          - "CANNI-"
+      - brand: "Makartt"
+        title_prefixes:
+          - "Makartt "
+          - "Makartt-"
+      - brand: "Gaoy"
+        title_prefixes:
+          - "GAOY "
+          - "GAOY-"
+      - brand: "Jodsone"
+        title_prefixes:
+          - "JODSONE "
+          - "JODSONE-"
+      - brand: "Vanreesa"
+        title_prefixes:
+          - "VANREESA "
+          - "VANREESA-"
+      - brand: "Modelones"
+        title_prefixes:
+          - "Modelones "
+          - "Modelones-"
+      - brand: "Born Pretty"
+        title_prefixes:
+          - "Born Pretty "
+          - "BornPretty "
+      - brand: "Rarjsm"
+        title_prefixes:
+          - "RARJSM "
+          - "Rarjsm "
+      - brand: "SUNUV"
+        title_prefixes:
+          - "SUNUV "
+      - brand: "LKE"
+        title_prefixes:
+          - "LKE "
+        title_contains:
+          - " LKE "
+          - ", LKE "
+      - brand: "LadyMisty"
+        title_prefixes:
+          - "LadyMisty "
+      - brand: "MelodySusie"
+        title_prefixes:
+          - "MelodySusie "
+      - brand: "Gugusure"
+        title_prefixes:
+          - "Gugusure "
+      - brand: "AORAEM"
+        title_prefixes:
+          - "AORAEM "
+      - brand: "HUITINE"
+        title_prefixes:
+          - "HUITINE "
+        title_contains:
+          - " HUITINE "
+          - ", HUITINE "
+      - brand: "Wisdompark"
+        title_prefixes:
+          - "Wisdompark "
+      - brand: "Kepma"
+        title_prefixes:
+          - "Kepma "
+      - brand: "Lavinda"
+        title_prefixes:
+          - "Lavinda "
+        title_contains:
+          - " Lavinda "
+          - ", Lavinda "
+      - brand: "mlogiroa"
+        title_prefixes:
+          - "mlogiroa "
+  core_fields:
+    s_date: "s_date"
+    asin: "asin"
+    source_date: "source_date"
+    country_code: "country_code"
+    brand: "brand"
+    title: "title"
+    image_url: "image_url"
+  derived_fields:
+    is_bt: "is_bt"
+    product_url: "product_url"
+    price_range_clean: "price_range_clean"
+    price_range_raw: "price_range_raw"
+    amount: "amount"
+    sales: "sales"
+    asp: "asp"
+    price: "price"
+  summary_labels:
+    total_dimension: "_total"
+    total_value: "_all"
+    cross_product_line: "_cross_pl"
+  common_dimensions:
+    - name: "brand"
+      display: "品牌"
+      source_field: "brand"
+      source_table: "sales"
+
+# ================================================================
+# 品线定义：每个品线只需填 name + source_date_filter + dimensions
+# ================================================================
+
+product_lines:
+
+  # ------------ 彩胶（首个落地品线）------------
+  - name: "color_gel"
+    source_date_filter: "彩胶"
+    display_name: "彩胶 Color Gel"
+    enabled: true
+    dimensions:
+      - name: "gel_type"
+        display: "胶体大类"
+        source_field: "color_gel_category_old"
+        source_table: "info"
+      - name: "gel_subtype"
+        display: "胶体细分"
+        source_field: "color_gel_category_class"
+        source_table: "info"
+      - name: "color_family"
+        display: "颜色族"
+        source_field: "color_gel_color"
+        source_table: "info"
+      - name: "color_count"
+        display: "颜色支数"
+        source_field: "color_gel_quantity"
+        source_table: "info"
+      - name: "hema_free"
+        display: "HEMA Free"
+        source_field: "color_gel_is_hema_free"
+        source_table: "info"
+      - name: "one_color_print"
+        display: "一色一印"
+        source_field: "color_gel_one_color_one_impression"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 穿戴甲（预定义，暂不启用）------------
+  - name: "press_on_nails"
+    source_date_filter: "穿戴甲"
+    display_name: "穿戴甲 Press-On Nails"
+    enabled: false
+    dimensions:
+      - name: "product_tier"
+        display: "二级品线"
+        source_field: "press_on_nails_product_tier"
+        source_table: "info"
+      - name: "nail_length"
+        display: "长度"
+        source_field: "press_on_nails_nail_length"
+        source_table: "info"
+      - name: "nail_shape"
+        display: "甲型"
+        source_field: "press_on_nails_nail_shape"
+        source_table: "info"
+      - name: "design_theme"
+        display: "款式主题"
+        source_field: "press_on_nails_design_theme"
+        source_table: "info"
+      - name: "target_age"
+        display: "目标人群"
+        source_field: "press_on_nails_target_age_group"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 假睫毛（预定义，暂不启用）------------
+  - name: "eyelashes"
+    source_date_filter: "假睫毛"
+    display_name: "假睫毛 Eyelashes"
+    enabled: false
+    dimensions:
+      - name: "style"
+        display: "款式"
+        source_field: "eyelashes_style"
+        source_table: "info"
+      - name: "sub_category"
+        display: "二级品线"
+        source_field: "eyelashes_sub_category"
+        source_table: "info"
+      - name: "lash_length"
+        display: "睫毛长度"
+        source_field: "eyelashes_lash_length"
+        source_table: "info"
+      - name: "curl_degree"
+        display: "卷翘度"
+        source_field: "eyelashes_curl_degree"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 指甲油（预定义，暂不启用）------------
+  - name: "nail_polish"
+    source_date_filter: "指甲油"
+    display_name: "指甲油 Nail Polish"
+    enabled: false
+    dimensions:
+      - name: "main_line"
+        display: "一级品线"
+        source_field: "nail_polish_main_line"
+        source_table: "info"
+      - name: "sub_line"
+        display: "二级品线"
+        source_field: "nail_polish_sub_line"
+        source_table: "info"
+      - name: "formula_type"
+        display: "胶体属性"
+        source_field: "nail_polish_formula_type"
+        source_table: "info"
+      - name: "color_collection"
+        display: "颜色色系"
+        source_field: "nail_polish_color_collection"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 功能胶（预定义，暂不启用）------------
+  - name: "utility_gel"
+    source_date_filter: "功能胶"
+    display_name: "功能胶 Utility Gel"
+    enabled: false
+    dimensions:
+      - name: "function_set"
+        display: "功能胶类型"
+        source_field: "utility_gel_consistency"
+        source_table: "info"
+      - name: "hema_free"
+        display: "HEMA Free"
+        source_field: "utility_is_hema_free"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 假指甲（预定义，暂不启用）------------
+  - name: "false_nails"
+    source_date_filter: "假指甲"
+    display_name: "假指甲 False Nails"
+    enabled: false
+    dimensions:
+      - name: "application_type"
+        display: "全贴/半贴"
+        source_field: "false_nail_application_type"
+        source_table: "info"
+      - name: "pieces"
+        display: "数量"
+        source_field: "false_nail_pieces"
+        source_table: "info"
+      - name: "nail_form"
+        display: "甲型"
+        source_field: "false_nail_form"
+        source_table: "info"
+      - name: "process"
+        display: "工艺"
+        source_field: "false_nail_process"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 构建胶 ------------
+  - name: "builder_gel"
+    source_date_filter: "构建胶"
+    display_name: "构建胶 Builder Gel"
+    enabled: false
+    dimensions:
+      - name: "sub_category"
+        display: "二级品线"
+        source_field: "builder_gel_sub_category"
+        source_table: "info"
+      - name: "size_form"
+        display: "支数形态"
+        source_field: "builder_gel_size_and_form"
+        source_table: "info"
+      - name: "color_options"
+        display: "色系"
+        source_field: "builder_gel_color_options"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 美甲灯 ------------
+  - name: "nail_lamp"
+    source_date_filter: "美甲灯"
+    display_name: "美甲灯 Nail Lamp"
+    enabled: false
+    dimensions:
+      - name: "lamp_type"
+        display: "形态"
+        source_field: "nail_lamp_type"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 美甲笔 ------------
+  - name: "nail_brush"
+    source_date_filter: "美甲笔"
+    display_name: "美甲笔 Nail Brush"
+    enabled: false
+    dimensions:
+      - name: "piece_count"
+        display: "支数"
+        source_field: "nail_brush_piece_count"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 魔镜粉 ------------
+  - name: "mirror_powder"
+    source_date_filter: "魔镜粉"
+    display_name: "魔镜粉 Mirror Powder"
+    enabled: false
+    dimensions:
+      - name: "color"
+        display: "颜色"
+        source_field: "mirror_powder_color"
+        source_table: "info"
+      - name: "texture"
+        display: "质地"
+        source_field: "mirror_powder_texture"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"
+
+  # ------------ 拉线胶 ------------
+  - name: "line_drawing_gel"
+    source_date_filter: "拉线胶"
+    display_name: "拉线胶 Line Drawing Gel"
+    enabled: false
+    dimensions:
+      - name: "product_form"
+        display: "产品形态"
+        source_field: "line_drawing_gel_product_form"
+        source_table: "info"
+      - name: "price_range"
+        display: "价格段"
+        source_field: "price_range_clean"
+        source_table: "sales"

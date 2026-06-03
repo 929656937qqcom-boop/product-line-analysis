@@ -1,0 +1,23 @@
+﻿项目,数值
+报告月,2026-04
+范围,US_ALL_CHANNELS
+销售数量 sales_volume,270015.00
+售后数量 after_quantity,9680.00
+净销售出库数量,260335.00
+4月日均库存数量,1643282.73
+月周转次数（数量口径）,0.1584
+库存周转/年（数量口径）,1.9011
+年化周转天数（数量口径）,192.0
+月度周转天数（数量口径）,192.0
+计算口径,净销售出库数量 / 4月日均库存数量；库存周转/年 = 月周转次数 * 12
+库存数量字段,actual_inventory_qty + fba_available_inventory + check_total_onway_qty + overseas_inventory_qty + awd_available_qty + awd_to_fba_onway_qty
+快照范围,2026-04-01 23:28:23 ~ 2026-04-30 23:28:55
+快照天数,30
+
+库存子项（日均）,数量
+国内库存 actual_inventory_qty,389856.33
+FBA可用库存 fba_available_inventory,720602.27
+总在途 check_total_onway_qty,392435.50
+海外仓库存 overseas_inventory_qty,11186.43
+AWD可用量 awd_available_qty,102387.13
+AWD转FBA在途 awd_to_fba_onway_qty,26815.07

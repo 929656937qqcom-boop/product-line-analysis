@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BSR/NR 新品数据验收</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #69758a;
+      --border: #d9e0ea;
+      --line: #edf1f6;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --yellow: #a16207;
+      --yellow-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --ink-soft: #334155;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 18px 24px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 920px;
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+    }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .section-body {
+      padding: 14px 16px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(240px, 1.1fr) minmax(240px, 1.1fr) 160px auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    input[type="file"],
+    input[type="month"],
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      padding: 7px 9px;
+      font-size: 14px;
+    }
+
+    input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 0 6px 0 0;
+      vertical-align: -2px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      height: 36px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button.secondary {
+      color: var(--accent);
+      background: #fff;
+      border-color: #bfdbfe;
+    }
+
+    button.ghost {
+      color: var(--ink-soft);
+      background: #fff;
+      border-color: var(--border);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill.good { color: var(--green); background: var(--green-soft); border-color: #bbf7d0; }
+    .pill.warn { color: var(--yellow); background: var(--yellow-soft); border-color: #fde68a; }
+    .pill.bad { color: var(--red); background: var(--red-soft); border-color: #fecaca; }
+    .pill.info { color: #1d4ed8; background: var(--accent-soft); border-color: #bfdbfe; }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      min-height: 84px;
+    }
+
+    .card .label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .card .value {
+      font-size: 22px;
+      font-weight: 750;
+      line-height: 1.1;
+    }
+
+    .card .sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .card.good { border-color: #bbf7d0; background: #f0fdf4; }
+    .card.warn { border-color: #fde68a; background: #fffbeb; }
+    .card.bad { border-color: #fecaca; background: #fef2f2; }
+
+    .mapping-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .mapping-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .mapping-box h3 {
+      margin: 0;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .mapping-list {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0;
+    }
+
+    .mapping-list div {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mapping-list div:nth-child(odd) {
+      color: var(--muted);
+      background: #fbfdff;
+      font-weight: 600;
+    }
+
+    .mapping-list div:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) 150px 170px repeat(3, auto);
+      gap: 10px;
+      align-items: end;
+    }
+
+    .check-inline {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      color: var(--ink-soft);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-height: 520px;
+      background: #fff;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 1120px;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #f8fbff;
+    }
+
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+    }
+
+    .truncate {
+      max-width: 360px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty {
+      padding: 22px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .issue-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .issue {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .issue strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .issue p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0 2px;
+    }
+
+    @media (max-width: 1100px) {
+      .controls,
+      .toolbar,
+      .grid-cards,
+      .mapping-grid,
+      .issue-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      header { padding: 16px; }
+      main { padding: 12px; }
+      .controls,
+      .toolbar,
+      .grid-cards,
+      .mapping-grid,
+      .issue-list {
+        grid-template-columns: 1fr;
+      }
+      .section-head {
+        display: block;
+      }
+      .button-row {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BSR/NR 新品数据验收</h1>
+    <p>直接读取 Doris 只读库中的 BSR/NR 榜单和 Product Detail，按目标月检查 `asin + crawl_time` 严格关联、字段完整性、重复键、异常时间和新品候选。</p>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>数据库读取</h2>
+          <p>页面通过后端只读 API 查询 Doris。请用 Netlify dev 或已部署站点打开，不要用 file:// 直接打开。</p>
+        </div>
+        <div class="button-row">
+          <button class="secondary" id="loadSampleBtn" type="button">加载示例数据</button>
+          <button id="analyzeBtn" type="button">从可读数据库加载</button>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="controls">
+          <div>
+            <label>BSR/NR 源表</label>
+            <input type="text" value="ods.ods_amazon_hour_bsr_nr_list_di" disabled>
+            <div class="hint">如线上表名不同，在环境变量 BSR_NR_LIST_TABLE 中覆盖。</div>
+          </div>
+          <div>
+            <label>Product Detail 源表</label>
+            <input type="text" value="ods.ods_amazon_hour_product_detail_di" disabled>
+            <div class="hint">如线上表名不同，在环境变量 BSR_NR_DETAIL_TABLE 中覆盖。</div>
+          </div>
+          <div>
+            <label for="targetMonth">目标月份</label>
+            <input id="targetMonth" type="month">
+            <div class="hint">默认取 t-1 月。</div>
+          </div>
+          <div>
+            <label for="rowLimit">明细样本上限</label>
+            <input id="rowLimit" type="number" min="100" max="10000" step="100" value="3000">
+            <div class="hint">汇总指标查全量；明细表只拉样本。</div>
+          </div>
+          <div class="button-row">
+            <button class="ghost" id="clearBtn" type="button">清空</button>
+          </div>
+        </div>
+        <div class="status-line" id="inputStatus">
+          <span class="pill info">等待读取数据库</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>总览</h2>
+          <p id="overviewNote">目标月数据生成后会显示验收状态。</p>
+        </div>
+        <div class="button-row">
+          <button class="secondary" id="downloadJoinedBtn" type="button" disabled>下载关联结果 CSV</button>
+          <button class="secondary" id="downloadCandidatesBtn" type="button" disabled>下载新品候选 CSV</button>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="grid-cards" id="overviewCards"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>字段映射</h2>
+          <p>自动识别字段名。红色缺失项需要回到导出 SQL 修正字段。</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="mapping-grid" id="mappingPanel"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>异常与验收提示</h2>
+          <p>严格关联命中率低时，优先检查两表 crawl_time 是否为同一抓取批次。</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="issue-list" id="issuePanel"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>明细查询</h2>
+          <p>展示目标月 BSR/NR 榜单行与详情表的严格关联结果，默认最多渲染前 500 行。</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="toolbar">
+          <div>
+            <label for="searchInput">ASIN / 标题 / 品牌</label>
+            <input id="searchInput" type="text" placeholder="输入关键词过滤">
+          </div>
+          <div>
+            <label for="typeFilter">榜单类型</label>
+            <select id="typeFilter">
+              <option value="all">全部</option>
+              <option value="NR">NR</option>
+              <option value="BSR">BSR</option>
+              <option value="OTHER">其他/未识别</option>
+            </select>
+          </div>
+          <div>
+            <label for="tagFilter">新品标签</label>
+            <select id="tagFilter">
+              <option value="all">全部</option>
+              <option value="new_in_month">new_in_month</option>
+              <option value="nr_signal">nr_signal</option>
+              <option value="not_new">not_new</option>
+            </select>
+          </div>
+          <label class="check-inline"><input id="missOnly" type="checkbox">只看未命中</label>
+          <label class="check-inline"><input id="dupOnly" type="checkbox">只看重复键</label>
+          <label class="check-inline"><input id="invalidOnly" type="checkbox">只看异常时间</label>
+        </div>
+        <div class="hint" id="detailCount"></div>
+        <div class="table-wrap" id="detailTable"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>新品候选</h2>
+          <p>按 ASIN 聚合目标月榜单信号。`new_in_month` 来自详情表上架日期；`nr_signal` 是缺少上架日期但进入 NR 的候选。</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="table-wrap" id="candidateTable"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">口径：时间过滤为目标月月初含起点、下月月初不含终点；关联键为 trim(asin).toUpperCase() + "|" + normalized crawl_time。</div>
+  </main>
+
+  <!-- checker-script-start -->
+  <script>
+  (function () {
+    "use strict";
+
+    const REQUIRED = {
+      list: ["asin", "crawlTime"],
+      detail: ["asin", "crawlTime"]
+    };
+
+    const FIELD_CANDIDATES = {
+      list: {
+        asin: ["asin", "ASIN", "child_asin", "childAsin"],
+        crawlTime: ["crawl_time", "crawlTime", "crawltime", "snapshot_time", "capture_time", "spider_time"],
+        listType: ["list_type", "type", "rank_type", "ranking_type", "rankType", "榜单类型"],
+        rank: ["rank", "ranking", "rank_no", "rank_num", "position", "bsr_rank", "nr_rank"],
+        category: ["category", "category_name", "node_name", "rank_category", "类目"]
+      },
+      detail: {
+        asin: ["asin", "ASIN", "child_asin", "childAsin"],
+        crawlTime: ["crawl_time", "crawlTime", "crawltime", "snapshot_time", "capture_time", "spider_time"],
+        title: ["title", "product_title", "item_title", "name", "product_name"],
+        brand: ["brand", "brand_name", "store_brand"],
+        price: ["price", "sell_price", "current_price", "final_price"],
+        rating: ["rating", "star", "stars", "review_rating"],
+        reviewCount: ["review_count", "reviews", "ratings_total", "comment_count"],
+        firstAvailable: ["date_first_available", "first_available", "listing_date", "available_date", "first_online_date", "launch_date"]
+      }
+    };
+
+    const state = {
+      listData: null,
+      detailData: null,
+      results: null
+    };
+
+    function normalizeHeader(value) {
+      return String(value || "")
+        .replace(/^\uFEFF/, "")
+        .trim();
+    }
+
+    function compactHeader(value) {
+      return normalizeHeader(value)
+        .toLowerCase()
+        .replace(/[\s_\-./()（）[\]【】]/g, "");
+    }
+
+    function parseCsv(text) {
+      const input = String(text || "").replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < input.length; i += 1) {
+        const char = input[i];
+        const next = input[i + 1];
+
+        if (inQuotes) {
+          if (char === '"' && next === '"') {
+            field += '"';
+            i += 1;
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            field += char;
+          }
+          continue;
+        }
+
+        if (char === '"') {
+          inQuotes = true;
+        } else if (char === ",") {
+          row.push(field);
+          field = "";
+        } else if (char === "\n") {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else if (char === "\r") {
+          if (next === "\n") {
+            continue;
+          }
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += char;
+        }
+      }
+
+      row.push(field);
+      rows.push(row);
+
+      while (rows.length && rows[rows.length - 1].every((cell) => String(cell || "").trim() === "")) {
+        rows.pop();
+      }
+
+      if (!rows.length) {
+        return { headers: [], rows: [], rawRowCount: 0 };
+      }
+
+      const headers = rows[0].map(normalizeHeader);
+      const dataRows = rows.slice(1)
+        .filter((cells) => cells.some((cell) => String(cell || "").trim() !== ""))
+        .map((cells) => {
+          const obj = {};
+          headers.forEach((header, index) => {
+            obj[header] = cells[index] == null ? "" : String(cells[index]).trim();
+          });
+          return obj;
+        });
+
+      return { headers, rows: dataRows, rawRowCount: rows.length - 1 };
+    }
+
+    function autoMapFields(headers, kind) {
+      const normalized = new Map();
+      headers.forEach((header) => normalized.set(compactHeader(header), header));
+      const mapping = {};
+      const candidates = FIELD_CANDIDATES[kind];
+      Object.keys(candidates).forEach((fieldKey) => {
+        const found = candidates[fieldKey].find((candidate) => normalized.has(compactHeader(candidate)));
+        mapping[fieldKey] = found ? normalized.get(compactHeader(found)) : "";
+      });
+      return mapping;
+    }
+
+    function normalizeAsin(value) {
+      return String(value || "").trim().toUpperCase();
+    }
+
+    function pad2(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function normalizeCrawlTime(value) {
+      const raw = String(value || "").trim();
+      if (!raw) return "";
+
+      const match = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2})(?::(\d{1,2}))?(?::(\d{1,2}))?)?/);
+      if (match) {
+        const y = match[1];
+        const m = pad2(match[2]);
+        const d = pad2(match[3]);
+        const h = pad2(match[4] || "0");
+        const min = pad2(match[5] || "0");
+        const s = pad2(match[6] || "0");
+        return `${y}-${m}-${d} ${h}:${min}:${s}`;
+      }
+
+      const parsed = new Date(raw);
+      if (!Number.isNaN(parsed.getTime())) {
+        return `${parsed.getFullYear()}-${pad2(parsed.getMonth() + 1)}-${pad2(parsed.getDate())} ${pad2(parsed.getHours())}:${pad2(parsed.getMinutes())}:${pad2(parsed.getSeconds())}`;
+      }
+
+      return "";
+    }
+
+    function normalizeDateOnly(value) {
+      const raw = String(value || "").trim();
+      if (!raw) return "";
+      const match = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (match) {
+        return `${match[1]}-${pad2(match[2])}-${pad2(match[3])}`;
+      }
+      const parsed = new Date(raw);
+      if (!Number.isNaN(parsed.getTime())) {
+        return `${parsed.getFullYear()}-${pad2(parsed.getMonth() + 1)}-${pad2(parsed.getDate())}`;
+      }
+      return "";
+    }
+
+    function defaultTargetMonth(date) {
+      const d = date || new Date();
+      const year = d.getFullYear();
+      const month = d.getMonth();
+      const target = new Date(year, month - 1, 1);
+      return `${target.getFullYear()}-${pad2(target.getMonth() + 1)}`;
+    }
+
+    function getMonthRange(monthText) {
+      const match = String(monthText || "").match(/^(\d{4})-(\d{2})$/);
+      if (!match) return null;
+      const year = Number(match[1]);
+      const monthIndex = Number(match[2]) - 1;
+      const start = new Date(year, monthIndex, 1);
+      const end = new Date(year, monthIndex + 1, 1);
+      return {
+        startText: `${start.getFullYear()}-${pad2(start.getMonth() + 1)}-01 00:00:00`,
+        endText: `${end.getFullYear()}-${pad2(end.getMonth() + 1)}-01 00:00:00`,
+        startDate: start,
+        endDate: end
+      };
+    }
+
+    function isInMonth(normalizedDateTime, monthText) {
+      const range = getMonthRange(monthText);
+      return Boolean(range && normalizedDateTime >= range.startText && normalizedDateTime < range.endText);
+    }
+
+    function isDateOnlyInMonth(dateText, monthText) {
+      const range = getMonthRange(monthText);
+      if (!range || !dateText) return false;
+      const value = `${dateText} 00:00:00`;
+      return value >= range.startText && value < range.endText;
+    }
+
+    function makeKey(asin, crawlTime) {
+      const a = normalizeAsin(asin);
+      const t = normalizeCrawlTime(crawlTime);
+      return a && t ? `${a}|${t}` : "";
+    }
+
+    function listType(value) {
+      const raw = String(value || "").trim().toUpperCase();
+      if (raw.includes("NEW") || raw === "NR" || raw.includes("NEWRELEASE")) return "NR";
+      if (raw.includes("BEST") || raw === "BSR" || raw.includes("SELLER")) return "BSR";
+      return raw || "OTHER";
+    }
+
+    function numericRank(value) {
+      const n = Number(String(value || "").replace(/[^\d.]/g, ""));
+      return Number.isFinite(n) && n > 0 ? n : null;
+    }
+
+    function indexRows(rows, mapping, monthText) {
+      const byKey = new Map();
+      const duplicateKeys = new Set();
+      const invalidTimes = [];
+      const monthRows = [];
+
+      rows.forEach((row, index) => {
+        const asin = normalizeAsin(row[mapping.asin]);
+        const crawlTime = normalizeCrawlTime(row[mapping.crawlTime]);
+        if (!asin || !crawlTime) {
+          invalidTimes.push({ index: index + 2, asin, raw: row[mapping.crawlTime] || "" });
+          return;
+        }
+        if (!isInMonth(crawlTime, monthText)) return;
+
+        const key = `${asin}|${crawlTime}`;
+        const item = { row, index: index + 2, asin, crawlTime, key };
+        monthRows.push(item);
+
+        if (byKey.has(key)) duplicateKeys.add(key);
+        const bucket = byKey.get(key) || [];
+        bucket.push(item);
+        byKey.set(key, bucket);
+      });
+
+      return { byKey, duplicateKeys, invalidTimes, monthRows };
+    }
+
+    function buildValidation(listCsv, detailCsv, targetMonth) {
+      const listParse = typeof listCsv === "string" ? parseCsv(listCsv) : listCsv;
+      const detailParse = typeof detailCsv === "string" ? parseCsv(detailCsv) : detailCsv;
+      const listMapping = autoMapFields(listParse.headers, "list");
+      const detailMapping = autoMapFields(detailParse.headers, "detail");
+      const missingList = REQUIRED.list.filter((field) => !listMapping[field]);
+      const missingDetail = REQUIRED.detail.filter((field) => !detailMapping[field]);
+      const range = getMonthRange(targetMonth);
+
+      if (!range) {
+        return {
+          ok: false,
+          error: "目标月份格式必须是 YYYY-MM。",
+          listParse,
+          detailParse,
+          listMapping,
+          detailMapping,
+          missingList,
+          missingDetail
+        };
+      }
+
+      if (missingList.length || missingDetail.length) {
+        return {
+          ok: false,
+          error: "缺少必须字段。",
+          listParse,
+          detailParse,
+          listMapping,
+          detailMapping,
+          missingList,
+          missingDetail,
+          stats: emptyStats()
+        };
+      }
+
+      const listIndex = indexRows(listParse.rows, listMapping, targetMonth);
+      const detailIndex = indexRows(detailParse.rows, detailMapping, targetMonth);
+      const summaries = new Map();
+      let hitRows = 0;
+      let missedRows = 0;
+
+      const joinedRows = listIndex.monthRows.map((item) => {
+        const detailMatches = detailIndex.byKey.get(item.key) || [];
+        const detail = detailMatches[0] ? detailMatches[0].row : null;
+        const type = listType(item.row[listMapping.listType]);
+        const rank = numericRank(item.row[listMapping.rank]);
+        const firstAvailable = detail ? normalizeDateOnly(detail[detailMapping.firstAvailable]) : "";
+        const hit = Boolean(detail);
+        if (hit) hitRows += 1;
+        else missedRows += 1;
+
+        const summary = summaries.get(item.asin) || {
+          asin: item.asin,
+          in_nr: 0,
+          in_bsr: 0,
+          best_nr_rank: null,
+          best_bsr_rank: null,
+          activeDays: new Set(),
+          first_crawl_time: item.crawlTime,
+          latest_crawl_time: item.crawlTime,
+          title: "",
+          brand: "",
+          price: "",
+          rating: "",
+          review_count: "",
+          date_first_available: "",
+          detail_hit_rows: 0,
+          list_rows: 0
+        };
+
+        summary.list_rows += 1;
+        summary.activeDays.add(item.crawlTime.slice(0, 10));
+        if (item.crawlTime < summary.first_crawl_time) summary.first_crawl_time = item.crawlTime;
+        if (item.crawlTime > summary.latest_crawl_time) summary.latest_crawl_time = item.crawlTime;
+        if (type === "NR") {
+          summary.in_nr = 1;
+          if (rank != null && (summary.best_nr_rank == null || rank < summary.best_nr_rank)) summary.best_nr_rank = rank;
+        }
+        if (type === "BSR") {
+          summary.in_bsr = 1;
+          if (rank != null && (summary.best_bsr_rank == null || rank < summary.best_bsr_rank)) summary.best_bsr_rank = rank;
+        }
+        if (detail) {
+          summary.detail_hit_rows += 1;
+          if (!summary.title && detailMapping.title) summary.title = detail[detailMapping.title] || "";
+          if (!summary.brand && detailMapping.brand) summary.brand = detail[detailMapping.brand] || "";
+          if (!summary.price && detailMapping.price) summary.price = detail[detailMapping.price] || "";
+          if (!summary.rating && detailMapping.rating) summary.rating = detail[detailMapping.rating] || "";
+          if (!summary.review_count && detailMapping.reviewCount) summary.review_count = detail[detailMapping.reviewCount] || "";
+          if (!summary.date_first_available && firstAvailable) summary.date_first_available = firstAvailable;
+        }
+        summaries.set(item.asin, summary);
+
+        return {
+          asin: item.asin,
+          crawl_time: item.crawlTime,
+          list_type: type,
+          rank: rank,
+          category: listMapping.category ? item.row[listMapping.category] || "" : "",
+          detail_hit: hit ? 1 : 0,
+          duplicate_key: (listIndex.duplicateKeys.has(item.key) || detailIndex.duplicateKeys.has(item.key)) ? 1 : 0,
+          invalid_time: 0,
+          title: detail && detailMapping.title ? detail[detailMapping.title] || "" : "",
+          brand: detail && detailMapping.brand ? detail[detailMapping.brand] || "" : "",
+          price: detail && detailMapping.price ? detail[detailMapping.price] || "" : "",
+          rating: detail && detailMapping.rating ? detail[detailMapping.rating] || "" : "",
+          review_count: detail && detailMapping.reviewCount ? detail[detailMapping.reviewCount] || "" : "",
+          date_first_available: firstAvailable,
+          market_new_tag: firstAvailable && isDateOnlyInMonth(firstAvailable, targetMonth) ? "new_in_month" : "",
+          key: item.key,
+          source_row: item.index
+        };
+      });
+
+      const candidateRows = Array.from(summaries.values()).map((summary) => {
+        let tag = "not_new";
+        if (summary.date_first_available && isDateOnlyInMonth(summary.date_first_available, targetMonth)) {
+          tag = "new_in_month";
+        } else if (!summary.date_first_available && summary.in_nr === 1) {
+          tag = "nr_signal";
+        }
+        return {
+          asin: summary.asin,
+          s_date: targetMonth,
+          in_nr: summary.in_nr,
+          in_bsr: summary.in_bsr,
+          best_nr_rank: summary.best_nr_rank,
+          best_bsr_rank: summary.best_bsr_rank,
+          active_days: summary.activeDays.size,
+          first_crawl_time: summary.first_crawl_time,
+          latest_crawl_time: summary.latest_crawl_time,
+          detail_hit_rows: summary.detail_hit_rows,
+          list_rows: summary.list_rows,
+          date_first_available: summary.date_first_available,
+          market_new_tag: tag,
+          title: summary.title,
+          brand: summary.brand,
+          price: summary.price,
+          rating: summary.rating,
+          review_count: summary.review_count
+        };
+      }).sort((a, b) => {
+        const order = { new_in_month: 0, nr_signal: 1, not_new: 2 };
+        return order[a.market_new_tag] - order[b.market_new_tag] || (a.best_nr_rank || 999999) - (b.best_nr_rank || 999999) || a.asin.localeCompare(b.asin);
+      });
+
+      const tagByAsin = new Map(candidateRows.map((row) => [row.asin, row.market_new_tag]));
+      joinedRows.forEach((row) => {
+        row.market_new_tag = row.market_new_tag || tagByAsin.get(row.asin) || "not_new";
+      });
+
+      const nrAsins = candidateRows.filter((row) => row.in_nr).length;
+      const bsrAsins = candidateRows.filter((row) => row.in_bsr).length;
+      const duplicateKeyCount = listIndex.duplicateKeys.size + detailIndex.duplicateKeys.size;
+      const detailHitRate = listIndex.monthRows.length ? hitRows * 100 / listIndex.monthRows.length : 0;
+      const stats = {
+        targetMonth,
+        rangeStart: range.startText,
+        rangeEnd: range.endText,
+        listRows: listIndex.monthRows.length,
+        detailRows: detailIndex.monthRows.length,
+        asinCount: candidateRows.length,
+        nrAsins,
+        bsrAsins,
+        hitRows,
+        missedRows,
+        detailHitRate,
+        duplicateKeyCount,
+        listDuplicateKeys: listIndex.duplicateKeys.size,
+        detailDuplicateKeys: detailIndex.duplicateKeys.size,
+        invalidTimeCount: listIndex.invalidTimes.length + detailIndex.invalidTimes.length,
+        listInvalidTimes: listIndex.invalidTimes.length,
+        detailInvalidTimes: detailIndex.invalidTimes.length,
+        newInMonth: candidateRows.filter((row) => row.market_new_tag === "new_in_month").length,
+        nrSignal: candidateRows.filter((row) => row.market_new_tag === "nr_signal").length,
+        notNew: candidateRows.filter((row) => row.market_new_tag === "not_new").length
+      };
+
+      return {
+        ok: true,
+        listParse,
+        detailParse,
+        listMapping,
+        detailMapping,
+        missingList,
+        missingDetail,
+        joinedRows,
+        candidateRows,
+        stats,
+        invalidSamples: [...listIndex.invalidTimes.slice(0, 5), ...detailIndex.invalidTimes.slice(0, 5)],
+        missedSamples: joinedRows.filter((row) => !row.detail_hit).slice(0, 8),
+        duplicateSamples: joinedRows.filter((row) => row.duplicate_key).slice(0, 8)
+      };
+    }
+
+    function emptyStats() {
+      return {
+        listRows: 0,
+        detailRows: 0,
+        asinCount: 0,
+        nrAsins: 0,
+        bsrAsins: 0,
+        detailHitRate: 0,
+        duplicateKeyCount: 0,
+        invalidTimeCount: 0
+      };
+    }
+
+    function statusLevel(results) {
+      if (!results || !results.ok) return "bad";
+      const stats = results.stats;
+      if (results.missingList.length || results.missingDetail.length || stats.listRows === 0 || stats.detailHitRate < 80) return "bad";
+      if (stats.detailHitRate < 95 || stats.duplicateKeyCount > 0 || stats.invalidTimeCount > 0) return "warn";
+      return "good";
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatNumber(value, digits) {
+      const n = Number(value || 0);
+      return n.toLocaleString("en-US", { maximumFractionDigits: digits || 0, minimumFractionDigits: digits || 0 });
+    }
+
+    function formatPct(value) {
+      return `${formatNumber(value, 1)}%`;
+    }
+
+    function csvEscape(value) {
+      const text = String(value == null ? "" : value);
+      if (/[",\r\n]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
+      return text;
+    }
+
+    function toCsv(rows, columns) {
+      const header = columns.join(",");
+      const body = rows.map((row) => columns.map((col) => csvEscape(row[col])).join(",")).join("\r\n");
+      return `\uFEFF${header}${body ? "\r\n" + body : ""}`;
+    }
+
+    function downloadCsv(filename, rows, columns) {
+      const blob = new Blob([toCsv(rows, columns)], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function sampleData() {
+      return {
+        list: [
+          "asin,crawl_time,list_type,rank,category",
+          "B0AAA11111,2026-04-03 08:00:00,NR,3,Gel Nail Polish",
+          "B0AAA11111,2026-04-03 08:00:00,NR,3,Gel Nail Polish",
+          "B0BBB22222,2026-04-04 09:30:00,BSR,18,Nail Art",
+          "B0CCC33333,2026-04-05T10:00:00,NR,8,Base Coat",
+          "B0DDD44444,2026-04-06 11:00:00,BSR,5,Top Coat",
+          "B0EEE55555,bad-time,NR,11,Nail Lamp",
+          "B0FFF66666,2026-03-31 23:00:00,NR,1,Out Month"
+        ].join("\n"),
+        detail: [
+          "asin,crawl_time,title,brand,price,rating,review_count,date_first_available",
+          "B0AAA11111,2026-04-03 08:00:00,\"New Spring Gel Set, 6 Colors\",Beetles,12.99,4.6,15,2026-04-01",
+          "B0BBB22222,2026-04-04 09:30:00,\"Classic Nail Art Brush\",Aillsa,8.99,4.4,210,2024-08-12",
+          "B0DDD44444,2026-04-06 11:00:00,\"No Wipe Top Coat\",Generic,6.99,4.1,88,2023-05-20",
+          "B0AAA11111,2026-04-03 08:00:00,\"Duplicate Detail\",Beetles,12.99,4.6,15,2026-04-01",
+          "B0EEE55555,bad-time,\"Bad Time Detail\",BrandX,19.99,4.8,1,2026-04-03"
+        ].join("\n")
+      };
+    }
+
+    function setInputStatus(parts) {
+      const el = document.getElementById("inputStatus");
+      el.innerHTML = parts.map((part) => `<span class="pill ${part.level || "info"}">${escapeHtml(part.text)}</span>`).join("");
+    }
+
+    function renderOverview(results) {
+      const level = statusLevel(results);
+      const stats = results && results.stats ? results.stats : emptyStats();
+      const cards = [
+        { label: "目标月榜单行", value: formatNumber(stats.listRows), sub: `${stats.rangeStart || ""} ~ ${stats.rangeEnd || ""}`, cls: stats.listRows ? "" : "bad" },
+        { label: "目标月 ASIN", value: formatNumber(stats.asinCount), sub: "按 ASIN 聚合", cls: stats.asinCount ? "" : "bad" },
+        { label: "NR ASIN", value: formatNumber(stats.nrAsins), sub: "进入新品榜信号", cls: stats.nrAsins ? "" : "warn" },
+        { label: "BSR ASIN", value: formatNumber(stats.bsrAsins), sub: "进入畅销榜信号", cls: "" },
+        { label: "详情命中率", value: formatPct(stats.detailHitRate), sub: `${formatNumber(stats.hitRows || 0)} 命中 / ${formatNumber(stats.missedRows || 0)} 未命中`, cls: stats.detailHitRate >= 95 ? "good" : stats.detailHitRate >= 80 ? "warn" : "bad" },
+        { label: "重复/异常", value: `${formatNumber(stats.duplicateKeyCount)} / ${formatNumber(stats.invalidTimeCount)}`, sub: "重复键 / 异常时间", cls: stats.duplicateKeyCount || stats.invalidTimeCount ? "warn" : "good" },
+        { label: "new_in_month", value: formatNumber(stats.newInMonth || 0), sub: "详情上架日在目标月", cls: (stats.newInMonth || 0) ? "good" : "" },
+        { label: "nr_signal", value: formatNumber(stats.nrSignal || 0), sub: "无上架日但进入 NR", cls: (stats.nrSignal || 0) ? "warn" : "" },
+        { label: "not_new", value: formatNumber(stats.notNew || 0), sub: "不满足新品条件", cls: "" }
+      ];
+      document.getElementById("overviewCards").innerHTML = cards.map((card) => `
+        <div class="card ${card.cls || ""}">
+          <div class="label">${escapeHtml(card.label)}</div>
+          <div class="value">${escapeHtml(card.value)}</div>
+          <div class="sub">${escapeHtml(card.sub)}</div>
+        </div>
+      `).join("");
+      const levelText = level === "good" ? "通过" : level === "warn" ? "需复核" : "不通过";
+      document.getElementById("overviewNote").innerHTML = `当前验收状态：<span class="pill ${level}">${levelText}</span>`;
+    }
+
+    function renderMappingBox(title, mapping, missing, kind) {
+      const labels = kind === "list"
+        ? { asin: "asin", crawlTime: "crawl_time", listType: "榜单类型", rank: "rank", category: "category" }
+        : { asin: "asin", crawlTime: "crawl_time", title: "title", brand: "brand", price: "price", rating: "rating", reviewCount: "review_count", firstAvailable: "上架日期" };
+      const rows = Object.keys(labels).map((key) => {
+        const found = mapping[key] || "";
+        const requiredMissing = missing.includes(key);
+        const value = found || (requiredMissing ? "缺失" : "未识别，可为空");
+        return `<div>${escapeHtml(labels[key])}</div><div><span class="pill ${requiredMissing ? "bad" : found ? "good" : "warn"}">${escapeHtml(value)}</span></div>`;
+      }).join("");
+      return `<div class="mapping-box"><h3>${escapeHtml(title)}</h3><div class="mapping-list">${rows}</div></div>`;
+    }
+
+    function renderMapping(results) {
+      if (!results) {
+        document.getElementById("mappingPanel").innerHTML = '<div class="empty">上传或加载示例数据后显示字段映射。</div>';
+        return;
+      }
+      document.getElementById("mappingPanel").innerHTML = [
+        renderMappingBox("BSR/NR 榜单表", results.listMapping || {}, results.missingList || [], "list"),
+        renderMappingBox("Product Detail 表", results.detailMapping || {}, results.missingDetail || [], "detail")
+      ].join("");
+    }
+
+    function renderIssues(results) {
+      if (!results) {
+        document.getElementById("issuePanel").innerHTML = '<div class="empty">暂无验收结果。</div>';
+        return;
+      }
+      const stats = results.stats || emptyStats();
+      const issues = [];
+      if (results.missingList.length || results.missingDetail.length) {
+        issues.push({ level: "bad", title: "必须字段缺失", body: `BSR/NR 缺失：${results.missingList.join(", ") || "无"}；Detail 缺失：${results.missingDetail.join(", ") || "无"}。` });
+      }
+      if (stats.listRows === 0) {
+        issues.push({ level: "bad", title: "目标月无榜单数据", body: "检查月份选择，或确认 crawl_time 是否覆盖目标月。" });
+      }
+      if (stats.detailHitRate < 80 && stats.listRows > 0) {
+        issues.push({ level: "bad", title: "详情命中率偏低", body: "严格按 asin + crawl_time 关联。如果两表时间戳不同步，需要后续改为小时桶或最近快照关联。" });
+      } else if (stats.detailHitRate < 95 && stats.listRows > 0) {
+        issues.push({ level: "warn", title: "详情命中率需复核", body: "建议抽查未命中样例，确认是否只是少量抓取失败。" });
+      }
+      if (stats.duplicateKeyCount > 0) {
+        issues.push({ level: "warn", title: "存在重复键", body: `榜单重复键 ${stats.listDuplicateKeys || 0}，详情重复键 ${stats.detailDuplicateKeys || 0}。同一 asin + crawl_time 应唯一。` });
+      }
+      if (stats.invalidTimeCount > 0) {
+        issues.push({ level: "warn", title: "存在异常时间", body: `榜单异常 ${stats.listInvalidTimes || 0}，详情异常 ${stats.detailInvalidTimes || 0}。这些行未参与目标月计算。` });
+      }
+      if (!issues.length) {
+        issues.push({ level: "good", title: "基础验收通过", body: "必须字段齐全、目标月有数据、命中率和重复键符合预期。" });
+      }
+      document.getElementById("issuePanel").innerHTML = issues.map((issue) => `
+        <div class="issue">
+          <strong><span class="pill ${issue.level}">${escapeHtml(issue.title)}</span></strong>
+          <p>${escapeHtml(issue.body)}</p>
+        </div>
+      `).join("");
+    }
+
+    function filteredRows() {
+      const results = state.results;
+      if (!results || !results.ok) return [];
+      const search = document.getElementById("searchInput").value.trim().toLowerCase();
+      const type = document.getElementById("typeFilter").value;
+      const tag = document.getElementById("tagFilter").value;
+      const missOnly = document.getElementById("missOnly").checked;
+      const dupOnly = document.getElementById("dupOnly").checked;
+      const invalidOnly = document.getElementById("invalidOnly").checked;
+
+      return results.joinedRows.filter((row) => {
+        if (search) {
+          const haystack = `${row.asin} ${row.title} ${row.brand}`.toLowerCase();
+          if (!haystack.includes(search)) return false;
+        }
+        if (type !== "all") {
+          if (type === "OTHER") {
+            if (row.list_type === "NR" || row.list_type === "BSR") return false;
+          } else if (row.list_type !== type) {
+            return false;
+          }
+        }
+        if (tag !== "all" && row.market_new_tag !== tag) return false;
+        if (missOnly && row.detail_hit) return false;
+        if (dupOnly && !row.duplicate_key) return false;
+        if (invalidOnly && !row.invalid_time) return false;
+        return true;
+      });
+    }
+
+    function renderDetailTable() {
+      const rows = filteredRows();
+      document.getElementById("detailCount").textContent = `匹配 ${formatNumber(rows.length)} 行，当前渲染 ${formatNumber(Math.min(rows.length, 500))} 行。`;
+      if (!rows.length) {
+        document.getElementById("detailTable").innerHTML = '<div class="empty">没有符合条件的明细。</div>';
+        return;
+      }
+      const body = rows.slice(0, 500).map((row) => `
+        <tr>
+          <td class="mono">${escapeHtml(row.asin)}</td>
+          <td class="mono">${escapeHtml(row.crawl_time)}</td>
+          <td><span class="pill ${row.list_type === "NR" ? "info" : row.list_type === "BSR" ? "good" : "warn"}">${escapeHtml(row.list_type)}</span></td>
+          <td>${escapeHtml(row.rank == null ? "" : row.rank)}</td>
+          <td>${escapeHtml(row.category)}</td>
+          <td><span class="pill ${row.detail_hit ? "good" : "bad"}">${row.detail_hit ? "命中" : "未命中"}</span></td>
+          <td><span class="pill ${row.market_new_tag === "new_in_month" ? "good" : row.market_new_tag === "nr_signal" ? "warn" : ""}">${escapeHtml(row.market_new_tag)}</span></td>
+          <td>${escapeHtml(row.date_first_available)}</td>
+          <td>${escapeHtml(row.brand)}</td>
+          <td class="truncate" title="${escapeHtml(row.title)}">${escapeHtml(row.title)}</td>
+          <td>${escapeHtml(row.price)}</td>
+          <td>${escapeHtml(row.rating)}</td>
+          <td>${escapeHtml(row.review_count)}</td>
+          <td><span class="pill ${row.duplicate_key ? "warn" : "good"}">${row.duplicate_key ? "重复" : "唯一"}</span></td>
+        </tr>
+      `).join("");
+      document.getElementById("detailTable").innerHTML = `
+        <table>
+          <thead>
+            <tr><th>ASIN</th><th>crawl_time</th><th>类型</th><th>rank</th><th>category</th><th>详情</th><th>新品标签</th><th>上架日期</th><th>品牌</th><th>标题</th><th>价格</th><th>评分</th><th>评论数</th><th>重复键</th></tr>
+          </thead>
+          <tbody>${body}</tbody>
+        </table>
+      `;
+    }
+
+    function renderCandidateTable(results) {
+      if (!results || !results.ok || !results.candidateRows.length) {
+        document.getElementById("candidateTable").innerHTML = '<div class="empty">暂无新品候选。</div>';
+        return;
+      }
+      const body = results.candidateRows.slice(0, 500).map((row) => `
+        <tr>
+          <td><span class="pill ${row.market_new_tag === "new_in_month" ? "good" : row.market_new_tag === "nr_signal" ? "warn" : ""}">${escapeHtml(row.market_new_tag)}</span></td>
+          <td class="mono">${escapeHtml(row.asin)}</td>
+          <td>${escapeHtml(row.in_nr)}</td>
+          <td>${escapeHtml(row.in_bsr)}</td>
+          <td>${escapeHtml(row.best_nr_rank == null ? "" : row.best_nr_rank)}</td>
+          <td>${escapeHtml(row.best_bsr_rank == null ? "" : row.best_bsr_rank)}</td>
+          <td>${escapeHtml(row.active_days)}</td>
+          <td>${escapeHtml(row.date_first_available)}</td>
+          <td>${escapeHtml(row.detail_hit_rows)} / ${escapeHtml(row.list_rows)}</td>
+          <td>${escapeHtml(row.brand)}</td>
+          <td class="truncate" title="${escapeHtml(row.title)}">${escapeHtml(row.title)}</td>
+        </tr>
+      `).join("");
+      document.getElementById("candidateTable").innerHTML = `
+        <table>
+          <thead>
+            <tr><th>标签</th><th>ASIN</th><th>NR</th><th>BSR</th><th>最佳 NR</th><th>最佳 BSR</th><th>活跃天数</th><th>上架日期</th><th>详情命中</th><th>品牌</th><th>标题</th></tr>
+          </thead>
+          <tbody>${body}</tbody>
+        </table>
+      `;
+    }
+
+    function renderAll(results) {
+      renderOverview(results);
+      renderMapping(results);
+      renderIssues(results);
+      renderDetailTable();
+      renderCandidateTable(results);
+      const canDownload = Boolean(results && results.ok);
+      document.getElementById("downloadJoinedBtn").disabled = !canDownload;
+      document.getElementById("downloadCandidatesBtn").disabled = !canDownload;
+    }
+
+    function normalizeRemoteResults(results) {
+      const normalized = results || {};
+      normalized.listMapping = normalized.listMapping || {};
+      normalized.detailMapping = normalized.detailMapping || {};
+      normalized.missingList = normalized.missingList || [];
+      normalized.missingDetail = normalized.missingDetail || [];
+      normalized.joinedRows = normalized.joinedRows || [];
+      normalized.candidateRows = normalized.candidateRows || [];
+      normalized.stats = normalized.stats || emptyStats();
+      return normalized;
+    }
+
+    async function analyzeSample() {
+      const listText = state.listData;
+      const detailText = state.detailData;
+      if (!listText || !detailText) {
+        setInputStatus([{ level: "bad", text: "请点击加载示例数据，或改用数据库读取。" }]);
+        return;
+      }
+      const targetMonth = document.getElementById("targetMonth").value || defaultTargetMonth();
+      const results = buildValidation(listText, detailText, targetMonth);
+      state.results = results;
+      const level = statusLevel(results);
+      setInputStatus([
+        { level, text: results.ok ? `示例数据已验收 ${targetMonth}` : results.error || "验收失败" },
+        { level: "info", text: `BSR/NR ${formatNumber(results.listParse ? results.listParse.rows.length : 0)} 行` },
+        { level: "info", text: `Detail ${formatNumber(results.detailParse ? results.detailParse.rows.length : 0)} 行` }
+      ]);
+      renderAll(results);
+    }
+
+    async function loadFromDatabase() {
+      if (window.location.protocol === "file:") {
+        setInputStatus([
+          { level: "bad", text: "当前是 file:// 打开，浏览器不能直接访问数据库 API。" },
+          { level: "info", text: "请使用 Netlify dev 地址，例如 http://localhost:8888/bsr_nr_validation_checker.html" }
+        ]);
+        return;
+      }
+      const targetMonth = document.getElementById("targetMonth").value || defaultTargetMonth();
+      const limit = Math.max(100, Math.min(Number(document.getElementById("rowLimit").value || 3000), 10000));
+      const url = `/api/bsr-nr-validation?month=${encodeURIComponent(targetMonth)}&limit=${encodeURIComponent(String(limit))}`;
+      setInputStatus([
+        { level: "info", text: `正在读取数据库 ${targetMonth}` },
+        { level: "info", text: `明细样本上限 ${formatNumber(limit)} 行` }
+      ]);
+      try {
+        const response = await fetch(url, { headers: { "Accept": "application/json" } });
+        const payload = normalizeRemoteResults(await response.json());
+        state.results = payload;
+        const level = statusLevel(payload);
+        setInputStatus([
+          { level, text: payload.ok ? `数据库已验收 ${targetMonth}` : payload.error || "数据库读取失败" },
+          { level: "info", text: payload.sourceTables ? `榜单：${payload.sourceTables.list}` : "榜单表待确认" },
+          { level: "info", text: payload.sourceTables ? `详情：${payload.sourceTables.detail}` : "详情表待确认" }
+        ]);
+        renderAll(payload);
+      } catch (error) {
+        setInputStatus([
+          { level: "bad", text: `数据库读取失败：${error && error.message ? error.message : String(error)}` },
+          { level: "info", text: "请确认通过 Netlify dev/部署站点打开，且 DB_HOST、DB_USER、DB_PASSWORD 已配置。" }
+        ]);
+      }
+    }
+
+    function clearAll() {
+      state.listData = null;
+      state.detailData = null;
+      state.results = null;
+      setInputStatus([{ level: "info", text: "等待读取数据库" }]);
+      renderOverview(null);
+      renderMapping(null);
+      renderIssues(null);
+      document.getElementById("detailTable").innerHTML = '<div class="empty">暂无明细。</div>';
+      document.getElementById("candidateTable").innerHTML = '<div class="empty">暂无新品候选。</div>';
+      document.getElementById("detailCount").textContent = "";
+      document.getElementById("downloadJoinedBtn").disabled = true;
+      document.getElementById("downloadCandidatesBtn").disabled = true;
+    }
+
+    function init() {
+      const target = document.getElementById("targetMonth");
+      if (target && !target.value) target.value = defaultTargetMonth();
+      clearAll();
+      if (target && !target.value) target.value = defaultTargetMonth();
+
+      document.getElementById("loadSampleBtn").addEventListener("click", () => {
+        const sample = sampleData();
+        state.listData = sample.list;
+        state.detailData = sample.detail;
+        document.getElementById("targetMonth").value = "2026-04";
+        analyzeSample();
+      });
+      document.getElementById("analyzeBtn").addEventListener("click", loadFromDatabase);
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        clearAll();
+        document.getElementById("targetMonth").value = defaultTargetMonth();
+      });
+      ["searchInput", "typeFilter", "tagFilter", "missOnly", "dupOnly", "invalidOnly"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", renderDetailTable);
+        document.getElementById(id).addEventListener("change", renderDetailTable);
+      });
+      document.getElementById("downloadJoinedBtn").addEventListener("click", () => {
+        if (!state.results || !state.results.ok) return;
+        const cols = ["asin", "crawl_time", "list_type", "rank", "category", "detail_hit", "in_nr", "in_bsr", "market_new_tag", "date_first_available", "title", "brand", "price", "rating", "review_count", "duplicate_key"];
+        const candidateMap = new Map(state.results.candidateRows.map((row) => [row.asin, row]));
+        const rows = state.results.joinedRows.map((row) => ({
+          ...row,
+          in_nr: candidateMap.get(row.asin) ? candidateMap.get(row.asin).in_nr : "",
+          in_bsr: candidateMap.get(row.asin) ? candidateMap.get(row.asin).in_bsr : ""
+        }));
+        downloadCsv(`bsr_nr_joined_${state.results.stats.targetMonth}.csv`, rows, cols);
+      });
+      document.getElementById("downloadCandidatesBtn").addEventListener("click", () => {
+        if (!state.results || !state.results.ok) return;
+        const cols = ["asin", "s_date", "in_nr", "in_bsr", "best_nr_rank", "best_bsr_rank", "active_days", "first_crawl_time", "latest_crawl_time", "detail_hit_rows", "list_rows", "date_first_available", "market_new_tag", "title", "brand", "price", "rating", "review_count"];
+        downloadCsv(`bsr_nr_new_candidates_${state.results.stats.targetMonth}.csv`, state.results.candidateRows, cols);
+      });
+    }
+
+    const api = {
+      parseCsv,
+      autoMapFields,
+      normalizeCrawlTime,
+      normalizeDateOnly,
+      defaultTargetMonth,
+      getMonthRange,
+      isInMonth,
+      makeKey,
+      buildValidation,
+      sampleData,
+      toCsv
+    };
+
+    if (typeof window !== "undefined") {
+      window.BsrNrChecker = api;
+    }
+    if (typeof document !== "undefined") {
+      document.addEventListener("DOMContentLoaded", init);
+    }
+  }());
+  </script>
+  <!-- checker-script-end -->
+</body>
+</html>

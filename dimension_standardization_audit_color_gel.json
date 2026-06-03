@@ -1,0 +1,288 @@
+{
+  "context": {
+    "source_filter": "彩胶",
+    "as_of_month": "2026-04",
+    "total_sales": 8109340.0,
+    "total_asins": 4588,
+    "standard_config": "product_dimension_standard.yaml"
+  },
+  "s04_segments": [
+    {
+      "code": "s04-0",
+      "name": "胶体市场总览",
+      "asins": 4588,
+      "sales": 8109340.0,
+      "share_pct": 100.0
+    },
+    {
+      "code": "s04-1",
+      "name": "纯色",
+      "asins": 1146,
+      "sales": 2554844.0,
+      "share_pct": 31.5
+    },
+    {
+      "code": "s04-2",
+      "name": "猫眼",
+      "asins": 638,
+      "sales": 1066385.5,
+      "share_pct": 13.15
+    },
+    {
+      "code": "s04-3",
+      "name": "闪粉",
+      "asins": 314,
+      "sales": 210264.5,
+      "share_pct": 2.59
+    },
+    {
+      "code": "s04-4",
+      "name": "螺纹",
+      "asins": 52,
+      "sales": 90443.0,
+      "share_pct": 1.12
+    },
+    {
+      "code": "s04-5",
+      "name": "夜光",
+      "asins": 12,
+      "sales": 18077.5,
+      "share_pct": 0.22
+    },
+    {
+      "code": "s04-6",
+      "name": "温变",
+      "asins": 36,
+      "sales": 15833.0,
+      "share_pct": 0.2
+    },
+    {
+      "code": "s04-7",
+      "name": "透色",
+      "asins": 501,
+      "sales": 1085987.5,
+      "share_pct": 13.39
+    },
+    {
+      "code": "s04-8",
+      "name": "混合套组",
+      "asins": 293,
+      "sales": 926614.0,
+      "share_pct": 11.43
+    }
+  ],
+  "s04_unmapped_sales": 2140891.0,
+  "s04_unmapped_pct": 26.4,
+  "s04_unmapped_raw_pairs_top": [
+    {
+      "color_gel_category_old": null,
+      "color_gel_category_class": null,
+      "asins": 1581,
+      "sales": 2131154.5
+    },
+    {
+      "color_gel_category_old": "特色胶",
+      "color_gel_category_class": "金属胶",
+      "asins": 5,
+      "sales": 8688.0
+    },
+    {
+      "color_gel_category_old": "特色胶",
+      "color_gel_category_class": null,
+      "asins": 1,
+      "sales": 399.5
+    },
+    {
+      "color_gel_category_old": "特色胶",
+      "color_gel_category_class": "蛋壳胶",
+      "asins": 3,
+      "sales": 349.5
+    },
+    {
+      "color_gel_category_old": "特色胶",
+      "color_gel_category_class": "变色龙",
+      "asins": 4,
+      "sales": 299.5
+    },
+    {
+      "color_gel_category_old": "特色胶",
+      "color_gel_category_class": "猫眼-变色龙",
+      "asins": 1,
+      "sales": 0.0
+    },
+    {
+      "color_gel_category_old": "特色胶",
+      "color_gel_category_class": "裂纹胶",
+      "asins": 1,
+      "sales": 0.0
+    }
+  ],
+  "s05_cross_dimension_audit": [
+    {
+      "key": "price_range",
+      "name": "价格段（同AMZ）",
+      "mapped_sales": 7566426.5,
+      "mapped_pct": 93.31,
+      "unmapped_sales": 542913.5,
+      "unmapped_top": [
+        {
+          "value": "[45,+∞)",
+          "asins": 52,
+          "sales": 542913.5
+        },
+        {
+          "value": null,
+          "asins": 31,
+          "sales": 0.0
+        }
+      ]
+    },
+    {
+      "key": "color_family",
+      "name": "颜色色系",
+      "mapped_sales": 5978185.5,
+      "mapped_pct": 73.72,
+      "unmapped_sales": 2131154.5,
+      "unmapped_top": [
+        {
+          "value": null,
+          "asins": 1583,
+          "sales": 2131154.5
+        }
+      ]
+    },
+    {
+      "key": "compliance_safety",
+      "name": "合规&安全标准",
+      "status": "source_missing",
+      "note": "当前中间表只有 HEMA Free 字段，缺 TPO 字段，不能完整落到四象限。",
+      "source_values": [
+        {
+          "value": "否",
+          "asins": 2613,
+          "sales": 5427209.5
+        },
+        {
+          "value": null,
+          "asins": 1581,
+          "sales": 2131154.5
+        },
+        {
+          "value": "是",
+          "asins": 394,
+          "sales": 550976.0
+        }
+      ]
+    },
+    {
+      "key": "bottle_craft",
+      "name": "瓶身工艺",
+      "mapped_sales": 5978185.5,
+      "mapped_pct": 73.72,
+      "unmapped_sales": 2131154.5,
+      "unmapped_top": [
+        {
+          "value": null,
+          "asins": 1587,
+          "sales": 2131154.5
+        }
+      ]
+    },
+    {
+      "key": "color_count",
+      "name": "支数结构",
+      "mapped_sales": 5736339.5,
+      "mapped_pct": 70.74,
+      "unmapped_sales": 2373000.5,
+      "unmapped_top": [
+        {
+          "value": null,
+          "asins": 1581,
+          "sales": 2131154.5
+        },
+        {
+          "value": "26色",
+          "asins": 4,
+          "sales": 72942.0
+        },
+        {
+          "value": "95色",
+          "asins": 2,
+          "sales": 37442.0
+        },
+        {
+          "value": "28色",
+          "asins": 4,
+          "sales": 32685.0
+        },
+        {
+          "value": "12色",
+          "asins": 43,
+          "sales": 31124.0
+        },
+        {
+          "value": "21色",
+          "asins": 7,
+          "sales": 14883.0
+        },
+        {
+          "value": "42色",
+          "asins": 7,
+          "sales": 12946.0
+        },
+        {
+          "value": "120色",
+          "asins": 2,
+          "sales": 9950.0
+        },
+        {
+          "value": "27色",
+          "asins": 2,
+          "sales": 7990.0
+        },
+        {
+          "value": "10色",
+          "asins": 23,
+          "sales": 6493.0
+        },
+        {
+          "value": "48色",
+          "asins": 1,
+          "sales": 3999.0
+        },
+        {
+          "value": "30色",
+          "asins": 1,
+          "sales": 3799.0
+        }
+      ]
+    }
+  ],
+  "line_audit": {
+    "standard_missing_in_db": [
+      "打磨机",
+      "胶水"
+    ],
+    "db_not_in_standard_10_lines": [
+      "假睫毛",
+      "待定分类-产品部",
+      "拉线胶",
+      "美甲笔",
+      "魔镜粉"
+    ],
+    "section_count_mismatch": [
+      {
+        "line_key": "utility_gel",
+        "line_label": "功能胶",
+        "section_count": 4,
+        "segment_values_count": 5
+      },
+      {
+        "line_key": "color_gel_starter_kit",
+        "line_label": "彩胶工具套装(ST)",
+        "section_count": 5,
+        "segment_values_count": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+﻿category_key,category_name,judgement,match_terms,match_rule
+brand,品牌词（Beetles + 拼写变体）,品牌粘性,beetles / beetle,搜索词转小写后，包含任一命中词根即归入该类型；不同类型允许重叠。
+competitor_brand,竞品品牌词（Modelones 等被动流量）,竞品流量截取效率,modelones / gaoy / canni / born pretty / bornpretty / opi / dnd / double rhythm / rarjsm / vanreesa / jodsone / melodysusie / mizhse / coscelia / venalisa / makartt / aimeili / aimeli / btartbox / btartboxnails,搜索词转小写后，包含任一命中词根即归入该类型；不同类型允许重叠。
+category,品类词（gel polish / nail kit）,品类竞争,gel polish / gel nail / nail polish / nail kit / gel x / nail art / manicure,搜索词转小写后，包含任一命中词根即归入该类型；不同类型允许重叠。
+color,颜色词（pink/white/nude/pastel）,色彩心智,pink / white / nude / pastel / black / red / blue / green / yellow / purple / silver / gold / orange / brown / gray / grey / neon / milky,搜索词转小写后，包含任一命中词根即归入该类型；不同类型允许重叠。
+function,功能词（long lasting / no chip）,卖点匹配,long lasting / no chip / builder / top coat / base coat / rubber base / cat eye / magnetic / glitter / chrome / jelly / sheer / thermal / glow / luminous / peel off / quick dry,搜索词转小写后，包含任一命中词根即归入该类型；不同类型允许重叠。
+compliance,合规词（hema free / non-toxic）,合规心智,hema / non toxic / non-toxic / tpo / vegan / cruelty / hypoallergenic,搜索词转小写后，包含任一命中词根即归入该类型；不同类型允许重叠。
+scenario,使用场景词（wedding / vacation）,场景营销,wedding / vacation / christmas / halloween / summer / spring / party / valentine / easter / birthday / salon / french / holiday / winter / mothers day,搜索词转小写后，包含任一命中词根即归入该类型；不同类型允许重叠。

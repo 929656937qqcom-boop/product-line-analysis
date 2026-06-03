@@ -1,0 +1,56 @@
+{
+  "asof_month": "2026-04",
+  "source_profit_table": "dws.dws_profit_month_realtime_report_di",
+  "metric_definitions_file": "bt_metric_definitions.json",
+  "metric_definitions_version": "2026-05-20",
+  "bt_profit_table": "mid_bt_profit_monthly",
+  "bt_profit_asin_table": "mid_bt_profit_monthly_asin",
+  "standardized_backup_table": "mid_color_gel_standardized_asin_monthly_pre_bt_profit_correction",
+  "summary_backup_table": "mid_monthly_summary_pre_bt_profit_correction",
+  "corrected_standardized_table": "mid_color_gel_standardized_asin_monthly",
+  "correction_factor_table": "mid_color_gel_bt_correction_factors",
+  "correction": {
+    "s_date": "2026-04",
+    "raw_total_sales": 8109340.0,
+    "raw_total_amount": 704950.0,
+    "raw_bt_sales": 2578037.0,
+    "raw_bt_amount": 187600.0,
+    "raw_asin_count": 2869,
+    "raw_bt_asin_count": 553,
+    "bt_profit_sales": 3507553.68,
+    "bt_profit_amount": 270064.0,
+    "bt_total_income": 3359896.19,
+    "bt_gross_profit": 1344147.36401462,
+    "bt_gross_margin_pct": 38.32150514698951,
+    "bt_operation_profit": 608451.45187393,
+    "bt_operation_bonus_rate_pct": 17.346889239167112,
+    "bt_ad_spend": -228848.90218426,
+    "bt_promo_fee": -255580.8749671,
+    "bt_ad_total_fee": -255580.8749671,
+    "bt_logistics_fba_fee": -1059149.13,
+    "bt_logistics_inbound_fee": -69021.87841314,
+    "bt_purchase_cost": -896688.33321509,
+    "bt_return_count": 9681.0,
+    "bt_profit_asin_count": 997,
+    "latest_etl_time": "2026-05-19 17:06:45",
+    "sales_factor": 1.3605521099968698,
+    "amount_factor": 1.4395735607675906,
+    "corrected_total_sales": 11033179.647682017,
+    "corrected_total_amount": 1014827.381663113
+  },
+  "corrected_summary": {
+    "total_sales": 11033179.65,
+    "bt_sales": 3507553.68,
+    "total_amount": 1014827.38,
+    "bt_amount": 270064.0,
+    "bt_share_pct": 31.79
+  },
+  "excluded_beginner_set_us": {
+    "rows_cnt": 127,
+    "sales_revenue": 1104843.83
+  },
+  "result_files": [
+    "m1_m2_results_color_gel_asof_2026_04.json",
+    "m1_m2_results_color_gel_bt_corrected_asof_2026_04.json"
+  ]
+}

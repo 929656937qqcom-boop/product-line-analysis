@@ -1,0 +1,33 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+!.env.netlify.example
+
+# Node/Netlify dependencies and caches
+node_modules/
+.npm-cache/
+.netlify/
+
+# Python caches and local virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local databases and derived table snapshots
+bt_analysis_v1.db*
+*.duckdb
+*.sqlite
+*.sqlite3
+*.parquet
+
+# Bulk generated data and report exports
+offline/
+outputs/
+exports/
+
+# Local runtime scratch files
+.tmp_*
+*.pid

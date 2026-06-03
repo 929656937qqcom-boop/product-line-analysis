@@ -1,0 +1,542 @@
+[
+  {
+    "name": "T1_color_gel_core",
+    "sql": "SELECT msku, asin, brand_name, firstType, secondType, detailType, color_detail, listing_price_usd, product_details, contains_HEMA, has_t_mark, listing_time, new_product_tag, main_image_url, onepage_url, final_version, product_status, site_id FROM dim.dim_sku_product_df WHERE firstType='??' LIMIT 5",
+    "rows": []
+  },
+  {
+    "name": "T2_color_gel_core",
+    "sql": "SELECT asin, source_date, title, brand, image_url, color_gel_sub_category, color_gel_category_class, color_gel_color, color_gel_quantity, color_gel_net_volume, color_gel_is_hema_free, color_gel_one_color_one_impression FROM dws.dws_pro_competition_product_info_basic_df WHERE source_date LIKE '%??%' OR color_gel_sub_category IS NOT NULL LIMIT 5",
+    "rows": [
+      {
+        "asin": "B0CPPB9H77",
+        "source_date": "彩胶",
+        "title": null,
+        "brand": "Maychao",
+        "image_url": null,
+        "color_gel_sub_category": "铂金猫眼",
+        "color_gel_category_class": "猫眼",
+        "color_gel_color": "Green绿色",
+        "color_gel_quantity": "1色",
+        "color_gel_net_volume": null,
+        "color_gel_is_hema_free": "否",
+        "color_gel_one_color_one_impression": "否"
+      },
+      {
+        "asin": "B0C65HX8DN",
+        "source_date": "彩胶",
+        "title": "RARJSM Chameleon Glitter Gel Nail Polish Green to Blue Color Changing Pigments Gel Polish 15ML Multichrome Holographic Sparkle Shimmer Nail Gel Varnish Soak Off Curing Requires DIY at Home Salon",
+        "brand": "Rarjsm",
+        "image_url": "https://m.media-amazon.com/images/I/611jquIn1+L._SY450_.jpg",
+        "color_gel_sub_category": "变色龙猫眼",
+        "color_gel_category_class": "猫眼",
+        "color_gel_color": "Green绿色",
+        "color_gel_quantity": "1色",
+        "color_gel_net_volume": null,
+        "color_gel_is_hema_free": "否",
+        "color_gel_one_color_one_impression": "否"
+      },
+      {
+        "asin": "B0C32PKM92",
+        "source_date": "彩胶",
+        "title": "Gellen Glitter Cat Eye Gel Nail Polish Set with Magnet, 6 Colors Pink Nude Gold Gel Polish Kit, Romantic Pink Champagne Manicure Set, Sparkle Gel Polish Gift for Home Salon Nail Design",
+        "brand": "Gellen",
+        "image_url": "https://m.media-amazon.com/images/I/81iQuy8vRNL._SX425_.jpg",
+        "color_gel_sub_category": "陶瓷猫眼",
+        "color_gel_category_class": "猫眼",
+        "color_gel_color": "混合色系",
+        "color_gel_quantity": "6色",
+        "color_gel_net_volume": null,
+        "color_gel_is_hema_free": "否",
+        "color_gel_one_color_one_impression": "否"
+      },
+      {
+        "asin": "B0CM2ZG1ZS",
+        "source_date": "彩胶",
+        "title": null,
+        "brand": "Abac",
+        "image_url": null,
+        "color_gel_sub_category": "晶石猫眼",
+        "color_gel_category_class": "猫眼",
+        "color_gel_color": "混合色系",
+        "color_gel_quantity": "10色",
+        "color_gel_net_volume": null,
+        "color_gel_is_hema_free": "否",
+        "color_gel_one_color_one_impression": "否"
+      },
+      {
+        "asin": "B0C2YN9L3V",
+        "source_date": "彩胶",
+        "title": null,
+        "brand": "Maychao",
+        "image_url": null,
+        "color_gel_sub_category": "晶石猫眼",
+        "color_gel_category_class": "猫眼",
+        "color_gel_color": "Purple紫色",
+        "color_gel_quantity": "1色",
+        "color_gel_net_volume": "15ML",
+        "color_gel_is_hema_free": "否",
+        "color_gel_one_color_one_impression": "否"
+      }
+    ]
+  },
+  {
+    "name": "T3_color_gel_core",
+    "sql": "SELECT statistical_time, sku, asin, firstType, secondType, detailType, sales_volume, sales_revenue, sales_return, total_income, gross_profit, gross_profit_rate, order_count, total_on_site_ad_spend FROM dws.dws_profit_month_realtime_report_di WHERE firstType='??' LIMIT 5",
+    "rows": []
+  },
+  {
+    "name": "T4_color_gel_metrics",
+    "sql": "SELECT time_day, year_month, brand_id, brand_name, asin, firstType, secondType, detailType, metrics_name, metrics_code, metrics_value, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE firstType='??' LIMIT 10",
+    "rows": []
+  },
+  {
+    "name": "T4_metric_like_%Sales%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%Sales%' OR metrics_name LIKE '%Sales%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+        "unit": "USD"
+      },
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_DirectSalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_直接销售额",
+        "unit": "USD"
+      },
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_Sales",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_销量",
+        "unit": "个"
+      },
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_DOSalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_直接+Other销售额",
+        "unit": "USD"
+      },
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_AdSalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_广告销售额",
+        "unit": "USD"
+      },
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_OtherSalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_Other销售额",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%sale%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%sale%' OR metrics_name LIKE '%sale%' LIMIT 10",
+    "rows": []
+  },
+  {
+    "name": "T4_metric_like_%Amount%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%Amount%' OR metrics_name LIKE '%Amount%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_AdSalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_广告销售额",
+        "unit": "USD"
+      },
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+        "unit": "USD"
+      },
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_DirectSalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_直接销售额",
+        "unit": "USD"
+      },
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_DOSalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_直接+Other销售额",
+        "unit": "USD"
+      },
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_OtherSalesAmount",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_Other销售额",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%Share%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%Share%' OR metrics_name LIKE '%Share%' LIMIT 10",
+    "rows": []
+  },
+  {
+    "name": "T4_metric_like_%Rank%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%Rank%' OR metrics_name LIKE '%Rank%' LIMIT 10",
+    "rows": []
+  },
+  {
+    "name": "T4_metric_like_%Impression%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%Impression%' OR metrics_name LIKE '%Impression%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_Impressions",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_展示次数",
+        "unit": "次"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%Click%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%Click%' OR metrics_name LIKE '%Click%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_Clicks",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_点击次数",
+        "unit": "次"
+      },
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_Clicks/Session",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_点击/session",
+        "unit": "%"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%Spend%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%Spend%' OR metrics_name LIKE '%Spend%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_AdSpend",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_广告花费",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%ACOS%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%ACOS%' OR metrics_name LIKE '%ACOS%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_ACOS",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_ACOS",
+        "unit": "%"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%Session%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%Session%' OR metrics_name LIKE '%Session%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_Clicks/Session",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_点击/session",
+        "unit": "%"
+      },
+      {
+        "metrics_code": "ato_month_amz_sid_asin_ad_SessionsTotal",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_sessionsTotal",
+        "unit": "次"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%TACOS%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%TACOS%' OR metrics_name LIKE '%TACOS%' LIMIT 10",
+    "rows": []
+  },
+  {
+    "name": "T4_metric_like_%ASP%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%ASP%' OR metrics_name LIKE '%ASP%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_ASP",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_ASP",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%CPC%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%CPC%' OR metrics_name LIKE '%CPC%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_CPC",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_CPC",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%CTR%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%CTR%' OR metrics_name LIKE '%CTR%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_CTR",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_CTR",
+        "unit": "%"
+      }
+    ]
+  },
+  {
+    "name": "T4_metric_like_%CVR%",
+    "sql": "SELECT DISTINCT metrics_code, metrics_name, unit FROM ads.ads_mkt_month_sid_asin_metrics_summary WHERE metrics_code LIKE '%CVR%' OR metrics_name LIKE '%CVR%' LIMIT 10",
+    "rows": [
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_AdCVR",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_广告CVR",
+        "unit": "%"
+      },
+      {
+        "metrics_code": "com_month_amz_sid_asin_ad_CVR",
+        "metrics_name": "月_亚马逊_店铺_asin_广告_总CVR",
+        "unit": "%"
+      }
+    ]
+  },
+  {
+    "name": "T5_color_related",
+    "sql": "SELECT sales_date, brand, searchWord, brand_sales, keyword_sales, brand_sales_share_percent, brand_sales_amount, keyword_sales_amount, brand_sales_amount_share_percent, oneTag, twoTag, threeTag, minCount, maxCount FROM ads.ads_mkt_day_search_term_sales_amount_cmp_agg WHERE oneTag='??' OR twoTag LIKE '%??%' OR searchWord LIKE '%gel polish%' LIMIT 5",
+    "rows": [
+      {
+        "sales_date": "2025-10-14",
+        "brand": "AZUREBEAUTY",
+        "searchWord": "chrome gel polish",
+        "brand_sales": "358.00",
+        "keyword_sales": "7416.00",
+        "brand_sales_share_percent": "0.04827",
+        "brand_sales_amount": "2126.52",
+        "keyword_sales_amount": "59978.98",
+        "brand_sales_amount_share_percent": "0.03545",
+        "oneTag": "彩胶",
+        "twoTag": "彩胶",
+        "threeTag": "",
+        "minCount": "776",
+        "maxCount": "14280"
+      },
+      {
+        "sales_date": "2025-10-14",
+        "brand": "COSCELIA",
+        "searchWord": "beetles gel polish kit with uv light",
+        "brand_sales": "156.00",
+        "keyword_sales": "11868.00",
+        "brand_sales_share_percent": "0.01314",
+        "brand_sales_amount": "4518.44",
+        "keyword_sales_amount": "261831.00",
+        "brand_sales_amount_share_percent": "0.01726",
+        "oneTag": "初学者套组",
+        "twoTag": "彩胶初学者套装",
+        "threeTag": "Beetles品牌词",
+        "minCount": "9814",
+        "maxCount": "7568"
+      },
+      {
+        "sales_date": "2025-10-14",
+        "brand": "COSCELIA",
+        "searchWord": "gel polish set",
+        "brand_sales": "148.00",
+        "keyword_sales": "11472.00",
+        "brand_sales_share_percent": "0.01290",
+        "brand_sales_amount": "4438.52",
+        "keyword_sales_amount": "198962.67",
+        "brand_sales_amount_share_percent": "0.02231",
+        "oneTag": "彩胶",
+        "twoTag": "彩胶",
+        "threeTag": "",
+        "minCount": "75792",
+        "maxCount": "2492668"
+      },
+      {
+        "sales_date": "2025-10-14",
+        "brand": "GAOY",
+        "searchWord": "nail color gel polish",
+        "brand_sales": "3553.00",
+        "keyword_sales": "18993.00",
+        "brand_sales_share_percent": "0.18707",
+        "brand_sales_amount": "35585.47",
+        "keyword_sales_amount": "232034.84",
+        "brand_sales_amount_share_percent": "0.15336",
+        "oneTag": "彩胶",
+        "twoTag": "彩胶",
+        "threeTag": "",
+        "minCount": "363",
+        "maxCount": "1196"
+      },
+      {
+        "sales_date": "2025-10-14",
+        "brand": "GAOY",
+        "searchWord": "builder gel polish",
+        "brand_sales": "2511.00",
+        "keyword_sales": "13438.00",
+        "brand_sales_share_percent": "0.18686",
+        "brand_sales_amount": "24052.89",
+        "keyword_sales_amount": "133791.41",
+        "brand_sales_amount_share_percent": "0.17978",
+        "oneTag": "构建美甲",
+        "twoTag": "构建胶",
+        "threeTag": "",
+        "minCount": "444",
+        "maxCount": "30720"
+      }
+    ]
+  },
+  {
+    "name": "T6_keyword_sov_core",
+    "sql": "SELECT start_date, end_date, keyword, sov_category, market, brand, mobile_total_sov, mobile_paid_sov, mobile_organic_sov, rank, mobile_top10_sov FROM ods.ods_pacvue_month_keyword_sov_di WHERE sov_category LIKE '%POLISH%' OR keyword LIKE '%gel%' LIMIT 5",
+    "rows": [
+      {
+        "start_date": "2025-01-01",
+        "end_date": "2025-01-31",
+        "keyword": "Chrismas gifts",
+        "sov_category": "NAIL POLISH",
+        "market": "US",
+        "brand": "Urban Accents",
+        "mobile_total_sov": "0.0289",
+        "mobile_paid_sov": "0.0000",
+        "mobile_organic_sov": "0.0649",
+        "rank": "291226",
+        "mobile_top10_sov": "0.0267"
+      },
+      {
+        "start_date": "2025-01-01",
+        "end_date": "2025-01-31",
+        "keyword": "Chrismas gifts",
+        "sov_category": "NAIL POLISH",
+        "market": "US",
+        "brand": "Mabel Swgglo",
+        "mobile_total_sov": "0.0318",
+        "mobile_paid_sov": "0.0000",
+        "mobile_organic_sov": "0.0713",
+        "rank": "291226",
+        "mobile_top10_sov": "0.0801"
+      },
+      {
+        "start_date": "2025-01-01",
+        "end_date": "2025-01-31",
+        "keyword": "Chrismas gifts",
+        "sov_category": "NAIL POLISH",
+        "market": "US",
+        "brand": "Burt's Bees",
+        "mobile_total_sov": "0.0330",
+        "mobile_paid_sov": "0.0031",
+        "mobile_organic_sov": "0.0702",
+        "rank": "291226",
+        "mobile_top10_sov": "0.0872"
+      },
+      {
+        "start_date": "2025-01-01",
+        "end_date": "2025-01-31",
+        "keyword": "Chrismas gifts",
+        "sov_category": "NAIL POLISH",
+        "market": "US",
+        "brand": "Eddie Bauer",
+        "mobile_total_sov": "0.0333",
+        "mobile_paid_sov": "0.0001",
+        "mobile_organic_sov": "0.0747",
+        "rank": "291226",
+        "mobile_top10_sov": "0.0154"
+      },
+      {
+        "start_date": "2025-01-01",
+        "end_date": "2025-01-31",
+        "keyword": "Chrismas gifts",
+        "sov_category": "NAIL POLISH",
+        "market": "US",
+        "brand": "jteman",
+        "mobile_total_sov": "0.0371",
+        "mobile_paid_sov": "0.0095",
+        "mobile_organic_sov": "0.0713",
+        "rank": "291226",
+        "mobile_top10_sov": "0.0869"
+      }
+    ]
+  },
+  {
+    "name": "T7_color_gel_core",
+    "sql": "SELECT month, sku, brand, salesMarket, shop, firstType, secondType, firstCategory, secondCategory, thirdCategory, productUnitCost, firstPassUnitCost, fbaFees, warehousingFee, generalStorageFree, salesCount, salesAmount, returnAmount, totalRevenue, productTotalCost, firstPassTotalCost, operatingProfit, grossProfit FROM ods.ods_sqt_bi_bi_gross_margin_month_df WHERE firstType LIKE '%??%' OR productCommonName LIKE '%??%' LIMIT 5",
+    "rows": []
+  },
+  {
+    "name": "T8_color_gel_reviews",
+    "sql": "SELECT asin, sku, firstType, secondType, detailType, productTitle, reviewTitle, evaluationTime, level, evaluation, bigType, smallType, siteName, country FROM ods.ods_sqt_bi_review_df WHERE firstType='??' OR productTitle LIKE '%Gel Polish%' LIMIT 5",
+    "rows": [
+      {
+        "asin": "B0F18RZN9H",
+        "sku": "BT-CL1358US",
+        "firstType": "彩胶",
+        "secondType": "混合套组",
+        "detailType": "36色",
+        "productTitle": "Beetles Fall Gel Nail Kit, Mystic Wonderland Gel Polish Set, 36 Colors Burgundy Brown Orange Red Polish Kit with Base Coat Glossy Matte & Glitter Top Coat Soak Off UV Led Nails Gifts for Women",
+        "reviewTitle": "Review",
+        "evaluationTime": "2025-12-11",
+        "level": "5",
+        "evaluation": "Good Gel Nail polish variation gave it as a gift have heard great things about this as a gift would recommend buying it I’m going to have to get one for myself .🩷",
+        "bigType": null,
+        "smallType": null,
+        "siteName": "beetles-US",
+        "country": "美国"
+      },
+      {
+        "asin": "B08BL3DCR4",
+        "sku": "CL168",
+        "firstType": "彩胶",
+        "secondType": "纯色",
+        "detailType": "6色",
+        "productTitle": "Beetles Blue Green Gel Nail Polish Set, 6 Colors Misty Gray Dark Green Gel Polish Kit Baby Blue Nail Gel Polish Soak Off Uv LED Nail Lamp Gel DIY Home Nails Manicure Gifts for Women",
+        "reviewTitle": "Beware and Monitor for Reaction",
+        "evaluationTime": "2024-03-05",
+        "level": "1",
+        "evaluation": "At first, I was pleased with the performance of this gel nail polish, but unfortunately, it led to a severe allergic reaction. After a few uses, I experienced intense itching, hives, and skin peeling,",
+        "bigType": "过敏",
+        "smallType": "痒 皮疹 脱皮",
+        "siteName": "beetles-US",
+        "country": "美国"
+      },
+      {
+        "asin": "B0BGPT3XNW",
+        "sku": "CL556",
+        "firstType": "彩胶",
+        "secondType": "特色胶",
+        "detailType": "6色",
+        "productTitle": "Beetles Reflective Glitter Neon Gel Polish Set Summer 6 Colors Gel Nail Polish Set Nails Gel Blue Hot Pink Purple Soak Off Uv Led Gel Nail Polish Kit Nail Gift for Her",
+        "reviewTitle": "Very bright, rich colors",
+        "evaluationTime": "2024-09-18",
+        "level": "5",
+        "evaluation": "These colors are great. No need for a color base underneath. They are very sparkly and pretty all on their own and highly pigmented.",
+        "bigType": null,
+        "smallType": null,
+        "siteName": "beetles-US",
+        "country": "美国"
+      },
+      {
+        "asin": "B0C46VZZDZ",
+        "sku": "BT-NG032US",
+        "firstType": "功能胶",
+        "secondType": "胶水",
+        "detailType": "胶水1支",
+        "productTitle": "Beetles Gel Polish 9 in 1 Nail Glue with New Formula, 0.5 Fl Oz Super Strong Brush in Nail Gel Glue for False Nails Tips, Rhinestone, Base Gel, Blooming Gel, ect, UV Led Lamp Required",
+        "reviewTitle": ":(",
+        "evaluationTime": "2024-11-26",
+        "level": "1",
+        "evaluation": "I really wanted to try gel x nails, but these caused blistering around my nails. My skin was peeling around my nails, on one finger, the skin was peeling to the knuckle.",
+        "bigType": "过敏",
+        "smallType": "水泡 脱皮",
+        "siteName": "beetles-US",
+        "country": "美国"
+      },
+      {
+        "asin": "B0BD8LVDHJ",
+        "sku": "ST106",
+        "firstType": "彩胶初学者套装",
+        "secondType": "四指灯套装",
+        "detailType": "四指灯F5+6色",
+        "productTitle": "Beetles Gel Nail Polish Kit with Uv Light Starter Kit 6 Colors Soft Pink Nude White Gel with Base Gel Top Coat Cuticle Oils Nail Accessories for Girls Women Glitter Gel Polish Set Gift for Her",
+        "reviewTitle": "Does not do what it’s suppose to",
+        "evaluationTime": "2024-12-13",
+        "level": "1",
+        "evaluation": "The colors are pretty, but after following the instructions the polish peeled right off the next day! Dissatisfied with this product",
+        "bigType": "脱胶",
+        "smallType": "一天脱胶",
+        "siteName": "beetles-US",
+        "country": "美国"
+      }
+    ]
+  }
+]

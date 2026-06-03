@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-05-14T16:56:00+08:00",
+  "sourceMode": "offline",
+  "sourceLabel": "离线数据 · 多品线双表起点",
+  "selectedLine": "彩胶",
+  "summary": {
+    "productLineCount": 13,
+    "totalSalesRows": 652150,
+    "totalInfoRows": 41876,
+    "totalAsin": 72590,
+    "latestMonth": "2026-05",
+    "anomalyCount": 7
+  },
+  "productLines": [
+    { "name": "待定分类-产品部", "salesRows": 296142, "salesAsin": 43957, "infoRows": 2229, "infoAsin": 2187, "minMonth": "2025-09", "maxMonth": "2026-05", "infoMaxMonth": "2026-05", "status": "异常/待确认", "note": "分类仍为待定，适合作为归类治理队列，不建议直接作为业务品线。" },
+    { "name": "穿戴甲", "salesRows": 91376, "salesAsin": 12099, "infoRows": 7859, "infoAsin": 7859, "minMonth": "2024-01", "maxMonth": "2026-05", "infoMaxMonth": "2025-12", "status": "需加工", "note": "销售表持续到 2026-05，属性表最近月份落后，需要确认属性刷新节奏。" },
+    { "name": "彩胶", "salesRows": 82084, "salesAsin": 7489, "infoRows": 7294, "infoAsin": 7289, "minMonth": "2024-01", "maxMonth": "2026-05", "infoMaxMonth": "2026-04", "status": "直接可用", "note": "销售表和属性表覆盖较完整，可作为首个多品线样板。" },
+    { "name": "假睫毛", "salesRows": 64307, "salesAsin": 11455, "infoRows": 11455, "infoAsin": 11455, "minMonth": "2023-12", "maxMonth": "2025-05", "infoMaxMonth": "2025-05", "status": "直接可用", "note": "历史覆盖完整，但最近月份不到 2026，需要确认是否仍在月报范围。" },
+    { "name": "指甲油", "salesRows": 39182, "salesAsin": 5785, "infoRows": 5761, "infoAsin": 5761, "minMonth": "2024-05", "maxMonth": "2025-09", "infoMaxMonth": "2025-09", "status": "直接可用", "note": "销售与属性月份一致，适合做历史品线分析。" },
+    { "name": "功能胶", "salesRows": 31092, "salesAsin": 3039, "infoRows": 1605, "infoAsin": 1605, "minMonth": "2023-07", "maxMonth": "2026-05", "infoMaxMonth": "2026-05", "status": "需加工", "note": "属性 ASIN 少于销售 ASIN，需确认属性补齐策略。" },
+    { "name": "假指甲", "salesRows": 20682, "salesAsin": 2130, "infoRows": 1740, "infoAsin": 1696, "minMonth": "2025-01", "maxMonth": "2026-05", "infoMaxMonth": "2026-05", "status": "需加工", "note": "销售与属性均有最近月份，但属性覆盖仍少于销售。" },
+    { "name": "美甲灯", "salesRows": 5973, "salesAsin": 986, "infoRows": 819, "infoAsin": 819, "minMonth": "2025-01", "maxMonth": "2026-05", "infoMaxMonth": "2026-05", "status": "需加工", "note": "灯具字段需要读取 nail_lamp_* 专属属性。" },
+    { "name": "美甲笔", "salesRows": 5831, "salesAsin": 1188, "infoRows": 1106, "infoAsin": 1106, "minMonth": "2025-01", "maxMonth": "2025-09", "infoMaxMonth": "2025-09", "status": "直接可用", "note": "历史数据可用，最近月度需确认是否已停更。" },
+    { "name": "构建胶", "salesRows": 4862, "salesAsin": 728, "infoRows": 730, "infoAsin": 730, "minMonth": "2024-01", "maxMonth": "2025-09", "infoMaxMonth": "2025-10", "status": "直接可用", "note": "属性表覆盖略多于销售表，需确认跨月属性快照。" },
+    { "name": "拉线胶", "salesRows": 4639, "salesAsin": 629, "infoRows": 509, "infoAsin": 509, "minMonth": "2024-01", "maxMonth": "2025-02", "infoMaxMonth": "2025-02", "status": "需加工", "note": "数据量较小，适合先做结构和样例验证。" },
+    { "name": "魔镜粉", "salesRows": 3427, "salesAsin": 552, "infoRows": 532, "infoAsin": 532, "minMonth": "2024-01", "maxMonth": "2025-09", "infoMaxMonth": "2025-12", "status": "直接可用", "note": "属性表更新晚于销售表，需确认使用最新属性还是同月属性。" },
+    { "name": "彩胶初学者套装", "salesRows": 2553, "salesAsin": 320, "infoRows": 237, "infoAsin": 237, "minMonth": "2025-01", "maxMonth": "2026-05", "infoMaxMonth": "2026-05", "status": "需加工", "note": "可与彩胶联动分析，但首版仍作为独立 source_date。" }
+  ],
+  "commonMetrics": [
+    { "field": "s_date", "label": "月份", "source": "C1.s_date / C2.s_date", "status": "直接可用", "sample": "2026-05", "note": "月度快照字段。" },
+    { "field": "asin", "label": "ASIN", "source": "C1.asin / C2.asin", "status": "直接可用", "sample": "B0DJXQBBHM", "note": "两表主关联键之一。" },
+    { "field": "source_date", "label": "品线", "source": "C1.source_date / C2.source_date", "status": "直接可用", "sample": "彩胶", "note": "首版用作动态品线维度。" },
+    { "field": "country_code", "label": "市场", "source": "C1.country_code / C2.country_code", "status": "需加工", "sample": "US / 英国 / 德国", "note": "属性表存在中文国家名，需要标准化。" },
+    { "field": "brand", "label": "品牌", "source": "C1.brand / C2.brand", "status": "需加工", "sample": "Beetles Gel Polish", "note": "存在空品牌，需要品牌清洗。" },
+    { "field": "title", "label": "标题", "source": "C1.title / C2.title", "status": "直接可用", "sample": "Gel Nail Polish Set", "note": "优先用 C2 属性表补充。" },
+    { "field": "image_url", "label": "图片", "source": "C1.image_url / C2.image_url", "status": "直接可用", "sample": "https://...", "note": "图片 URL 可用于样例卡。" },
+    { "field": "amount_from_by", "label": "销售数量候选", "source": "C1.amount_from_by", "status": "异常/待确认", "sample": "100", "note": "字段名与样例关系显示更像销量，需业务确认。" },
+    { "field": "sales_from_by", "label": "销售额候选", "source": "C1.sales_from_by", "status": "异常/待确认", "sample": "699", "note": "结合 price=6.99 时更像销售额。" },
+    { "field": "price_from_by_m", "label": "价格", "source": "C1.price_from_by_m", "status": "直接可用", "sample": "6.99", "note": "可用于价格段与 ASP 校验。" },
+    { "field": "asp_from_by", "label": "ASP", "source": "C1.asp_from_by", "status": "直接可用", "sample": "6.99", "note": "需与销售额/销量口径确认。" },
+    { "field": "price_from_by_range", "label": "价格段", "source": "C1.price_from_by_range", "status": "直接可用", "sample": "[5,9.99)", "note": "可直接用于分层分析。" }
+  ],
+  "lineDetail": {
+    "name": "彩胶",
+    "salesFillRates": [
+      { "field": "s_date", "label": "月份", "fillRate": 1, "status": "直接可用" },
+      { "field": "asin", "label": "ASIN", "fillRate": 1, "status": "直接可用" },
+      { "field": "brand", "label": "品牌", "fillRate": 0.95, "status": "需加工" },
+      { "field": "amount_from_by", "label": "销售数量候选", "fillRate": 0.97, "status": "异常/待确认" },
+      { "field": "sales_from_by", "label": "销售额候选", "fillRate": 0.96, "status": "异常/待确认" },
+      { "field": "price_from_by_m", "label": "价格", "fillRate": 0.98, "status": "直接可用" },
+      { "field": "sales_season", "label": "销售季节", "fillRate": 0, "status": "缺失" },
+      { "field": "days_listed", "label": "上架天数", "fillRate": 0, "status": "缺失" }
+    ],
+    "infoFillRates": [
+      { "field": "color_gel_is_hema_free", "label": "HEMA Free", "fillRate": 0.98, "status": "直接可用" },
+      { "field": "color_gel_category_old", "label": "胶体细分", "fillRate": 0.95, "status": "直接可用" },
+      { "field": "color_gel_color", "label": "颜色", "fillRate": 0.97, "status": "直接可用" },
+      { "field": "color_gel_quantity", "label": "颜色支数", "fillRate": 0.96, "status": "直接可用" },
+      { "field": "color_gel_net_volume", "label": "容量", "fillRate": 0.55, "status": "需加工" }
+    ],
+    "salesSamples": [
+      { "s_date": "2024-01", "asin": "B00YAZ9UPW", "source_date": "彩胶", "brand": "Vishine", "amount_from_by": 100, "sales_from_by": 699, "price_from_by_m": 6.99, "price_from_by_range": "[5,9.99)" },
+      { "s_date": "2024-01", "asin": "B07HKGYFW9", "source_date": "彩胶", "brand": "Makartt", "amount_from_by": 100, "sales_from_by": 1699, "price_from_by_m": 16.99, "price_from_by_range": "[15,19.99)" }
+    ],
+    "infoSamples": [
+      { "s_date": "2024-01", "asin": "B0CDD8G4N5", "source_date": "彩胶", "brand": "Gaoy", "color_gel_is_hema_free": "否", "color_gel_category_old": "纯色胶", "color_gel_color": "混合色系", "color_gel_quantity": "12色", "color_gel_one_color_one_impression": "否" },
+      { "s_date": "2024-01", "asin": "B0CQ8XGFLW", "source_date": "彩胶", "brand": "Daisy Dnd", "color_gel_color": "Pink粉红色", "color_gel_quantity": "1色" }
+    ]
+  },
+  "attributeGroups": [
+    {
+      "id": "color_gel",
+      "name": "彩胶属性",
+      "prefix": "color_gel_",
+      "fields": ["color_gel_is_hema_free", "color_gel_sub_category", "color_gel_net_volume", "color_gel_category_class", "color_gel_category_old", "color_gel_seasonal_collection", "color_gel_color", "color_gel_quantity", "color_gel_one_color_one_impression"]
+    },
+    {
+      "id": "press_on_nails",
+      "name": "穿戴甲属性",
+      "prefix": "press_on_nails_",
+      "fields": ["press_on_nails_product_tier", "press_on_nails_nail_length", "press_on_nails_target_age_group", "press_on_nails_nail_shape", "press_on_nails_design_theme"]
+    },
+    {
+      "id": "eyelashes",
+      "name": "假睫毛属性",
+      "prefix": "eyelashes_",
+      "fields": ["eyelashes_lash_length", "eyelashes_curl_degree", "eyelashes_style", "eyelashes_sub_category", "eyelashes_quantity", "eyelashes_fluffiness", "eyelashes_density"]
+    },
+    {
+      "id": "nail_lamp",
+      "name": "美甲灯属性",
+      "prefix": "nail_lamp_",
+      "fields": ["nail_lamp_type", "nail_lamp_price_range", "nail_lamp_bead_count", "nail_lamp_is_elec", "nail_lamp_included_func", "nail_lamp_color"]
+    }
+  ],
+  "anomalies": [
+    { "priority": "P0", "status": "异常/待确认", "line": "全部品线", "field": "amount_from_by / sales_from_by", "reason": "字段名与样例数值关系存在歧义。", "suggestion": "确认 amount 是否为销量、sales 是否为销售额，再固化指标命名。" },
+    { "priority": "P0", "status": "异常/待确认", "line": "全部品线", "field": "source_date", "reason": "同 ASIN 同月两表可能出现品线不一致。", "suggestion": "建立分类冲突队列，优先以属性表还是销售表需业务确认。" },
+    { "priority": "P0", "status": "缺失", "line": "全部品线", "field": "first_category / second_category / third_category", "reason": "两张表字段存在但基本为空。", "suggestion": "首版使用 first_type / second_type / detail_type 和 source_date 替代。" },
+    { "priority": "P1", "status": "缺失", "line": "全部品线", "field": "sales_season / days_listed", "reason": "销售表字段存在但为空。", "suggestion": "若需要季节与上架天数，需从第三方上架时间或采集系统补齐。" },
+    { "priority": "P1", "status": "需加工", "line": "全部品线", "field": "country_code", "reason": "销售表为 US，属性表存在 US、英国、德国。", "suggestion": "统一成 ISO 市场编码后再跨市场汇总。" },
+    { "priority": "P1", "status": "需加工", "line": "全部品线", "field": "brand", "reason": "两表存在空品牌。", "suggestion": "通过标题识别或品牌字典补齐。" },
+    { "priority": "P2", "status": "需加工", "line": "穿戴甲", "field": "属性表月份", "reason": "C2 最近月份落后于 C1。", "suggestion": "首版标记缺口，不自动用 ASIN 最新属性跨月回填。" }
+  ],
+  "sources": [
+    { "id": "C1", "purpose": "竞品月度销售/价格事实", "table": "dws.dws_pro_competition_product_sales_info_basic_df", "status": "可访问", "fieldCount": 27, "sampleRows": 10, "sampleStatus": "已抽样", "notes": "作为多品线销售、价格、ASP、价格段起点。" },
+    { "id": "C2", "purpose": "竞品产品属性宽表", "table": "dws.dws_pro_competition_product_info_basic_df", "status": "可访问", "fieldCount": 99, "sampleRows": 10, "sampleStatus": "已抽样", "notes": "作为标题、图片、品牌和品线专属属性起点。" }
+  ],
+  "notes": [
+    "首版只使用两张 dws 竞品表，不接入 BT 主数据、广告、搜索、库存和评论表。",
+    "品线按 source_date 动态识别，待定分类显式标为异常/待确认。",
+    "离线 seed 是只读扫描摘要，实时接口可刷新结构、样例和填充率。"
+  ]
+}

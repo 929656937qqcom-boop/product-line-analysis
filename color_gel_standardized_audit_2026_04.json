@@ -1,0 +1,252 @@
+{
+  "context": {
+    "source_date": "彩胶",
+    "as_of_month": "2026-04",
+    "table": "mid_color_gel_standardized_asin_monthly",
+    "total_rows": 45166,
+    "month_rows": 2869,
+    "month_sales": 8109340.0,
+    "standard_config": "product_dimension_standard.yaml",
+    "fallback_mapping": "data\\manual\\color_gel_attribute_fallback_mapping.csv",
+    "fallback_mapping_rows": 4411,
+    "unmapped_csv_rows": 0,
+    "market_amount_filter": "amount >= 50"
+  },
+  "coverage": [
+    {
+      "field": "s04_segment_name",
+      "mapped_sales": 8109340.0,
+      "unmapped_sales": 0.0,
+      "coverage_pct": 100.0
+    },
+    {
+      "field": "s05_price_band_standard",
+      "mapped_sales": 8109340.0,
+      "unmapped_sales": 0.0,
+      "coverage_pct": 100.0
+    },
+    {
+      "field": "s05_color_family_standard",
+      "mapped_sales": 8109340.0,
+      "unmapped_sales": 0.0,
+      "coverage_pct": 100.0
+    },
+    {
+      "field": "s05_bottle_craft_standard",
+      "mapped_sales": 8109340.0,
+      "unmapped_sales": 0.0,
+      "coverage_pct": 100.0
+    },
+    {
+      "field": "s05_color_count_standard",
+      "mapped_sales": 8109340.0,
+      "unmapped_sales": 0.0,
+      "coverage_pct": 100.0
+    },
+    {
+      "field": "s05_gel_type_standard",
+      "mapped_sales": 8109340.0,
+      "unmapped_sales": 0.0,
+      "coverage_pct": 100.0
+    }
+  ],
+  "note": "合规&安全标准当前只有 HEMA Free，缺 TPO；标准表保留 partial_source_missing 状态，不做完整四象限结论。",
+  "top_values": {
+    "s04": [
+      {
+        "value": "纯色",
+        "asin_count": 1153,
+        "sales": 3689274.0
+      },
+      {
+        "value": "猫眼",
+        "asin_count": 619,
+        "sales": 1466655.0
+      },
+      {
+        "value": "透色",
+        "asin_count": 489,
+        "sales": 1272213.5
+      },
+      {
+        "value": "混合套组",
+        "asin_count": 304,
+        "sales": 1233979.5
+      },
+      {
+        "value": "闪粉",
+        "asin_count": 208,
+        "sales": 277926.0
+      },
+      {
+        "value": "螺纹",
+        "asin_count": 54,
+        "sales": 108252.5
+      },
+      {
+        "value": "温变",
+        "asin_count": 28,
+        "sales": 32569.5
+      },
+      {
+        "value": "夜光",
+        "asin_count": 14,
+        "sales": 28470.0
+      }
+    ],
+    "price_range": [
+      {
+        "value": "5-9.99",
+        "asin_count": 2040,
+        "sales": 3851696.5
+      },
+      {
+        "value": "10-14.99",
+        "asin_count": 260,
+        "sales": 979767.5
+      },
+      {
+        "value": "20-24.99",
+        "asin_count": 98,
+        "sales": 776266.5
+      },
+      {
+        "value": "15-19.99",
+        "asin_count": 193,
+        "sales": 703667.5
+      },
+      {
+        "value": "25-29.99",
+        "asin_count": 95,
+        "sales": 688260.5
+      },
+      {
+        "value": "60+",
+        "asin_count": 30,
+        "sales": 456830.5
+      },
+      {
+        "value": "35-39.99",
+        "asin_count": 42,
+        "sales": 427740.0
+      },
+      {
+        "value": "45-49.99",
+        "asin_count": 5,
+        "sales": 80084.0
+      },
+      {
+        "value": "0-4.99",
+        "asin_count": 97,
+        "sales": 69525.0
+      },
+      {
+        "value": "30-34.99",
+        "asin_count": 8,
+        "sales": 69503.0
+      },
+      {
+        "value": "55-59.99",
+        "asin_count": 1,
+        "sales": 5999.0
+      }
+    ],
+    "color_count": [
+      {
+        "value": "1色",
+        "asin_count": 1717,
+        "sales": 2967797.5
+      },
+      {
+        "value": "6色",
+        "asin_count": 805,
+        "sales": 2303961.0
+      },
+      {
+        "value": "20色",
+        "asin_count": 81,
+        "sales": 605583.0
+      },
+      {
+        "value": "36色",
+        "asin_count": 28,
+        "sales": 492856.0
+      },
+      {
+        "value": "24色",
+        "asin_count": 24,
+        "sales": 324454.5
+      },
+      {
+        "value": "55色",
+        "asin_count": 12,
+        "sales": 238693.5
+      },
+      {
+        "value": "32色",
+        "asin_count": 12,
+        "sales": 202389.5
+      },
+      {
+        "value": "2色",
+        "asin_count": 33,
+        "sales": 160652.0
+      },
+      {
+        "value": "26-31色",
+        "asin_count": 17,
+        "sales": 147707.0
+      },
+      {
+        "value": "100色+",
+        "asin_count": 8,
+        "sales": 136338.5
+      },
+      {
+        "value": "39色",
+        "asin_count": 10,
+        "sales": 124166.0
+      },
+      {
+        "value": "56-99色",
+        "asin_count": 10,
+        "sales": 112623.5
+      },
+      {
+        "value": "25色",
+        "asin_count": 19,
+        "sales": 102964.0
+      },
+      {
+        "value": "7-10色",
+        "asin_count": 32,
+        "sales": 60771.0
+      },
+      {
+        "value": "11-19色",
+        "asin_count": 26,
+        "sales": 58693.0
+      },
+      {
+        "value": "40-54色",
+        "asin_count": 13,
+        "sales": 27790.0
+      },
+      {
+        "value": "21-23色",
+        "asin_count": 11,
+        "sales": 20577.0
+      },
+      {
+        "value": "3-5色",
+        "asin_count": 8,
+        "sales": 16766.0
+      },
+      {
+        "value": "33-35色",
+        "asin_count": 3,
+        "sales": 4557.0
+      }
+    ]
+  }
+}

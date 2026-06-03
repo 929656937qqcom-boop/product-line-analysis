@@ -1,0 +1,191 @@
+{
+  "version": "2026-05-20",
+  "source_table": "dws.dws_profit_month_realtime_report_di",
+  "snapshot_rule": "每个 statistical_time 取最新 etl_time；彩胶主报告取 country_code=US 且 firstType=彩胶，不合并彩胶初学者套装。",
+  "inventory_turnover_sources": {
+    "profit_table": "dws.dws_profit_month_realtime_report_di",
+    "finished_goods_inventory_table": "dwd.dwd_scm_finished_goods_full_inventory_fact_wide_df",
+    "abandoned_source": "ods.ods_plan_asin_weekly_sales_df 已废弃，不再用于库存周转；计划销售表波动大，只能做预测参考，不能做经营周转结果。",
+    "profit_snapshot_rule": "分子取利润表报告月最新 etl_time 快照，scope 为 country_code=US 且 firstType=彩胶。",
+    "inventory_snapshot_rule": "分母取 DWD 在售库存表报告月内每天最新 etl_time 快照，按日估算库存成本后取月均值。",
+    "scope_rule": "库存表取 firstType=彩胶、country_name=美国，不限定 channel，按 US 彩胶全渠道库存成本计算；如后续需要纯 AMZ 经营版，可单独增加 channel=AMAZON 的派生指标。",
+    "unit_cost_rule": "库存成本单价优先按同月利润表 SKU 的 ABS(product_cost)/sales_volume 计算，其次按 ASIN 计算；仍未匹配时使用当月 US 彩胶平均产品成本单价兜底，并展示成本覆盖率。"
+  },
+  "html_kpi_tooltips": {
+    "市场大盘销售额": "市占表彩胶大盘销售额，经 BT 官方利润表 sales_revenue 反向校准：大盘销售额 = 市占表大盘销售额 × 月度销售额校准系数。",
+    "市场大盘销量": "市占表彩胶大盘销量，经 BT 官方利润表 sales_volume 反向校准：大盘销量 = 市占表大盘销量 × 月度销量校准系数。",
+    "大盘销售额": "当前分析对象在彩胶大盘中的销售额；维度页按该维度值聚合，并应用市占表反向校准系数。",
+    "大盘销量": "当前分析对象在彩胶大盘中的销量；维度页按该维度值聚合，并应用市占表反向校准系数。",
+    "大盘 ASP": "大盘 ASP = 大盘销售额 / 大盘销量。维度页按当前维度值计算。",
+    "占大盘": "当前维度值销售额 / 彩胶大盘总销售额。",
+    "Top 5 集中度": "当前维度值下销售额 Top 5 品牌合计销售额 / 该维度值大盘销售额。",
+    "BT 销售额": "BT 官方销售额，来源 dws.dws_profit_month_realtime_report_di 的 sales_revenue；筛选 country_code=US、firstType=彩胶、每月最新 etl_time。",
+    "BT 销量": "BT 官方销量，来源 dws.dws_profit_month_realtime_report_di 的 sales_volume；筛选 country_code=US、firstType=彩胶、每月最新 etl_time。",
+    "BT 销售额市占率": "BT 销售额 / 修正后彩胶大盘销售额。",
+    "BT ASP": "BT ASP = BT 官方销售额 sales_revenue / BT 官方销量 sales_volume。",
+    "BT 运营渠道利润额": "运营渠道利润额，来源 dws.dws_profit_month_realtime_report_di 的 operation_bonus_profit 汇总；只是展示名改为运营渠道利润，不改变底数口径。",
+    "BT 运营渠道利润率": "运营渠道利润率 = SUM(operation_bonus_profit) / SUM(sales_revenue) × 100。",
+    "运营渠道利润率": "运营渠道利润率 = SUM(operation_bonus_profit) / SUM(sales_revenue) × 100。",
+    "退货率": "退货率 = 售后数量 after_quantity / BT 官方销量 sales_volume。",
+    "FBA尾程费比": "FBA尾程费比 = ABS(尾程物流交易费用 logistics_transaction_fee) / BT 官方销售额 sales_revenue。",
+    "头程物流费比": "头程物流费比 = ABS(头程成本 inbound_shipping_cost) / BT 官方销售额 sales_revenue。",
+    "采购费比": "采购费比 = ABS(产品成本 product_cost) / BT 官方销售额 sales_revenue；不包含头程物流费。",
+    "库存周转/年": "库存周转/年 = 当月净销售出库总成本 / 当月平均库存总成本 × 12。分子为 SUM(ABS(product_cost))；分母为库存六项数量 × 成本单价的日均库存成本。",
+    "ROIC": "ROIC = 运营渠道利润率 × 库存周转/年。运营渠道利润率 = SUM(operation_bonus_profit) / SUM(sales_revenue) × 100；库存周转/年 = 当月净销售出库总成本 / 当月平均库存总成本 × 12。",
+    "冗余库存": "冗余库存 = FBA 90+ 库龄库存合计值，来源 mid_bt_inventory_turnover_monthly.avg_fba_stale_90_plus_qty；占比 = fba_stale_90_plus_rate_pct。",
+    "广告曝光": "站内广告曝光，来源 ads.ads_mkt_month_sid_asin_metrics_summary 的 ato_month_amz_sid_asin_ad_Impressions，按 time_day 月份、US、彩胶、ASIN 汇总。",
+    "广告点击": "站内广告点击，来源 ads.ads_mkt_month_sid_asin_metrics_summary 的 ato_month_amz_sid_asin_ad_Clicks。",
+    "站内广告花费": "站内广告花费，来源 ads.ads_mkt_month_sid_asin_metrics_summary 的 ato_month_amz_sid_asin_ad_AdSpend；不同于利润表 total_promo_fee，后者为站内+站外+其他推广费合计。",
+    "广告销售额": "广告归因销售额，来源 ads.ads_mkt_month_sid_asin_metrics_summary 的 ato_month_amz_sid_asin_ad_AdSalesAmount。",
+    "广告 CTR": "广告 CTR = 广告点击 clicks / 广告曝光 impressions × 100。",
+    "广告 CVR": "广告 CVR = 广告订单 ad_orders / 广告点击 clicks × 100。",
+    "广告 CPC": "广告 CPC = 站内广告花费 ad_spend / 广告点击 clicks。",
+    "广告 ACOS": "广告 ACOS = 站内广告花费 ad_spend / 广告销售额 ad_sales × 100。",
+    "广告 ROAS": "广告 ROAS = 广告销售额 ad_sales / 站内广告花费 ad_spend。",
+    "站内广告 TACoS": "站内广告 TACoS = ABS(广告月表站内广告花费 ad_spend) / 广告月表销售额 total_sales × 100；分子分母均来源 ads.ads_mkt_month_sid_asin_metrics_summary，不使用利润表 total_promo_fee 或 sales_revenue。",
+    "搜索词数": "近 4 周 BT 彩胶 ASIN 出现过的搜索词数量，来源 ods.ods_sqt_bi_bi_amazon_asin_view_df，按搜索词聚合。",
+    "搜索购买份额": "搜索购买份额 = SUM(周期BT购买量) / SUM(周期总购买量) × 100。周期BT购买量为 search_query + pullStartDate + pullEndDate 下 SUM(purchasesAsinQty)，周期总购买量为同周期 MAX(purchasesTotal)；跨近4周窗口后再求和，不能用跨周期 MAX 分母。",
+    "搜索点击份额": "搜索点击份额 = SUM(hitsAsinQty) / SUM(hitsTotal) × 100，表示 BT ASIN 在这些搜索词点击量中的份额。",
+    "搜索曝光份额": "搜索曝光份额 = SUM(exposureAsinQty) / SUM(exposureTotalQty) × 100，表示 BT ASIN 在这些搜索词曝光量中的份额。",
+    "品牌词搜索量": "近4周搜索词中包含 Beetles 及拼写变体的查询量；Btartbox、Btartboxnails 当前按竞品品牌词处理。按 search_query + pullStartDate + pullEndDate 取 MAX(searchQueryQty) 去重，再跨周期求和。",
+    "品牌词/非品牌词占比": "品牌词查询量 / 当前搜索词窗口总查询量；非品牌词占比 = 100% - 品牌词占比。该指标只看品牌词与非品牌词二分，不等同于下方规则词篮的加总。",
+    "Branded Search YoY": "品牌词搜索量相对去年同期同一近4周窗口的同比变化。",
+    "品类词购买份额": "品类词内 BT ASIN 购买量 / 该类词总购买量。品类词由 query 文本规则识别，购买份额沿用搜索购买份额的周期汇总口径。"
+  },
+  "reserved_source_fields": {
+    "gross_profit": {
+      "display_name": "毛利额",
+      "source_field": "gross_profit",
+      "unit": "USD",
+      "aggregation": "sum",
+      "report_usage": "底层经营表保留字段，仅用于对账和后续扩展；当前 HTML 主分析不作为正式指标展示"
+    },
+    "gross_profit_rate": {
+      "display_name": "毛利率",
+      "source_field": "gross_profit_rate",
+      "unit": "%",
+      "aggregation": "calculated_weighted",
+      "formula": "SUM(gross_profit) / SUM(sales_revenue) * 100",
+      "report_usage": "底层经营表保留字段，仅用于对账和后续扩展；当前 HTML 主分析不作为正式指标展示"
+    }
+  },
+  "metrics": {
+    "bt_sales_revenue": {
+      "display_name": "BT 销售额",
+      "source_field": "sales_revenue",
+      "unit": "USD",
+      "aggregation": "sum",
+      "report_usage": "BT 官方销售额、市占表反向修正基准"
+    },
+    "bt_sales_volume": {
+      "display_name": "BT 销量",
+      "source_field": "sales_volume",
+      "unit": "件",
+      "aggregation": "sum",
+      "report_usage": "BT 官方销量、市占表反向修正基准"
+    },
+    "profit_amount": {
+      "display_name": "运营渠道利润额",
+      "business_name": "运营渠道利润额",
+      "source_field": "operation_bonus_profit",
+      "unit": "USD",
+      "aggregation": "sum",
+      "report_usage": "报告中的运营渠道利润额指标"
+    },
+    "profit_rate": {
+      "display_name": "运营渠道利润率",
+      "business_name": "运营渠道利润率(%)",
+      "source_field": "operation_bonus_rate",
+      "unit": "%",
+      "aggregation": "calculated_weighted",
+      "formula": "SUM(operation_bonus_profit) / SUM(sales_revenue) * 100",
+      "report_usage": "报告中的运营渠道利润率指标；聚合层不用简单平均行级 rate"
+    },
+    "ad_total_fee": {
+      "display_name": "推广费合计",
+      "business_name": "推广费合计(负值)",
+      "source_field": "total_promo_fee",
+      "unit": "USD",
+      "aggregation": "sum",
+      "report_usage": "站内+站外+其他推广费合计，源表为负值"
+    },
+    "logistics_fba_fee": {
+      "display_name": "FBA尾程物流费",
+      "business_name": "尾程物流交易费用(负值)",
+      "source_field": "logistics_transaction_fee",
+      "unit": "USD",
+      "aggregation": "sum",
+      "report_usage": "FBA 尾程物流费用，源表为负值"
+    },
+    "logistics_inbound_fee": {
+      "display_name": "头程物流费",
+      "business_name": "头程成本(负值)",
+      "source_field": "inbound_shipping_cost",
+      "unit": "USD",
+      "aggregation": "sum",
+      "report_usage": "头程物流成本，源表为负值"
+    },
+    "purchase_cost": {
+      "display_name": "产品成本",
+      "business_name": "产品成本",
+      "source_field": "product_cost",
+      "unit": "USD",
+      "aggregation": "sum",
+      "report_usage": "产品采购成本，不包含头程物流费；头程只归入 logistics_inbound_fee"
+    },
+    "return_count": {
+      "display_name": "退货数",
+      "business_name": "售后数量",
+      "source_field": "after_quantity",
+      "unit": "件",
+      "aggregation": "sum",
+      "report_usage": "售后/退货数量"
+    },
+    "net_sales_out_cost": {
+      "display_name": "当月净销售出库总成本",
+      "source_table": "dws.dws_profit_month_realtime_report_di",
+      "source_field": "product_cost",
+      "unit": "USD",
+      "aggregation": "sum_abs",
+      "formula": "SUM(ABS(product_cost))",
+      "report_usage": "库存周转分子；沿用采购费/产品成本口径，不包含头程物流费"
+    },
+    "avg_inventory_cost": {
+      "display_name": "当月全渠道平均库存总成本",
+      "source_table": "dwd.dwd_scm_finished_goods_full_inventory_fact_wide_df",
+      "source_fields": [
+        "check_system_inventory_qty",
+        "fba_available_inventory",
+        "check_total_onway_qty",
+        "overseas_inventory_qty",
+        "awd_available_qty",
+        "awd_to_fba_onway_qty"
+      ],
+      "unit": "USD",
+      "aggregation": "daily_avg",
+      "formula": "AVG(日度SUM((系统库存 + FBA可用库存 + 总在途 + 海外仓库存 + AWD可用量 + AWD转FBA在途) * 产品成本单价))",
+      "report_usage": "库存周转分母；当前按美国全渠道库存计算"
+    },
+    "inventory_turnover": {
+      "display_name": "库存周转/年",
+      "unit": "次/年",
+      "aggregation": "calculated",
+      "formula": "SUM(ABS(product_cost)) / 当月平均库存总成本 * 12",
+      "report_usage": "横向经营指标中的库存周转；同时保留月周转次数、年化周转天数、月度周转天数用于追溯"
+    },
+    "roic": {
+      "display_name": "ROIC",
+      "unit": "%",
+      "aggregation": "calculated",
+      "formula": "运营渠道利润率 * 库存周转/年",
+      "report_usage": "横向经营指标；用运营渠道利润率衡量利润效率，用库存周转/年衡量资金周转效率"
+    },
+    "gross_profit": {
+      "display_name": "毛利额",
+      "source_field": "gross_profit",
+      "unit": "USD",
+      "aggregation": "sum",
+      "report_usage": "底层经营表保留字段，仅用于对账和后续扩展；当前 HTML 主分析不作为正式指标展示"
+    }
+  }
+}

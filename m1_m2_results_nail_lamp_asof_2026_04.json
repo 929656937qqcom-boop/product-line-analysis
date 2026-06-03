@@ -1,0 +1,2365 @@
+{
+  "data_quality": {
+    "raw_info_rows": 41876,
+    "raw_sales_rows": 652150,
+    "info_total_rows": 41876,
+    "info_loaded_rows": 41876,
+    "sales_total_rows": 652150,
+    "sales_loaded_rows": 652150,
+    "mid_product_master_rows": 41755,
+    "mid_monthly_sales_rows": 652150,
+    "mid_monthly_summary_rows": 7241,
+    "date_range": "2023-07 ~ 2026-05",
+    "bt_asin_count": 3042,
+    "price_range_clean_coverage": "54.45%",
+    "source_date_distribution": [
+      {
+        "source_date": "待定分类-产品部",
+        "rows": 296215,
+        "asins": 43955
+      },
+      {
+        "source_date": "穿戴甲",
+        "rows": 91424,
+        "asins": 12099
+      },
+      {
+        "source_date": "彩胶",
+        "rows": 81970,
+        "asins": 7487
+      },
+      {
+        "source_date": "假睫毛",
+        "rows": 64307,
+        "asins": 11455
+      },
+      {
+        "source_date": "指甲油",
+        "rows": 39182,
+        "asins": 5785
+      },
+      {
+        "source_date": "功能胶",
+        "rows": 31083,
+        "asins": 3039
+      },
+      {
+        "source_date": "假指甲",
+        "rows": 20685,
+        "asins": 2130
+      },
+      {
+        "source_date": "美甲灯",
+        "rows": 5971,
+        "asins": 986
+      },
+      {
+        "source_date": "美甲笔",
+        "rows": 5831,
+        "asins": 1188
+      },
+      {
+        "source_date": "构建胶",
+        "rows": 4862,
+        "asins": 728
+      },
+      {
+        "source_date": "拉线胶",
+        "rows": 4639,
+        "asins": 629
+      },
+      {
+        "source_date": "魔镜粉",
+        "rows": 3427,
+        "asins": 552
+      },
+      {
+        "source_date": "彩胶初学者套装",
+        "rows": 2554,
+        "asins": 320
+      }
+    ],
+    "analysis_product_line_dimension_rows": [
+      {
+        "dimension_name": "_total",
+        "rows": 16
+      },
+      {
+        "dimension_name": "brand",
+        "rows": 1568
+      },
+      {
+        "dimension_name": "lamp_type",
+        "rows": 104
+      },
+      {
+        "dimension_name": "price_range",
+        "rows": 174
+      }
+    ]
+  },
+  "M1_1_market_trend": [
+    {
+      "s_date": "2025-01",
+      "source_date": "假指甲",
+      "total_sales": 3720056.0,
+      "total_amount": 350300.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "假指甲",
+      "total_sales": 3951510.0,
+      "total_amount": 369250.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "假指甲",
+      "total_sales": 3793736.0,
+      "total_amount": 371900.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "假指甲",
+      "total_sales": 3543474.0,
+      "total_amount": 338300.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "假指甲",
+      "total_sales": 2994619.0,
+      "total_amount": 312650.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "假指甲",
+      "total_sales": 3684933.0,
+      "total_amount": 351150.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "假指甲",
+      "total_sales": 4395436.0,
+      "total_amount": 420400.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "假指甲",
+      "total_sales": 3755288.0,
+      "total_amount": 370450.0
+    },
+    {
+      "s_date": "2025-09",
+      "source_date": "假指甲",
+      "total_sales": 3664295.0,
+      "total_amount": 352700.0
+    },
+    {
+      "s_date": "2025-10",
+      "source_date": "假指甲",
+      "total_sales": 3786921.0,
+      "total_amount": 371500.0
+    },
+    {
+      "s_date": "2025-11",
+      "source_date": "假指甲",
+      "total_sales": 3782934.0,
+      "total_amount": 404450.0
+    },
+    {
+      "s_date": "2025-12",
+      "source_date": "假指甲",
+      "total_sales": 5027685.0,
+      "total_amount": 478150.0
+    },
+    {
+      "s_date": "2026-01",
+      "source_date": "假指甲",
+      "total_sales": 3945432.5,
+      "total_amount": 383300.0
+    },
+    {
+      "s_date": "2026-02",
+      "source_date": "假指甲",
+      "total_sales": 3880702.5,
+      "total_amount": 376800.0
+    },
+    {
+      "s_date": "2026-03",
+      "source_date": "假指甲",
+      "total_sales": 3820473.5,
+      "total_amount": 377900.0
+    },
+    {
+      "s_date": "2026-04",
+      "source_date": "假指甲",
+      "total_sales": 3886751.5,
+      "total_amount": 377750.0
+    },
+    {
+      "s_date": "2023-12",
+      "source_date": "假睫毛",
+      "total_sales": 8943452.5,
+      "total_amount": 834300.0
+    },
+    {
+      "s_date": "2024-02",
+      "source_date": "假睫毛",
+      "total_sales": 6712681.16,
+      "total_amount": 680490.0
+    },
+    {
+      "s_date": "2024-03",
+      "source_date": "假睫毛",
+      "total_sales": 7308786.0,
+      "total_amount": 748300.0
+    },
+    {
+      "s_date": "2024-04",
+      "source_date": "假睫毛",
+      "total_sales": 9967315.05,
+      "total_amount": 969500.0
+    },
+    {
+      "s_date": "2024-05",
+      "source_date": "假睫毛",
+      "total_sales": 9146698.5,
+      "total_amount": 886100.0
+    },
+    {
+      "s_date": "2024-06",
+      "source_date": "假睫毛",
+      "total_sales": 9355238.25,
+      "total_amount": 916700.0
+    },
+    {
+      "s_date": "2024-07",
+      "source_date": "假睫毛",
+      "total_sales": 11461828.0,
+      "total_amount": 1102450.0
+    },
+    {
+      "s_date": "2024-08",
+      "source_date": "假睫毛",
+      "total_sales": 12479286.0,
+      "total_amount": 1201100.0
+    },
+    {
+      "s_date": "2024-09",
+      "source_date": "假睫毛",
+      "total_sales": 13628531.0,
+      "total_amount": 1276900.0
+    },
+    {
+      "s_date": "2024-10",
+      "source_date": "假睫毛",
+      "total_sales": 20052358.0,
+      "total_amount": 1453100.0
+    },
+    {
+      "s_date": "2024-11",
+      "source_date": "假睫毛",
+      "total_sales": 16005018.0,
+      "total_amount": 1438150.0
+    },
+    {
+      "s_date": "2024-12",
+      "source_date": "假睫毛",
+      "total_sales": 23896054.5,
+      "total_amount": 1894200.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "假睫毛",
+      "total_sales": 28066560.5,
+      "total_amount": 2182950.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "假睫毛",
+      "total_sales": 33373116.0,
+      "total_amount": 2615100.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "假睫毛",
+      "total_sales": 31468568.0,
+      "total_amount": 2533400.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "假睫毛",
+      "total_sales": 32861426.5,
+      "total_amount": 2579450.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "假睫毛",
+      "total_sales": 35783388.0,
+      "total_amount": 2648100.0
+    },
+    {
+      "s_date": "2023-07",
+      "source_date": "功能胶",
+      "total_sales": 1581123.0,
+      "total_amount": 192819.0
+    },
+    {
+      "s_date": "2023-08",
+      "source_date": "功能胶",
+      "total_sales": 1137781.0,
+      "total_amount": 142939.0
+    },
+    {
+      "s_date": "2023-09",
+      "source_date": "功能胶",
+      "total_sales": 1472333.0,
+      "total_amount": 176260.0
+    },
+    {
+      "s_date": "2023-10",
+      "source_date": "功能胶",
+      "total_sales": 3322800.0,
+      "total_amount": 380841.0
+    },
+    {
+      "s_date": "2023-11",
+      "source_date": "功能胶",
+      "total_sales": 2243372.0,
+      "total_amount": 238367.0
+    },
+    {
+      "s_date": "2023-12",
+      "source_date": "功能胶",
+      "total_sales": 1304552.0,
+      "total_amount": 384329.0
+    },
+    {
+      "s_date": "2024-01",
+      "source_date": "功能胶",
+      "total_sales": 2690942.0,
+      "total_amount": 288882.0
+    },
+    {
+      "s_date": "2024-02",
+      "source_date": "功能胶",
+      "total_sales": 2455602.0,
+      "total_amount": 263992.0
+    },
+    {
+      "s_date": "2024-03",
+      "source_date": "功能胶",
+      "total_sales": 2575127.0,
+      "total_amount": 278525.0
+    },
+    {
+      "s_date": "2024-04",
+      "source_date": "功能胶",
+      "total_sales": 2632030.0,
+      "total_amount": 288430.0
+    },
+    {
+      "s_date": "2024-05",
+      "source_date": "功能胶",
+      "total_sales": 2798917.0,
+      "total_amount": 300876.0
+    },
+    {
+      "s_date": "2024-06",
+      "source_date": "功能胶",
+      "total_sales": 2733436.0,
+      "total_amount": 310626.0
+    },
+    {
+      "s_date": "2024-07",
+      "source_date": "功能胶",
+      "total_sales": 3050443.0,
+      "total_amount": 323876.0
+    },
+    {
+      "s_date": "2024-08",
+      "source_date": "功能胶",
+      "total_sales": 3184097.0,
+      "total_amount": 323060.0
+    },
+    {
+      "s_date": "2024-09",
+      "source_date": "功能胶",
+      "total_sales": 2852000.0,
+      "total_amount": 306158.0
+    },
+    {
+      "s_date": "2024-10",
+      "source_date": "功能胶",
+      "total_sales": 2799012.0,
+      "total_amount": 283801.0
+    },
+    {
+      "s_date": "2024-11",
+      "source_date": "功能胶",
+      "total_sales": 3437879.0,
+      "total_amount": 368026.0
+    },
+    {
+      "s_date": "2024-12",
+      "source_date": "功能胶",
+      "total_sales": 3954995.0,
+      "total_amount": 381700.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "功能胶",
+      "total_sales": 4105717.0,
+      "total_amount": 394900.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "功能胶",
+      "total_sales": 4058252.0,
+      "total_amount": 396500.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "功能胶",
+      "total_sales": 4301987.0,
+      "total_amount": 445800.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "功能胶",
+      "total_sales": 3795456.0,
+      "total_amount": 388050.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "功能胶",
+      "total_sales": 3759695.0,
+      "total_amount": 388700.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "功能胶",
+      "total_sales": 3932538.0,
+      "total_amount": 409650.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "功能胶",
+      "total_sales": 4601014.0,
+      "total_amount": 473800.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "功能胶",
+      "total_sales": 4190440.0,
+      "total_amount": 441500.0
+    },
+    {
+      "s_date": "2025-09",
+      "source_date": "功能胶",
+      "total_sales": 2955421.0,
+      "total_amount": 316450.0
+    },
+    {
+      "s_date": "2025-10",
+      "source_date": "功能胶",
+      "total_sales": 8621798.5,
+      "total_amount": 911350.0
+    },
+    {
+      "s_date": "2025-11",
+      "source_date": "功能胶",
+      "total_sales": 8083661.5,
+      "total_amount": 941150.0
+    },
+    {
+      "s_date": "2025-12",
+      "source_date": "功能胶",
+      "total_sales": 9626603.5,
+      "total_amount": 966150.0
+    },
+    {
+      "s_date": "2026-01",
+      "source_date": "功能胶",
+      "total_sales": 9484151.0,
+      "total_amount": 982650.0
+    },
+    {
+      "s_date": "2026-02",
+      "source_date": "功能胶",
+      "total_sales": 8878856.5,
+      "total_amount": 888500.0
+    },
+    {
+      "s_date": "2026-03",
+      "source_date": "功能胶",
+      "total_sales": 8663083.0,
+      "total_amount": 887350.0
+    },
+    {
+      "s_date": "2026-04",
+      "source_date": "功能胶",
+      "total_sales": 8837369.5,
+      "total_amount": 907150.0
+    },
+    {
+      "s_date": "2024-01",
+      "source_date": "彩胶",
+      "total_sales": 6332203.6,
+      "total_amount": 499810.0
+    },
+    {
+      "s_date": "2024-02",
+      "source_date": "彩胶",
+      "total_sales": 6864263.15,
+      "total_amount": 558520.0
+    },
+    {
+      "s_date": "2024-03",
+      "source_date": "彩胶",
+      "total_sales": 6337091.5,
+      "total_amount": 523650.0
+    },
+    {
+      "s_date": "2024-04",
+      "source_date": "彩胶",
+      "total_sales": 5549643.5,
+      "total_amount": 492400.0
+    },
+    {
+      "s_date": "2024-05",
+      "source_date": "彩胶",
+      "total_sales": 5458613.5,
+      "total_amount": 492500.0
+    },
+    {
+      "s_date": "2024-06",
+      "source_date": "彩胶",
+      "total_sales": 6196145.45,
+      "total_amount": 519405.0
+    },
+    {
+      "s_date": "2024-07",
+      "source_date": "彩胶",
+      "total_sales": 7224751.0,
+      "total_amount": 606100.0
+    },
+    {
+      "s_date": "2024-08",
+      "source_date": "彩胶",
+      "total_sales": 5813358.0,
+      "total_amount": 528850.0
+    },
+    {
+      "s_date": "2024-09",
+      "source_date": "彩胶",
+      "total_sales": 7182362.5,
+      "total_amount": 617850.0
+    },
+    {
+      "s_date": "2024-10",
+      "source_date": "彩胶",
+      "total_sales": 8839308.46,
+      "total_amount": 687520.0
+    },
+    {
+      "s_date": "2024-11",
+      "source_date": "彩胶",
+      "total_sales": 10370281.0,
+      "total_amount": 816050.0
+    },
+    {
+      "s_date": "2024-12",
+      "source_date": "彩胶",
+      "total_sales": 10720413.21,
+      "total_amount": 843679.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "彩胶",
+      "total_sales": 7653824.67,
+      "total_amount": 677987.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "彩胶",
+      "total_sales": 7469801.97,
+      "total_amount": 658653.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "彩胶",
+      "total_sales": 7127761.0,
+      "total_amount": 656300.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "彩胶",
+      "total_sales": 7046032.0,
+      "total_amount": 630000.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "彩胶",
+      "total_sales": 7582319.99,
+      "total_amount": 655478.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "彩胶",
+      "total_sales": 7651215.7,
+      "total_amount": 664242.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "彩胶",
+      "total_sales": 9477876.41,
+      "total_amount": 805553.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "彩胶",
+      "total_sales": 8031426.5,
+      "total_amount": 711500.0
+    },
+    {
+      "s_date": "2025-09",
+      "source_date": "彩胶",
+      "total_sales": 9189500.63,
+      "total_amount": 806684.0
+    },
+    {
+      "s_date": "2025-10",
+      "source_date": "彩胶",
+      "total_sales": 9048194.5,
+      "total_amount": 813850.0
+    },
+    {
+      "s_date": "2025-11",
+      "source_date": "彩胶",
+      "total_sales": 10473899.5,
+      "total_amount": 963350.0
+    },
+    {
+      "s_date": "2025-12",
+      "source_date": "彩胶",
+      "total_sales": 14413954.5,
+      "total_amount": 1074500.0
+    },
+    {
+      "s_date": "2026-01",
+      "source_date": "彩胶",
+      "total_sales": 8711690.0,
+      "total_amount": 745950.0
+    },
+    {
+      "s_date": "2026-02",
+      "source_date": "彩胶",
+      "total_sales": 8127153.0,
+      "total_amount": 707350.0
+    },
+    {
+      "s_date": "2026-03",
+      "source_date": "彩胶",
+      "total_sales": 8511252.0,
+      "total_amount": 759100.0
+    },
+    {
+      "s_date": "2026-04",
+      "source_date": "彩胶",
+      "total_sales": 8109340.0,
+      "total_amount": 704950.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 2295020.5,
+      "total_amount": 82100.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 1909517.2,
+      "total_amount": 69650.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 1976949.5,
+      "total_amount": 78000.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 2047565.5,
+      "total_amount": 76900.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 2141402.5,
+      "total_amount": 79650.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 2190063.5,
+      "total_amount": 80650.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 2743121.5,
+      "total_amount": 101750.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 2299283.5,
+      "total_amount": 84900.0
+    },
+    {
+      "s_date": "2025-09",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 1891390.0,
+      "total_amount": 71500.0
+    },
+    {
+      "s_date": "2025-10",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 1799143.0,
+      "total_amount": 68400.0
+    },
+    {
+      "s_date": "2025-11",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 3141603.5,
+      "total_amount": 134700.0
+    },
+    {
+      "s_date": "2025-12",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 6958518.5,
+      "total_amount": 250750.0
+    },
+    {
+      "s_date": "2026-01",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 2058239.5,
+      "total_amount": 79300.0
+    },
+    {
+      "s_date": "2026-02",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 1816696.5,
+      "total_amount": 65250.0
+    },
+    {
+      "s_date": "2026-03",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 1777316.5,
+      "total_amount": 68550.0
+    },
+    {
+      "s_date": "2026-04",
+      "source_date": "彩胶初学者套装",
+      "total_sales": 1672782.5,
+      "total_amount": 62300.0
+    },
+    {
+      "s_date": "2025-10",
+      "source_date": "待定分类-产品部",
+      "total_sales": 107848544.5,
+      "total_amount": 8837100.0
+    },
+    {
+      "s_date": "2025-11",
+      "source_date": "待定分类-产品部",
+      "total_sales": 97746897.5,
+      "total_amount": 9006300.0
+    },
+    {
+      "s_date": "2025-12",
+      "source_date": "待定分类-产品部",
+      "total_sales": 127815936.5,
+      "total_amount": 9992750.0
+    },
+    {
+      "s_date": "2026-01",
+      "source_date": "待定分类-产品部",
+      "total_sales": 93621776.0,
+      "total_amount": 7599650.0
+    },
+    {
+      "s_date": "2026-02",
+      "source_date": "待定分类-产品部",
+      "total_sales": 94826808.0,
+      "total_amount": 7636750.0
+    },
+    {
+      "s_date": "2026-03",
+      "source_date": "待定分类-产品部",
+      "total_sales": 93652526.0,
+      "total_amount": 7839700.0
+    },
+    {
+      "s_date": "2026-04",
+      "source_date": "待定分类-产品部",
+      "total_sales": 90138895.0,
+      "total_amount": 7535450.0
+    },
+    {
+      "s_date": "2024-01",
+      "source_date": "拉线胶",
+      "total_sales": 305570.0,
+      "total_amount": 19850.0
+    },
+    {
+      "s_date": "2024-02",
+      "source_date": "拉线胶",
+      "total_sales": 337034.0,
+      "total_amount": 23900.0
+    },
+    {
+      "s_date": "2024-03",
+      "source_date": "拉线胶",
+      "total_sales": 394827.0,
+      "total_amount": 28750.0
+    },
+    {
+      "s_date": "2024-04",
+      "source_date": "拉线胶",
+      "total_sales": 394975.0,
+      "total_amount": 29200.0
+    },
+    {
+      "s_date": "2024-05",
+      "source_date": "拉线胶",
+      "total_sales": 445683.0,
+      "total_amount": 34300.0
+    },
+    {
+      "s_date": "2024-06",
+      "source_date": "拉线胶",
+      "total_sales": 450113.0,
+      "total_amount": 34850.0
+    },
+    {
+      "s_date": "2024-07",
+      "source_date": "拉线胶",
+      "total_sales": 479545.0,
+      "total_amount": 36650.0
+    },
+    {
+      "s_date": "2024-08",
+      "source_date": "拉线胶",
+      "total_sales": 421669.0,
+      "total_amount": 34850.0
+    },
+    {
+      "s_date": "2024-09",
+      "source_date": "拉线胶",
+      "total_sales": 436651.0,
+      "total_amount": 38050.0
+    },
+    {
+      "s_date": "2024-10",
+      "source_date": "拉线胶",
+      "total_sales": 455125.0,
+      "total_amount": 38450.0
+    },
+    {
+      "s_date": "2024-11",
+      "source_date": "拉线胶",
+      "total_sales": 408850.0,
+      "total_amount": 36100.0
+    },
+    {
+      "s_date": "2024-12",
+      "source_date": "拉线胶",
+      "total_sales": 486743.0,
+      "total_amount": 42250.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "拉线胶",
+      "total_sales": 406068.0,
+      "total_amount": 35950.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "拉线胶",
+      "total_sales": 366524.0,
+      "total_amount": 35600.0
+    },
+    {
+      "s_date": "2024-05",
+      "source_date": "指甲油",
+      "total_sales": 1429172.0,
+      "total_amount": 138150.0
+    },
+    {
+      "s_date": "2024-06",
+      "source_date": "指甲油",
+      "total_sales": 2351009.0,
+      "total_amount": 207700.0
+    },
+    {
+      "s_date": "2024-07",
+      "source_date": "指甲油",
+      "total_sales": 3492713.0,
+      "total_amount": 336350.0
+    },
+    {
+      "s_date": "2024-08",
+      "source_date": "指甲油",
+      "total_sales": 4170897.0,
+      "total_amount": 435650.0
+    },
+    {
+      "s_date": "2024-09",
+      "source_date": "指甲油",
+      "total_sales": 7682086.5,
+      "total_amount": 753600.0
+    },
+    {
+      "s_date": "2024-10",
+      "source_date": "指甲油",
+      "total_sales": 8897416.0,
+      "total_amount": 798150.0
+    },
+    {
+      "s_date": "2024-11",
+      "source_date": "指甲油",
+      "total_sales": 8407975.5,
+      "total_amount": 809750.0
+    },
+    {
+      "s_date": "2024-12",
+      "source_date": "指甲油",
+      "total_sales": 11408148.0,
+      "total_amount": 929850.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "指甲油",
+      "total_sales": 6730460.0,
+      "total_amount": 604950.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "指甲油",
+      "total_sales": 7156951.5,
+      "total_amount": 635800.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "指甲油",
+      "total_sales": 7965223.5,
+      "total_amount": 717150.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "指甲油",
+      "total_sales": 8281894.0,
+      "total_amount": 763650.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "指甲油",
+      "total_sales": 9006179.5,
+      "total_amount": 821450.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "指甲油",
+      "total_sales": 8949072.5,
+      "total_amount": 836250.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "指甲油",
+      "total_sales": 10962939.5,
+      "total_amount": 978450.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "指甲油",
+      "total_sales": 9199417.0,
+      "total_amount": 859850.0
+    },
+    {
+      "s_date": "2025-09",
+      "source_date": "指甲油",
+      "total_sales": 9280442.5,
+      "total_amount": 881650.0
+    },
+    {
+      "s_date": "2024-01",
+      "source_date": "构建胶",
+      "total_sales": 440322.39,
+      "total_amount": 36996.0
+    },
+    {
+      "s_date": "2024-02",
+      "source_date": "构建胶",
+      "total_sales": 511031.62,
+      "total_amount": 39757.0
+    },
+    {
+      "s_date": "2024-03",
+      "source_date": "构建胶",
+      "total_sales": 661682.0,
+      "total_amount": 54250.0
+    },
+    {
+      "s_date": "2024-04",
+      "source_date": "构建胶",
+      "total_sales": 872167.0,
+      "total_amount": 86556.0
+    },
+    {
+      "s_date": "2024-05",
+      "source_date": "构建胶",
+      "total_sales": 626136.0,
+      "total_amount": 57050.0
+    },
+    {
+      "s_date": "2024-06",
+      "source_date": "构建胶",
+      "total_sales": 856859.0,
+      "total_amount": 72950.0
+    },
+    {
+      "s_date": "2024-07",
+      "source_date": "构建胶",
+      "total_sales": 1031250.0,
+      "total_amount": 91800.0
+    },
+    {
+      "s_date": "2024-08",
+      "source_date": "构建胶",
+      "total_sales": 1109732.0,
+      "total_amount": 102450.0
+    },
+    {
+      "s_date": "2024-09",
+      "source_date": "构建胶",
+      "total_sales": 1085765.0,
+      "total_amount": 97450.0
+    },
+    {
+      "s_date": "2024-10",
+      "source_date": "构建胶",
+      "total_sales": 1107156.0,
+      "total_amount": 99100.0
+    },
+    {
+      "s_date": "2024-11",
+      "source_date": "构建胶",
+      "total_sales": 1051799.5,
+      "total_amount": 102500.0
+    },
+    {
+      "s_date": "2024-12",
+      "source_date": "构建胶",
+      "total_sales": 1192470.0,
+      "total_amount": 103950.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "构建胶",
+      "total_sales": 1235915.5,
+      "total_amount": 111750.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "构建胶",
+      "total_sales": 1282766.0,
+      "total_amount": 115400.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "构建胶",
+      "total_sales": 1326073.0,
+      "total_amount": 122300.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "构建胶",
+      "total_sales": 1400811.0,
+      "total_amount": 129600.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "构建胶",
+      "total_sales": 1535531.0,
+      "total_amount": 144800.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "构建胶",
+      "total_sales": 1559001.0,
+      "total_amount": 148850.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "构建胶",
+      "total_sales": 1819847.0,
+      "total_amount": 167650.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "构建胶",
+      "total_sales": 1708223.0,
+      "total_amount": 157971.0
+    },
+    {
+      "s_date": "2025-09",
+      "source_date": "构建胶",
+      "total_sales": 1480862.05,
+      "total_amount": 140820.0
+    },
+    {
+      "s_date": "2024-01",
+      "source_date": "穿戴甲",
+      "total_sales": 4049603.0,
+      "total_amount": 370400.0
+    },
+    {
+      "s_date": "2024-02",
+      "source_date": "穿戴甲",
+      "total_sales": 5200452.0,
+      "total_amount": 454600.0
+    },
+    {
+      "s_date": "2024-03",
+      "source_date": "穿戴甲",
+      "total_sales": 5950319.0,
+      "total_amount": 506450.0
+    },
+    {
+      "s_date": "2024-04",
+      "source_date": "穿戴甲",
+      "total_sales": 6619169.0,
+      "total_amount": 569000.0
+    },
+    {
+      "s_date": "2024-05",
+      "source_date": "穿戴甲",
+      "total_sales": 6483178.0,
+      "total_amount": 514700.0
+    },
+    {
+      "s_date": "2024-06",
+      "source_date": "穿戴甲",
+      "total_sales": 6946287.0,
+      "total_amount": 592950.0
+    },
+    {
+      "s_date": "2024-07",
+      "source_date": "穿戴甲",
+      "total_sales": 7473673.0,
+      "total_amount": 641150.0
+    },
+    {
+      "s_date": "2024-08",
+      "source_date": "穿戴甲",
+      "total_sales": 6586975.0,
+      "total_amount": 619600.0
+    },
+    {
+      "s_date": "2024-09",
+      "source_date": "穿戴甲",
+      "total_sales": 7610833.5,
+      "total_amount": 668150.0
+    },
+    {
+      "s_date": "2024-10",
+      "source_date": "穿戴甲",
+      "total_sales": 8087362.0,
+      "total_amount": 707200.0
+    },
+    {
+      "s_date": "2024-11",
+      "source_date": "穿戴甲",
+      "total_sales": 7542643.0,
+      "total_amount": 733300.0
+    },
+    {
+      "s_date": "2024-12",
+      "source_date": "穿戴甲",
+      "total_sales": 9078089.0,
+      "total_amount": 803650.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "穿戴甲",
+      "total_sales": 6593964.0,
+      "total_amount": 560500.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "穿戴甲",
+      "total_sales": 7750406.0,
+      "total_amount": 664050.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "穿戴甲",
+      "total_sales": 7332102.0,
+      "total_amount": 652100.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "穿戴甲",
+      "total_sales": 6082764.0,
+      "total_amount": 572750.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "穿戴甲",
+      "total_sales": 7585591.0,
+      "total_amount": 685400.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "穿戴甲",
+      "total_sales": 7691007.0,
+      "total_amount": 682450.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "穿戴甲",
+      "total_sales": 8516439.0,
+      "total_amount": 730800.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "穿戴甲",
+      "total_sales": 7098964.0,
+      "total_amount": 592150.0
+    },
+    {
+      "s_date": "2025-09",
+      "source_date": "穿戴甲",
+      "total_sales": 8496765.0,
+      "total_amount": 776950.0
+    },
+    {
+      "s_date": "2025-10",
+      "source_date": "穿戴甲",
+      "total_sales": 4255116.0,
+      "total_amount": 398750.0
+    },
+    {
+      "s_date": "2025-11",
+      "source_date": "穿戴甲",
+      "total_sales": 4062875.5,
+      "total_amount": 413000.0
+    },
+    {
+      "s_date": "2025-12",
+      "source_date": "穿戴甲",
+      "total_sales": 6113538.5,
+      "total_amount": 560500.0
+    },
+    {
+      "s_date": "2026-01",
+      "source_date": "穿戴甲",
+      "total_sales": 4125114.0,
+      "total_amount": 356000.0
+    },
+    {
+      "s_date": "2026-02",
+      "source_date": "穿戴甲",
+      "total_sales": 4575975.5,
+      "total_amount": 398750.0
+    },
+    {
+      "s_date": "2026-03",
+      "source_date": "穿戴甲",
+      "total_sales": 4252128.0,
+      "total_amount": 406750.0
+    },
+    {
+      "s_date": "2026-04",
+      "source_date": "穿戴甲",
+      "total_sales": 4461408.0,
+      "total_amount": 399700.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "美甲灯",
+      "total_sales": 4374755.65,
+      "total_amount": 222550.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "美甲灯",
+      "total_sales": 3944783.98,
+      "total_amount": 203250.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "美甲灯",
+      "total_sales": 3757466.92,
+      "total_amount": 197450.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "美甲灯",
+      "total_sales": 3600133.0,
+      "total_amount": 178500.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "美甲灯",
+      "total_sales": 4217307.0,
+      "total_amount": 219200.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "美甲灯",
+      "total_sales": 3402795.0,
+      "total_amount": 207250.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "美甲灯",
+      "total_sales": 5052928.0,
+      "total_amount": 262400.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "美甲灯",
+      "total_sales": 4940959.5,
+      "total_amount": 266300.0
+    },
+    {
+      "s_date": "2025-10",
+      "source_date": "美甲灯",
+      "total_sales": 395905.0,
+      "total_amount": 16000.0
+    },
+    {
+      "s_date": "2025-11",
+      "source_date": "美甲灯",
+      "total_sales": 378134.5,
+      "total_amount": 17300.0
+    },
+    {
+      "s_date": "2025-12",
+      "source_date": "美甲灯",
+      "total_sales": 552738.0,
+      "total_amount": 21250.0
+    },
+    {
+      "s_date": "2026-01",
+      "source_date": "美甲灯",
+      "total_sales": 296212.5,
+      "total_amount": 13250.0
+    },
+    {
+      "s_date": "2026-02",
+      "source_date": "美甲灯",
+      "total_sales": 222325.5,
+      "total_amount": 11000.0
+    },
+    {
+      "s_date": "2026-03",
+      "source_date": "美甲灯",
+      "total_sales": 161623.0,
+      "total_amount": 7350.0
+    },
+    {
+      "s_date": "2026-04",
+      "source_date": "美甲灯",
+      "total_sales": 3950962.0,
+      "total_amount": 224750.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "美甲笔",
+      "total_sales": 2004850.4,
+      "total_amount": 257458.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "美甲笔",
+      "total_sales": 1894399.8,
+      "total_amount": 245612.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "美甲笔",
+      "total_sales": 1860235.51,
+      "total_amount": 255252.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "美甲笔",
+      "total_sales": 1740890.3,
+      "total_amount": 226460.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "美甲笔",
+      "total_sales": 1882114.15,
+      "total_amount": 246096.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "美甲笔",
+      "total_sales": 2007625.01,
+      "total_amount": 269408.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "美甲笔",
+      "total_sales": 2227595.0,
+      "total_amount": 306309.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "美甲笔",
+      "total_sales": 1960038.74,
+      "total_amount": 264592.0
+    },
+    {
+      "s_date": "2025-09",
+      "source_date": "美甲笔",
+      "total_sales": 1875037.26,
+      "total_amount": 255456.0
+    },
+    {
+      "s_date": "2024-01",
+      "source_date": "魔镜粉",
+      "total_sales": 842471.55,
+      "total_amount": 107352.0
+    },
+    {
+      "s_date": "2024-02",
+      "source_date": "魔镜粉",
+      "total_sales": 624659.71,
+      "total_amount": 79868.0
+    },
+    {
+      "s_date": "2024-03",
+      "source_date": "魔镜粉",
+      "total_sales": 725261.1,
+      "total_amount": 98117.0
+    },
+    {
+      "s_date": "2024-04",
+      "source_date": "魔镜粉",
+      "total_sales": 740326.31,
+      "total_amount": 94186.0
+    },
+    {
+      "s_date": "2024-05",
+      "source_date": "魔镜粉",
+      "total_sales": 751093.06,
+      "total_amount": 95699.0
+    },
+    {
+      "s_date": "2024-06",
+      "source_date": "魔镜粉",
+      "total_sales": 731601.88,
+      "total_amount": 93870.0
+    },
+    {
+      "s_date": "2024-07",
+      "source_date": "魔镜粉",
+      "total_sales": 824701.1,
+      "total_amount": 106786.0
+    },
+    {
+      "s_date": "2024-08",
+      "source_date": "魔镜粉",
+      "total_sales": 717839.72,
+      "total_amount": 92765.0
+    },
+    {
+      "s_date": "2024-09",
+      "source_date": "魔镜粉",
+      "total_sales": 727051.5,
+      "total_amount": 92550.0
+    },
+    {
+      "s_date": "2025-01",
+      "source_date": "魔镜粉",
+      "total_sales": 695763.0,
+      "total_amount": 85156.0
+    },
+    {
+      "s_date": "2025-02",
+      "source_date": "魔镜粉",
+      "total_sales": 844516.0,
+      "total_amount": 72358.0
+    },
+    {
+      "s_date": "2025-03",
+      "source_date": "魔镜粉",
+      "total_sales": 640642.0,
+      "total_amount": 82114.0
+    },
+    {
+      "s_date": "2025-04",
+      "source_date": "魔镜粉",
+      "total_sales": 634117.0,
+      "total_amount": 82391.0
+    },
+    {
+      "s_date": "2025-05",
+      "source_date": "魔镜粉",
+      "total_sales": 718238.0,
+      "total_amount": 94469.0
+    },
+    {
+      "s_date": "2025-06",
+      "source_date": "魔镜粉",
+      "total_sales": 920880.0,
+      "total_amount": 117580.0
+    },
+    {
+      "s_date": "2025-07",
+      "source_date": "魔镜粉",
+      "total_sales": 768887.0,
+      "total_amount": 108150.0
+    },
+    {
+      "s_date": "2025-08",
+      "source_date": "魔镜粉",
+      "total_sales": 747342.0,
+      "total_amount": 97430.0
+    },
+    {
+      "s_date": "2025-09",
+      "source_date": "魔镜粉",
+      "total_sales": 857572.0,
+      "total_amount": 109215.0
+    }
+  ],
+  "M1_2_bt_share": [
+    {
+      "s_date": "2025-01",
+      "total_sales": 4374755.65,
+      "bt_sales": 75608.0,
+      "bt_share_pct": 1.73,
+      "total_amount": 222550.0,
+      "bt_amount": 5000.0,
+      "bt_amount_share_pct": 2.25
+    },
+    {
+      "s_date": "2025-02",
+      "total_sales": 3944783.98,
+      "bt_sales": 56131.0,
+      "bt_share_pct": 1.42,
+      "total_amount": 203250.0,
+      "bt_amount": 3800.0,
+      "bt_amount_share_pct": 1.87
+    },
+    {
+      "s_date": "2025-03",
+      "total_sales": 3757466.92,
+      "bt_sales": 42962.0,
+      "bt_share_pct": 1.14,
+      "total_amount": 197450.0,
+      "bt_amount": 3700.0,
+      "bt_amount_share_pct": 1.87
+    },
+    {
+      "s_date": "2025-04",
+      "total_sales": 3600133.0,
+      "bt_sales": 51263.0,
+      "bt_share_pct": 1.42,
+      "total_amount": 178500.0,
+      "bt_amount": 3600.0,
+      "bt_amount_share_pct": 2.02
+    },
+    {
+      "s_date": "2025-05",
+      "total_sales": 4217307.0,
+      "bt_sales": 48663.5,
+      "bt_share_pct": 1.15,
+      "total_amount": 219200.0,
+      "bt_amount": 3650.0,
+      "bt_amount_share_pct": 1.67
+    },
+    {
+      "s_date": "2025-06",
+      "total_sales": 3402795.0,
+      "bt_sales": 44092.0,
+      "bt_share_pct": 1.3,
+      "total_amount": 207250.0,
+      "bt_amount": 3800.0,
+      "bt_amount_share_pct": 1.83
+    },
+    {
+      "s_date": "2025-07",
+      "total_sales": 5052928.0,
+      "bt_sales": 83738.0,
+      "bt_share_pct": 1.66,
+      "total_amount": 262400.0,
+      "bt_amount": 6200.0,
+      "bt_amount_share_pct": 2.36
+    },
+    {
+      "s_date": "2025-08",
+      "total_sales": 4940959.5,
+      "bt_sales": 72947.5,
+      "bt_share_pct": 1.48,
+      "total_amount": 266300.0,
+      "bt_amount": 5250.0,
+      "bt_amount_share_pct": 1.97
+    },
+    {
+      "s_date": "2025-10",
+      "total_sales": 395905.0,
+      "bt_sales": 9246.5,
+      "bt_share_pct": 2.34,
+      "total_amount": 16000.0,
+      "bt_amount": 350.0,
+      "bt_amount_share_pct": 2.19
+    },
+    {
+      "s_date": "2025-11",
+      "total_sales": 378134.5,
+      "bt_sales": 14095.0,
+      "bt_share_pct": 3.73,
+      "total_amount": 17300.0,
+      "bt_amount": 500.0,
+      "bt_amount_share_pct": 2.89
+    },
+    {
+      "s_date": "2025-12",
+      "total_sales": 552738.0,
+      "bt_sales": 21634.0,
+      "bt_share_pct": 3.91,
+      "total_amount": 21250.0,
+      "bt_amount": 600.0,
+      "bt_amount_share_pct": 2.82
+    },
+    {
+      "s_date": "2026-01",
+      "total_sales": 296212.5,
+      "bt_sales": 4179.0,
+      "bt_share_pct": 1.41,
+      "total_amount": 13250.0,
+      "bt_amount": 100.0,
+      "bt_amount_share_pct": 0.75
+    },
+    {
+      "s_date": "2026-02",
+      "total_sales": 222325.5,
+      "bt_sales": 0.0,
+      "bt_share_pct": 0.0,
+      "total_amount": 11000.0,
+      "bt_amount": 0.0,
+      "bt_amount_share_pct": 0.0
+    },
+    {
+      "s_date": "2026-03",
+      "total_sales": 161623.0,
+      "bt_sales": 0.0,
+      "bt_share_pct": 0.0,
+      "total_amount": 7350.0,
+      "bt_amount": 0.0,
+      "bt_amount_share_pct": 0.0
+    },
+    {
+      "s_date": "2026-04",
+      "total_sales": 3950962.0,
+      "bt_sales": 67456.0,
+      "bt_share_pct": 1.71,
+      "total_amount": 224750.0,
+      "bt_amount": 4400.0,
+      "bt_amount_share_pct": 1.96
+    }
+  ],
+  "M1_3_asp_comparison": [
+    {
+      "s_date": "2025-01",
+      "avg_asp": 26.45,
+      "bt_avg_asp": 23.91,
+      "asp_premium_pct": -9.6
+    },
+    {
+      "s_date": "2025-02",
+      "avg_asp": 25.73,
+      "bt_avg_asp": 21.66,
+      "asp_premium_pct": -15.83
+    },
+    {
+      "s_date": "2025-03",
+      "avg_asp": 25.64,
+      "bt_avg_asp": 20.61,
+      "asp_premium_pct": -19.62
+    },
+    {
+      "s_date": "2025-04",
+      "avg_asp": 23.82,
+      "bt_avg_asp": 21.49,
+      "asp_premium_pct": -9.79
+    },
+    {
+      "s_date": "2025-05",
+      "avg_asp": 24.61,
+      "bt_avg_asp": 21.07,
+      "asp_premium_pct": -14.39
+    },
+    {
+      "s_date": "2025-06",
+      "avg_asp": 22.14,
+      "bt_avg_asp": 20.31,
+      "asp_premium_pct": -8.28
+    },
+    {
+      "s_date": "2025-07",
+      "avg_asp": 26.11,
+      "bt_avg_asp": 26.28,
+      "asp_premium_pct": 0.64
+    },
+    {
+      "s_date": "2025-08",
+      "avg_asp": 25.56,
+      "bt_avg_asp": 22.77,
+      "asp_premium_pct": -10.94
+    },
+    {
+      "s_date": "2025-10",
+      "avg_asp": 29.01,
+      "bt_avg_asp": 37.49,
+      "asp_premium_pct": 29.25
+    },
+    {
+      "s_date": "2025-11",
+      "avg_asp": 28.85,
+      "bt_avg_asp": 37.49,
+      "asp_premium_pct": 29.94
+    },
+    {
+      "s_date": "2025-12",
+      "avg_asp": 30.4,
+      "bt_avg_asp": 40.29,
+      "asp_premium_pct": 32.55
+    },
+    {
+      "s_date": "2026-01",
+      "avg_asp": 25.87,
+      "bt_avg_asp": 41.79,
+      "asp_premium_pct": 61.51
+    },
+    {
+      "s_date": "2026-02",
+      "avg_asp": 22.91,
+      "bt_avg_asp": null,
+      "asp_premium_pct": null
+    },
+    {
+      "s_date": "2026-03",
+      "avg_asp": 22.15,
+      "bt_avg_asp": null,
+      "asp_premium_pct": null
+    },
+    {
+      "s_date": "2026-04",
+      "avg_asp": 24.66,
+      "bt_avg_asp": 17.74,
+      "asp_premium_pct": -28.05
+    }
+  ],
+  "M1_4_recent_13m": [
+    {
+      "s_date": "2026-04",
+      "total_sales": 3950962.0,
+      "bt_sales": 67456.0,
+      "total_amount": 224750.0,
+      "bt_amount": 4400.0
+    },
+    {
+      "s_date": "2026-03",
+      "total_sales": 161623.0,
+      "bt_sales": 0.0,
+      "total_amount": 7350.0,
+      "bt_amount": 0.0
+    },
+    {
+      "s_date": "2026-02",
+      "total_sales": 222325.5,
+      "bt_sales": 0.0,
+      "total_amount": 11000.0,
+      "bt_amount": 0.0
+    },
+    {
+      "s_date": "2026-01",
+      "total_sales": 296212.5,
+      "bt_sales": 4179.0,
+      "total_amount": 13250.0,
+      "bt_amount": 100.0
+    },
+    {
+      "s_date": "2025-12",
+      "total_sales": 552738.0,
+      "bt_sales": 21634.0,
+      "total_amount": 21250.0,
+      "bt_amount": 600.0
+    },
+    {
+      "s_date": "2025-11",
+      "total_sales": 378134.5,
+      "bt_sales": 14095.0,
+      "total_amount": 17300.0,
+      "bt_amount": 500.0
+    },
+    {
+      "s_date": "2025-10",
+      "total_sales": 395905.0,
+      "bt_sales": 9246.5,
+      "total_amount": 16000.0,
+      "bt_amount": 350.0
+    },
+    {
+      "s_date": "2025-08",
+      "total_sales": 4940959.5,
+      "bt_sales": 72947.5,
+      "total_amount": 266300.0,
+      "bt_amount": 5250.0
+    },
+    {
+      "s_date": "2025-07",
+      "total_sales": 5052928.0,
+      "bt_sales": 83738.0,
+      "total_amount": 262400.0,
+      "bt_amount": 6200.0
+    },
+    {
+      "s_date": "2025-06",
+      "total_sales": 3402795.0,
+      "bt_sales": 44092.0,
+      "total_amount": 207250.0,
+      "bt_amount": 3800.0
+    },
+    {
+      "s_date": "2025-05",
+      "total_sales": 4217307.0,
+      "bt_sales": 48663.5,
+      "total_amount": 219200.0,
+      "bt_amount": 3650.0
+    },
+    {
+      "s_date": "2025-04",
+      "total_sales": 3600133.0,
+      "bt_sales": 51263.0,
+      "total_amount": 178500.0,
+      "bt_amount": 3600.0
+    },
+    {
+      "s_date": "2025-03",
+      "total_sales": 3757466.92,
+      "bt_sales": 42962.0,
+      "total_amount": 197450.0,
+      "bt_amount": 3700.0
+    }
+  ],
+  "M2_1_month": "2026-04",
+  "M2_1_top10_brands": [
+    {
+      "brand": "SUNUV",
+      "total_sales": 915304.0,
+      "total_amount": 29800.0,
+      "avg_asp": 34.84,
+      "asin_count": 19,
+      "market_share_pct": 23.17,
+      "is_bt": 0
+    },
+    {
+      "brand": "Jodsone",
+      "total_sales": 433600.0,
+      "total_amount": 42500.0,
+      "avg_asp": 12.93,
+      "asin_count": 20,
+      "market_share_pct": 10.97,
+      "is_bt": 0
+    },
+    {
+      "brand": "MelodySusie",
+      "total_sales": 403883.0,
+      "total_amount": 26500.0,
+      "avg_asp": 21.49,
+      "asin_count": 33,
+      "market_share_pct": 10.22,
+      "is_bt": 0
+    },
+    {
+      "brand": "Gaoy",
+      "total_sales": 185358.5,
+      "total_amount": 14150.0,
+      "avg_asp": 12.42,
+      "asin_count": 37,
+      "market_share_pct": 4.69,
+      "is_bt": 0
+    },
+    {
+      "brand": "Makartt",
+      "total_sales": 184645.0,
+      "total_amount": 9600.0,
+      "avg_asp": 20.11,
+      "asin_count": 21,
+      "market_share_pct": 4.67,
+      "is_bt": 0
+    },
+    {
+      "brand": "LKE",
+      "total_sales": 148926.5,
+      "total_amount": 8850.0,
+      "avg_asp": 19.07,
+      "asin_count": 9,
+      "market_share_pct": 3.77,
+      "is_bt": 0
+    },
+    {
+      "brand": "LadyMisty",
+      "total_sales": 134277.5,
+      "total_amount": 12250.0,
+      "avg_asp": 14.56,
+      "asin_count": 7,
+      "market_share_pct": 3.4,
+      "is_bt": 0
+    },
+    {
+      "brand": "Lavinda",
+      "total_sales": 122508.5,
+      "total_amount": 2650.0,
+      "avg_asp": 42.46,
+      "asin_count": 31,
+      "market_share_pct": 3.1,
+      "is_bt": 0
+    },
+    {
+      "brand": "O Nail",
+      "total_sales": 119996.0,
+      "total_amount": 400.0,
+      "avg_asp": 299.99,
+      "asin_count": 1,
+      "market_share_pct": 3.04,
+      "is_bt": 0
+    },
+    {
+      "brand": "AORAEM",
+      "total_sales": 114879.0,
+      "total_amount": 12200.0,
+      "avg_asp": 12.33,
+      "asin_count": 18,
+      "market_share_pct": 2.91,
+      "is_bt": 0
+    }
+  ],
+  "M2_2_top10_asins": [
+    {
+      "asin": "B088JR69SV",
+      "brand_raw": "",
+      "brand": "Jodsone",
+      "title": "JODSONE U V LED Nail Lamp, Nail Dryer for Gel Polish, Led Light with Automatic Sensor & 4 Timers",
+      "sales": 399600.0,
+      "amount": 40000.0,
+      "asp": 9.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61mJ8DwtPWL._SY355_.jpg",
+      "product_url": "https://www.amazon.com/dp/B088JR69SV"
+    },
+    {
+      "asin": "B078NTG1V5",
+      "brand_raw": "",
+      "brand": "SUNUV",
+      "title": "SUNUV UV LED Nail Lamp, Gel Light for Nail Polish UV Dryer with 3 Timers SUNone White",
+      "sales": 289900.0,
+      "amount": 10000.0,
+      "asp": 28.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/517b0TQzuoL._SY355_.jpg",
+      "product_url": "https://www.amazon.com/dp/B078NTG1V5"
+    },
+    {
+      "asin": "B01JGG5CH4",
+      "brand_raw": "",
+      "brand": "SUNUV",
+      "title": "SUNUV UV LED Nail Lamp, Nail Dryer for Gel Polish UV Light for Nails with Sensor 2 Timers SUN9C Pink Gift for Women Girls",
+      "sales": 167930.0,
+      "amount": 7000.0,
+      "asp": 23.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61y7JhUqoyL._AC_SX342_.jpg",
+      "product_url": "https://www.amazon.com/dp/B01JGG5CH4"
+    },
+    {
+      "asin": "B0FVKSFN46",
+      "brand_raw": "O Nail",
+      "brand": "O Nail",
+      "title": "AI Health Nail Lamp-ONAIL AI Precision Scan,Reduce Excess UV Skin Damage-2in1 AI Computer&Nail Dryer with HD Visible Screen,109 LEDs 2X Faster Curing,Nail Curing Lamp for Salon and Home",
+      "sales": 119996.0,
+      "amount": 400.0,
+      "asp": 299.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/71X-NEa4lCL._AC_SY355_.jpg",
+      "product_url": "https://www.amazon.com/dp/B0FVKSFN46"
+    },
+    {
+      "asin": "B0CLD2GLHG",
+      "brand_raw": "",
+      "brand": "SUNUV",
+      "title": "SUNUV UV Light for Gel Nails, UV Dryer for Gel Polish with 3 Timer Settings Professional LED Nail Lamp Art Tools Auto Sensor SUNone Pink",
+      "sales": 119960.0,
+      "amount": 4000.0,
+      "asp": 29.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/51inODC-+vL._SY355_.jpg",
+      "product_url": "https://www.amazon.com/dp/B0CLD2GLHG"
+    },
+    {
+      "asin": "B0BRSSFLFW",
+      "brand_raw": "",
+      "brand": "LKE",
+      "title": "268W UV LED Nail Lamp, LKE Nail Dryer for Gel Polish, 4 Timers UV Nail Lamp Professional Nail Light, 57Pcs Lamp Beads and Automatic Sensor(White)",
+      "sales": 101880.0,
+      "amount": 6000.0,
+      "asp": 16.98,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61Y-0tDHc7L._AC_SX355_.jpg",
+      "product_url": "https://www.amazon.com/dp/B0BRSSFLFW"
+    },
+    {
+      "asin": "B01N0BCN9B",
+      "brand_raw": "",
+      "brand": "SUNUV",
+      "title": "SUNUV SUN2C UV Light for Nails, UV LED Nail Lamp with 4 Timer Settings, Curing Lights Compatible with All Gel Polish Rose",
+      "sales": 95970.0,
+      "amount": 3000.0,
+      "asp": 31.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61KfgZmu1vL._AC_SY355_.jpg",
+      "product_url": "https://www.amazon.com/dp/B01N0BCN9B"
+    },
+    {
+      "asin": "B0B6HW3HCP",
+      "brand_raw": "",
+      "brand": "LadyMisty",
+      "title": "LadyMisty 72W UV LED Nail Lamp, 2026 New Upgrade UV Light for Gel Nails with 18 Beads, 3 Timer Nail Dryer, LCD Display, Auto Sensor, Professional Nail Lamps for Gel Polish – Best Gifts, White Lamp",
+      "sales": 89910.0,
+      "amount": 9000.0,
+      "asp": 9.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61V+pVEtFLL._SY355_.jpg",
+      "product_url": "https://www.amazon.com/dp/B0B6HW3HCP"
+    },
+    {
+      "asin": "B0C6LM3JQH",
+      "brand_raw": "",
+      "brand": "Makartt",
+      "title": "Makartt UV Nail Lamp: Mini UV Light for Gel Nails Polish Luminoza 30mW/cm² Rechargeable LED Nail Light Nail Dryer with 4 Timers & Auto Sensor, Fast Curing Goosenecks Lamp for Home DIY Manicure",
+      "sales": 87960.0,
+      "amount": 4000.0,
+      "asp": 21.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/51s3bUYFVEL._SY355_.jpg",
+      "product_url": "https://www.amazon.com/dp/B0C6LM3JQH"
+    },
+    {
+      "asin": "B071CTZJ6L",
+      "brand_raw": "",
+      "brand": "SUNUV",
+      "title": "SUNUV UV LED Nail Lamp, UV Light for Nails Compatible with All Gel Polish, 36 LEDs with 4 Timer Settings, LCD Display for Home Salon SUN4 Black",
+      "sales": 79960.0,
+      "amount": 2000.0,
+      "asp": 39.98,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61T+XjiOTHL._SY355_.jpg",
+      "product_url": "https://www.amazon.com/dp/B071CTZJ6L"
+    }
+  ],
+  "M2_3_brand_asp": [
+    {
+      "brand": "SUNUV",
+      "avg_asp": 34.84,
+      "bt_avg_asp": null,
+      "total_sales": 915304.0
+    },
+    {
+      "brand": "Jodsone",
+      "avg_asp": 12.93,
+      "bt_avg_asp": null,
+      "total_sales": 433600.0
+    },
+    {
+      "brand": "MelodySusie",
+      "avg_asp": 21.49,
+      "bt_avg_asp": null,
+      "total_sales": 403883.0
+    },
+    {
+      "brand": "Gaoy",
+      "avg_asp": 12.42,
+      "bt_avg_asp": null,
+      "total_sales": 185358.5
+    },
+    {
+      "brand": "Makartt",
+      "avg_asp": 20.11,
+      "bt_avg_asp": null,
+      "total_sales": 184645.0
+    },
+    {
+      "brand": "LKE",
+      "avg_asp": 19.07,
+      "bt_avg_asp": null,
+      "total_sales": 148926.5
+    },
+    {
+      "brand": "LadyMisty",
+      "avg_asp": 14.56,
+      "bt_avg_asp": null,
+      "total_sales": 134277.5
+    },
+    {
+      "brand": "Lavinda",
+      "avg_asp": 42.46,
+      "bt_avg_asp": null,
+      "total_sales": 122508.5
+    },
+    {
+      "brand": "O Nail",
+      "avg_asp": 299.99,
+      "bt_avg_asp": null,
+      "total_sales": 119996.0
+    },
+    {
+      "brand": "AORAEM",
+      "avg_asp": 12.33,
+      "bt_avg_asp": null,
+      "total_sales": 114879.0
+    }
+  ],
+  "M2_4_month": "2026-04",
+  "M2_4_new_asins": [
+    {
+      "asin": "B0FVKSFN46",
+      "brand_raw": "O Nail",
+      "brand": "O Nail",
+      "title": "AI Health Nail Lamp-ONAIL AI Precision Scan,Reduce Excess UV Skin Damage-2in1 AI Computer&Nail Dryer with HD Visible Screen,109 LEDs 2X Faster Curing,Nail Curing Lamp for Salon and Home",
+      "sales": 119996.0,
+      "amount": 400.0,
+      "asp": 299.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/71X-NEa4lCL._AC_SY355_.jpg"
+    },
+    {
+      "asin": "B0G52DRMCQ",
+      "brand_raw": "",
+      "brand": null,
+      "title": "Cordless UV LED Nail Lamp, 80W Rechargeable Nail Dryer with 4 Timers, Atmosphere Light & Mirror Base, UV Light for All Gel Nails, Ideal for Training,Nail Art Practice,Home & Salon Use (White)",
+      "sales": 27993.0,
+      "amount": 700.0,
+      "asp": 39.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61Q324vyzHL._AC_SY450_.jpg"
+    },
+    {
+      "asin": "B0FCMRNPCT",
+      "brand_raw": "Beetles Gel Polish",
+      "brand": "Beetles Gel Polish",
+      "title": "Beetles UV Nail Lamp - LED Nail Lamp with 3 Timer 30/60/120s UV Light for Gel Nails Smart Sensor Nails Dryer for Fast Curing Gel Polish Top Coat and Base Coat, DIY Salon Manicure Art Tools, White",
+      "sales": 19990.0,
+      "amount": 1000.0,
+      "asp": 19.99,
+      "is_bt": 1,
+      "image_url": "https://m.media-amazon.com/images/I/61AnWAKhpML._SY355_.jpg"
+    },
+    {
+      "asin": "B0FCMLNXQ1",
+      "brand_raw": "Beetles Gel Polish",
+      "brand": "Beetles Gel Polish",
+      "title": "Beetles UV Nail Lamp - LED Nail Lamp with 3 Timer 30/60/120s UV Light for Gel Nails Smart Sensor Nails Dryer for Fast Curing Gel Polish Top Coat and Base Coat, DIY Salon Manicure Art Tools, Pink",
+      "sales": 19990.0,
+      "amount": 1000.0,
+      "asp": 19.99,
+      "is_bt": 1,
+      "image_url": "https://m.media-amazon.com/images/I/61UNQOtroKL._SY450_.jpg"
+    },
+    {
+      "asin": "B0FLBX6J7Q",
+      "brand_raw": "",
+      "brand": null,
+      "title": "Professional UV LED Nail Lamp, 66 LEDs Nail Dryer with Smart Sensor, Digital Display & 4 Timers, Fast Curing for Gel Polish, Rhinestone Glue, Solid & Liner Gel, for Home & Salon Use",
+      "sales": 17982.0,
+      "amount": 900.0,
+      "asp": 19.98,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61876UNOGfL._AC_SY355_.jpg"
+    },
+    {
+      "asin": "B0FJ8NTBC3",
+      "brand_raw": "",
+      "brand": "Makartt",
+      "title": "Makartt UV LED Nail Lamp - Gooseneck UV Light for Gel Nails USB 39mW/cm² Cordless Flash Cure Lamp with 4 Times & Auto Sensor Nail Dryer Fast Curing Nail Art Design for Salon Home DIY (Glazed Purple)",
+      "sales": 16093.0,
+      "amount": 700.0,
+      "asp": 22.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/613TDNMvmkL._SY355_.jpg"
+    },
+    {
+      "asin": "B0FQBV9PK6",
+      "brand_raw": "",
+      "brand": null,
+      "title": "Mini UV Lamp for Gel Nails- Rechargeable Handheld Nail U V Led Curing Light with Stand- Flash Cure Fast Dry UV Lamp with Auto Sensor for Home Manicure and Salon (White)",
+      "sales": 9995.0,
+      "amount": 500.0,
+      "asp": 19.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61qav43Kg5L._AC_SX385_.jpg"
+    },
+    {
+      "asin": "B0FQ517RP6",
+      "brand_raw": "",
+      "brand": null,
+      "title": "krofaue Mini Handheld UV Light for Gel Nails with Stand, Portable Rechargeable Nail Lamp with 2 Timers, Flash Cure for Rhinestone Glue Decoration at Home DIY, Travel",
+      "sales": 8980.0,
+      "amount": 1000.0,
+      "asp": 8.98,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61khc-PFfBL._AC_SX466_.jpg"
+    },
+    {
+      "asin": "B0FX2TB95L",
+      "brand_raw": "",
+      "brand": null,
+      "title": "500W UV LED Nail Lamp, 90 LEDs Gel Nail Dryer for Fast Curing with LCD Display, 4 Timer Settings & Auto Sensor, Salon-Grade Nail Light for Home and Nail Salon Use",
+      "sales": 7197.0,
+      "amount": 300.0,
+      "asp": 23.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61kgkwXGUQL._AC_SY450_.jpg"
+    },
+    {
+      "asin": "B0G7TQ13SY",
+      "brand_raw": "",
+      "brand": "Gugusure",
+      "title": "Gugusure UV LED Nail Lamp, Upgrade 180W Nail Dryer for Gel Polish with LCD Display, Auto Sensor and 4 Timer Settings, Professional Curing Lamp Light with 42 Beads for Salon and Home",
+      "sales": 6998.0,
+      "amount": 200.0,
+      "asp": 34.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/71efD0Nt+yL._AC_SX522_.jpg"
+    },
+    {
+      "asin": "B0F8H6JDND",
+      "brand_raw": "",
+      "brand": "MelodySusie",
+      "title": "MelodySusie Compact Cordless UV Nail Lamp, P-PLUS20F with Innovative Rotatable Panel & UV Protection Design, Rechargeable UV Light Cures All Gels, Especially Rhinestone Glue & Liner Gel Polish Pink",
+      "sales": 6499.0,
+      "amount": 100.0,
+      "asp": 64.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61WDFBSaUwL._AC_SY450_.jpg"
+    },
+    {
+      "asin": "B0FX23PJYH",
+      "brand_raw": "",
+      "brand": "MelodySusie",
+      "title": "MelodySusie Professional Cordless UV Nail Lamp with Metal Base, P-Plus30GT Nail Dryer with Smart Sensor for Salon & DIY Home Use Fast Cures All Hard Gels, Especially Extension & Glitter Gel Polishes",
+      "sales": 5949.0,
+      "amount": 100.0,
+      "asp": 59.49,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61YpkPjpZyL._AC_SX342_.jpg"
+    },
+    {
+      "asin": "B0FS18MTQ1",
+      "brand_raw": "",
+      "brand": null,
+      "title": "2-in-1 Nail Drill & UV LED Nail Lamp, Professional Rechargeable 45000 RPM Electric Nail Drill Machine, Nail Grinder, Fast Nails Dryer Curing Lamp, Designed for Salon, Home",
+      "sales": 5599.0,
+      "amount": 100.0,
+      "asp": 55.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/81+0fU10zmL._SY355_.jpg"
+    },
+    {
+      "asin": "B0FPM2SXJH",
+      "brand_raw": "",
+      "brand": "Lavinda",
+      "title": "Lavinda UV LED Nail Lamp 54W Cordless Gel Nail Light, Rechargeable UV Lamp for Nails, Professional LED Nail Dryer with Timer & Display for Gel Nails Salon Home Use Matte Macaron Pink",
+      "sales": 5599.0,
+      "amount": 100.0,
+      "asp": 55.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/51vVIwH4d+L._AC_SY355_.jpg"
+    },
+    {
+      "asin": "B0G51V8CL1",
+      "brand_raw": "",
+      "brand": "Makartt",
+      "title": "Makartt UV Nail Lamp - Gooseneck LED Nail Light with Auto Sensor & 4 Timers, Rechargeable USB Cordless Flash Cure Lamp Nail Dryer Fast Curing Gel Polish at DIY Home Salon(Pink)",
+      "sales": 5394.0,
+      "amount": 300.0,
+      "asp": 17.98,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/611AKBfiBRL._AC_SX679_.jpg"
+    },
+    {
+      "asin": "B0FHW1J2XF",
+      "brand_raw": "",
+      "brand": "Modelones",
+      "title": "modelones UV LED Nail Lamp, Light for Gel Nails Nail Dryer Gel Polish Fast Curing with 4 Timer Smart Sensor Nail Art Tools Manicure Kit Starter Friendly Gifts for Women Girls",
+      "sales": 5198.0,
+      "amount": 200.0,
+      "asp": 25.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61Fja26rqoL._SY355_.jpg"
+    },
+    {
+      "asin": "B0FV775MM8",
+      "brand_raw": "",
+      "brand": "Jodsone",
+      "title": "JODSONE U V LED Nail Lamp, Nail Dryer for Gel Polish with Led Light with Automatic Sensor & 4 Timers Pink",
+      "sales": 5196.0,
+      "amount": 400.0,
+      "asp": 12.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/618ECaGRx+L._SY355_.jpg"
+    },
+    {
+      "asin": "B0FV775LKQ",
+      "brand_raw": "",
+      "brand": "Jodsone",
+      "title": "JODSONE U V LED Nail Lamp, Nail Dryer for Gel Polish with Led Light with Automatic Sensor & 4 Timers Purple",
+      "sales": 5196.0,
+      "amount": 400.0,
+      "asp": 12.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61uKCpOvjRL._SY355_.jpg"
+    },
+    {
+      "asin": "B0G25ZXL87",
+      "brand_raw": "",
+      "brand": "Gugusure",
+      "title": "Gugusure Upgrade UV Nail Lamp. Nail Dryer for Gel Polish with Auto Sensor and 4 Timer Settings (Bright White)",
+      "sales": 4998.0,
+      "amount": 200.0,
+      "asp": 24.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/71XsnGGpqoL._AC_SY450_.jpg"
+    },
+    {
+      "asin": "B0FD6L9JS9",
+      "brand_raw": "",
+      "brand": null,
+      "title": "JEWHITENY White U V LED Lamp for Nails:Fast Nail Dryer for Gel Polish with 4 Timers and Automatic Sensor Professional LED Nail Lamp Manicure Tool",
+      "sales": 4995.0,
+      "amount": 500.0,
+      "asp": 9.99,
+      "is_bt": 0,
+      "image_url": "https://m.media-amazon.com/images/I/61ssqOHbMHL._SY355_.jpg"
+    }
+  ]
+}

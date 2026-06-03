@@ -1,0 +1,10 @@
+[build]
+  publish = "tools/source_admin"
+  functions = "netlify/functions"
+  command = "npm run build"
+
+[[redirects]]
+  from = "/"
+  to = "/app.html"
+  status = 200
+

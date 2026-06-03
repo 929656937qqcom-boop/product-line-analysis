@@ -1,0 +1,402 @@
+# ================================================================
+# product_dimension_standard.yaml
+# 月报 04 主属细分 + 05 横切维度标准口径
+# 来源：BT_月度报告_数据结构标准化表_v1(1).xlsx
+# ================================================================
+
+version: "v1"
+source_workbook: "BT_月度报告_数据结构标准化表_v1(1).xlsx"
+
+global:
+  price_ranges:
+    - label: "0-4.99"
+      clean_value: "[0,5)"
+    - label: "5-9.99"
+      clean_value: "[5,10)"
+    - label: "10-14.99"
+      clean_value: "[10,15)"
+    - label: "15-19.99"
+      clean_value: "[15,20)"
+    - label: "20-24.99"
+      clean_value: "[20,25)"
+    - label: "25-29.99"
+      clean_value: "[25,30)"
+    - label: "30-34.99"
+      clean_value: "[30,35)"
+    - label: "35-39.99"
+      clean_value: "[35,40)"
+    - label: "40-44.99"
+      clean_value: "[40,45)"
+    - label: "45-49.99"
+      clean_value: "[45,50)"
+    - label: "50-54.99"
+      clean_value: "[50,55)"
+    - label: "55-59.99"
+      clean_value: "[55,60)"
+    - label: "60+"
+      clean_value: "[60,+∞)"
+
+s04_product_line_segments:
+  color_gel:
+    line_label: "彩胶"
+    source_date_filter: "彩胶"
+    master_dimension: "胶体细分"
+    section_count: 8
+    rollups:
+      - name: "特色胶汇总"
+        members: ["s04-2", "s04-3", "s04-4", "s04-5", "s04-6"]
+        note: "仅作分析汇总，不作为 s04 独立子页。"
+    source_fields:
+      gel_type: "color_gel_category_old"
+      gel_subtype: "color_gel_category_class"
+    segments:
+      - code: "s04-0"
+        name: "胶体市场总览"
+        level: "总览"
+        match: {}
+      - code: "s04-1"
+        name: "纯色"
+        level: "胶体细分"
+        match:
+          color_gel_category_old: ["纯色胶"]
+      - code: "s04-2"
+        name: "猫眼"
+        level: "胶体细分"
+        match:
+          color_gel_category_old: ["特色胶"]
+          color_gel_category_class: ["猫眼"]
+      - code: "s04-3"
+        name: "闪粉"
+        level: "胶体细分"
+        match:
+          color_gel_category_old: ["特色胶"]
+          color_gel_category_class: ["闪", "闪-大闪片", "闪-碎钻", "闪-爆闪"]
+      - code: "s04-4"
+        name: "螺纹"
+        level: "胶体细分"
+        match:
+          color_gel_category_old: ["特色胶"]
+          color_gel_category_class: ["螺纹", "螺纹-珠光"]
+      - code: "s04-5"
+        name: "夜光"
+        level: "胶体细分"
+        match:
+          color_gel_category_old: ["特色胶"]
+          color_gel_category_class: ["夜光"]
+      - code: "s04-6"
+        name: "温变"
+        level: "胶体细分"
+        match:
+          color_gel_category_old: ["特色胶"]
+          color_gel_category_class: ["温变"]
+      - code: "s04-7"
+        name: "透色"
+        level: "胶体细分"
+        match:
+          color_gel_category_old: ["透色胶"]
+      - code: "s04-8"
+        name: "混合套组"
+        level: "胶体细分"
+        match:
+          color_gel_category_old: ["混合套组"]
+
+  utility_gel:
+    line_label: "功能胶"
+    source_date_filter: "功能胶"
+    master_dimension: "功能细分"
+    section_count: 4
+    segments: ["功能胶套组", "封层", "橡胶底胶", "底胶", "特色封层"]
+
+  nail_glue:
+    line_label: "胶水"
+    source_date_filter: "胶水"
+    master_dimension: "形态细分"
+    section_count: 5
+    segments: ["快干胶", "固态快干胶", "UV稀胶水", "软管免手扶胶水", "固态甲片胶"]
+
+  color_gel_starter_kit:
+    line_label: "彩胶工具套装(ST)"
+    source_date_filter: "彩胶初学者套装"
+    master_dimension: "形态细分"
+    section_count: 5
+    segments: ["混合套组/纯色/闪片/裸透/猫眼", "季节性礼盒ST"]
+
+  builder_gel:
+    line_label: "构建胶(BG)"
+    source_date_filter: "构建胶"
+    master_dimension: "形态细分"
+    section_count: 5
+    segments: ["中等BG(BIAB)", "塑形捏捏胶SBG", "厚BG(CG/Hardgel)", "低价小容量捏捏胶", "构建软胶(新形态)"]
+
+  false_nails:
+    line_label: "假指甲(NT+FN)"
+    source_date_filter: "假指甲"
+    master_dimension: "形态细分"
+    section_count: 5
+    segments: ["NT裸片(甲片)", "FN薄片套组", "FN预构建套组", "FN全套套组(含胶/灯)", "15·16size新规格系列"]
+
+  press_on_nails:
+    line_label: "穿戴甲"
+    source_date_filter: "穿戴甲"
+    master_dimension: "形态细分"
+    section_count: 5
+    segments: ["预设计纯甲片", "预设计套组", "成品速干(含PP)", "成品果冻贴", "成品UV(新兴)"]
+
+  nail_lamp:
+    line_label: "美甲灯"
+    source_date_filter: "美甲灯"
+    master_dimension: "形态细分"
+    section_count: 5
+    segments: ["大灯(主战场)", "高位灯", "mini灯·蛋灯", "一字灯", "其他新兴形态"]
+    raw_notes: ["五指大灯", "四指灯", "一字灯", "高位灯", "mini灯"]
+
+  nail_drill:
+    line_label: "打磨机"
+    source_date_filter: "打磨机"
+    master_dimension: "形态细分"
+    section_count: 5
+    segments: ["充电宝款", "单笔无线", "单笔有线", "打磨头", "基座款"]
+
+  nail_polish:
+    line_label: "指甲油"
+    source_date_filter: "指甲油"
+    master_dimension: "形态细分"
+    section_count: 5
+    segments: ["纯指甲油(主战场)", "功能性指甲油(单支)", "指甲油套组", "儿童指甲油", "新兴形态(多支·笔·卸除)"]
+
+s05_cross_dimensions:
+  color_gel:
+    source_date_filter: "彩胶"
+    dimensions:
+      - slot: "5.1"
+        key: "price_range"
+        name: "价格段（同AMZ）"
+        source_table: "sales"
+        source_field: "price_range_clean"
+        standard_values: ["0-4.99", "5-9.99", "10-14.99", "15-19.99", "20-24.99", "25-29.99", "30-34.99", "35-39.99", "40-44.99", "45-49.99", "50-54.99", "55-59.99", "60+"]
+      - slot: "5.2"
+        key: "color_family"
+        name: "颜色色系"
+        source_table: "info"
+        source_field: "color_gel_color"
+        standard_values: ["混合色系", "Pink粉红色", "White白色", "Nude裸色", "Blue蓝色", "Red红色", "Pastel粉彩", "Green绿色", "Nude/Pink裸粉组合", "Purple紫色", "Silver银色", "Black黑色", "Brown褐色", "Yellow黄色", "Neon霓虹", "Gold金色", "Orange橙色", "Grey灰色"]
+      - slot: "5.3"
+        key: "compliance_safety"
+        name: "合规&安全标准"
+        source_table: "info"
+        source_field: null
+        required_source_fields: ["color_gel_is_hema_free", "color_gel_is_tpo_free"]
+        standard_values: ["含HEMA/TPO", "无HEMA & TPO", "无HEMA 有 TPO", "无TPO 有 HEMA"]
+        status: "partial_source_missing"
+        note: "当前中间表只有 HEMA Free 字段，缺 TPO 字段，不能完整落到四象限。"
+      - slot: "5.4"
+        key: "bottle_craft"
+        name: "瓶身工艺"
+        source_table: "info"
+        source_field: "color_gel_one_color_one_impression"
+        standard_values: ["一色一印", "普通瓶身"]
+        raw_value_map:
+          "是": "一色一印"
+          "否": "普通瓶身"
+      - slot: "5.5"
+        key: "color_count"
+        name: "支数结构"
+        source_table: "info"
+        source_field: "color_gel_quantity"
+        standard_values: ["1色", "2色", "3-5色", "6色", "7-10色", "11-19色", "20色", "21-23色", "24色", "25色", "26-31色", "32色", "33-35色", "36色", "37-38色", "39色", "40-54色", "55色", "56-99色", "100色+"]
+        exact_values: ["1色", "2色", "6色", "20色", "24色", "25色", "32色", "36色", "39色", "55色"]
+        range_buckets:
+          - min: 3
+            max: 5
+            label: "3-5色"
+          - min: 7
+            max: 10
+            label: "7-10色"
+          - min: 11
+            max: 19
+            label: "11-19色"
+          - min: 21
+            max: 23
+            label: "21-23色"
+          - min: 26
+            max: 31
+            label: "26-31色"
+          - min: 33
+            max: 35
+            label: "33-35色"
+          - min: 37
+            max: 38
+            label: "37-38色"
+          - min: 40
+            max: 54
+            label: "40-54色"
+          - min: 56
+            max: 99
+            label: "56-99色"
+          - min: 100
+            max: null
+            label: "100色+"
+        include_unmapped_bucket: true
+      - slot: "5.6"
+        key: "gel_type"
+        name: "胶体类型"
+        source_table: "info"
+        source_fields: ["color_gel_category_old", "color_gel_category_class"]
+        standard_values: ["纯色", "混合套组", "猫眼", "螺纹", "透色"]
+        raw_value_map:
+          "纯色胶": "纯色"
+          "纯色": "纯色"
+          "混合套组": "混合套组"
+          "透色胶": "透色"
+          "透色": "透色"
+          "特色胶": "混合套组"
+          "猫眼": "猫眼"
+          "螺纹": "螺纹"
+          "螺纹-珠光": "螺纹"
+          "闪": "混合套组"
+          "闪-大闪片": "混合套组"
+          "闪-碎钻": "混合套组"
+          "闪-爆闪": "混合套组"
+          "夜光": "混合套组"
+          "温变": "混合套组"
+
+  color_gel_starter_kit:
+    source_date_filter: "彩胶初学者套装"
+    dimensions:
+      - slot: "5.1"
+        name: "价格段（同AMZ）"
+      - slot: "5.2"
+        name: "颜色季节"
+        standard_values: ["全年", "春夏", "秋冬"]
+      - slot: "5.3"
+        name: "合规&安全标准"
+        standard_values: ["含HEMA/TPO", "无HEMA & TPO", "无HEMA 有 TPO", "无TPO 有 HEMA"]
+      - slot: "5.4"
+        name: "瓶身工艺"
+        standard_values: ["一色一印", "普通瓶身"]
+      - slot: "5.5"
+        name: "支数结构"
+        standard_values: ["1色", "2色", "6色", "8色", "20色", "24色", "25色", "32色", "35色", "36色", "39色", "45色", "55色", "60色", "100色"]
+      - slot: "5.6"
+        name: "功能形态"
+        standard_values: ["基础ST", "基础ST+甲片", "基础ST+构建胶", "基础ST+打磨机", "基础ST+甲片+打磨机"]
+      - slot: "5.7"
+        name: "美甲灯形态"
+        standard_values: ["一字灯套装", "折叠灯套装", "四指灯套装", "五指灯套装", "蛋灯套装"]
+
+  nail_polish:
+    source_date_filter: "指甲油"
+    dimensions:
+      - slot: "5.1"
+        name: "价格段（同AMZ）"
+      - slot: "5.2"
+        name: "颜色色系"
+        standard_values: ["Pink 粉色", "White 白色", "混色套组", "Red 红色", "Nude 裸色", "Purple 紫色", "Blue 蓝色", "Green 绿色", "透明", "Black 黑色", "Brown 棕色", "Milky White 乳白色", "Orange 橘色", "Yellow 黄色", "变色龙", "Silver 银色", "Gold 金色", "Pastel", "Grey 灰色", "Neon 霓虹色"]
+      - slot: "5.4"
+        name: "胶体"
+        standard_values: ["纯色", "遮瑕膏", "细闪", "珠光", "混合胶体", "猫眼", "Jelly", "闪片", "变色龙", "镜面金属", "哑光", "霓虹色", "全息"]
+      - slot: "5.5"
+        name: "支数结构"
+        standard_values: ["1色", "2色", "3色", "4色", "5色", "6色", "8色", "10色", "12色", "14色", "15色", "20色", "24色", "30色", "10色套组", "12色套组", "14色套组", "16色套组", "1色套组", "20色套组", "2色套组", "30色套组", "32色套组", "3色套组", "46色套组", "4色套组", "5色套组", "6色套组", "9色套组", "甲油胶+指甲油"]
+
+  utility_gel:
+    source_date_filter: "功能胶"
+    dimensions:
+      - slot: "5.1"
+        name: "价格段（同AMZ）"
+      - slot: "5.3"
+        name: "合规&安全标准"
+        standard_values: ["含HEMA/TPO", "无HEMA & TPO", "无HEMA 有 TPO", "无TPO 有 HEMA"]
+      - slot: "5.4"
+        name: "胶体/功能结构"
+        standard_values: ["底胶", "建构底胶", "结合剂底胶", "可剥底胶", "免照灯可剥底胶", "蹭粉底胶", "蛋白底胶", "维E底胶", "植物基底胶", "橡胶底胶", "亮面封层", "镀晶封层", "钢化封层", "蹭粉封层", "拉线封层", "构建封层", "磨砂封层", "隔粉封层", "细闪封层", "亮片封层", "猫眼封层", "珠光封层", "夜光封层", "植物基封层"]
+      - slot: "5.5"
+        name: "支数"
+        standard_values: ["1支", "2支", "3支", "4支", "5支", "6支"]
+
+  nail_glue:
+    source_date_filter: "胶水"
+    dimensions:
+      - slot: "5.1"
+        name: "价格段（同AMZ）"
+      - slot: "5.3"
+        name: "合规&安全标准"
+        standard_values: ["含HEMA/TPO", "无HEMA & TPO", "无HEMA 有 TPO", "无TPO 有 HEMA"]
+
+  builder_gel:
+    source_date_filter: "构建胶"
+    dimensions:
+      - slot: "5.1"
+        name: "价格段（同AMZ）"
+      - slot: "5.3"
+        name: "双无体系"
+        standard_values: ["含HEMA/TPO", "无HEMA & TPO", "无HEMA 有 TPO", "无TPO 有 HEMA"]
+      - slot: "5.4"
+        name: "颜色"
+        standard_values: ["透明", "白色", "豆沙色", "多支混色", "多支裸透色", "粉色", "红色"]
+      - slot: "5.5"
+        name: "支数&配件结构"
+        standard_values: ["单色", "单色+配件", "2色", "2色+配件", "3色", "3色+配件", "6色", "6色+配件"]
+
+  false_nails:
+    source_date_filter: "假指甲"
+    dimensions:
+      - slot: "5.1"
+        name: "价格段（同AMZ）"
+      - slot: "5.2"
+        name: "甲片工艺"
+        standard_values: ["半磨砂", "全透明", "全磨砂"]
+      - slot: "5.4"
+        name: "甲型矩阵"
+        standard_values: ["杏仁", "方", "coffin", "细高跟", "圆", "椭圆", "芭蕾", "French", "Duck"]
+      - slot: "5.5"
+        name: "size规格"
+        standard_values: ["12 size", "15 size", "16 size"]
+
+  press_on_nails:
+    source_date_filter: "穿戴甲"
+    dimensions:
+      - slot: "5.1"
+        name: "价格段（同AMZ）"
+      - slot: "5.2"
+        name: "表面工艺"
+        standard_values: ["成品穿戴甲-UV", "成品穿戴甲-果冻贴", "成品穿戴甲-速干", "预设计穿戴甲-纯甲片", "预设计穿戴甲-套组"]
+      - slot: "5.3"
+        name: "款式颜色"
+        standard_values: ["法式", "纯色", "混合", "闪片", "猫眼"]
+      - slot: "5.4"
+        name: "甲型矩阵"
+        standard_values: ["杏仁", "方", "coffin", "细高跟", "圆", "椭圆", "芭蕾", "French", "Duck"]
+      - slot: "5.5"
+        name: "手/脚&场景"
+        standard_values: ["手", "脚", "手+脚"]
+
+  nail_lamp:
+    source_date_filter: "美甲灯"
+    dimensions:
+      - slot: "5.1"
+        name: "价格段（同AMZ）"
+      - slot: "5.3"
+        name: "供电方式"
+        standard_values: ["插电款", "蓄电款"]
+      - slot: "5.4"
+        name: "辐照功率"
+        standard_values: ["24W", "36W", "48W"]
+      - slot: "5.5"
+        name: "是否自动感应"
+        standard_values: ["是", "否"]
+
+  nail_drill:
+    source_date_filter: "打磨机"
+    dimensions:
+      - slot: "5.1"
+        name: "价格段（同AMZ）"
+      - slot: "5.3"
+        name: "供电方式"
+        standard_values: ["插电款", "蓄电款"]
+
+dictionary_recommendations:
+  section_id: ["s00", "s01", "s01b", "s02", "s03", "s04-0", "s04-1~N", "s05-1~5", "s06", "s07"]
+  dimension_family: ["价格段", "成分合规", "产品属性", "用户场景", "颜色外观", "结构容量"]
+  action_status: ["未启动", "进行中", "已完成", "延期", "阻塞"]
+  traffic_light: ["健康(绿)", "警示(黄)", "危险(红)"]

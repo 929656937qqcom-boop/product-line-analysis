@@ -1,0 +1,1723 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多品线竞品分析 Doris 表登记</title>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --panel: #ffffff;
+      --soft: #f1f5f3;
+      --text: #182126;
+      --muted: #65727a;
+      --line: #d9e0dc;
+      --brand: #1f6b64;
+      --brand-dark: #153f3d;
+      --brand-soft: #e7f2ef;
+      --ok: #28764f;
+      --ok-bg: #eaf6ef;
+      --pending: #586770;
+      --pending-bg: #eef3f5;
+      --warn: #9a691a;
+      --warn-bg: #fff5de;
+      --shadow: 0 10px 28px rgba(26, 42, 45, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    button, input, textarea { font: inherit; }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--line);
+      background: #edf2ef;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      padding: 18px;
+      background: var(--brand-dark);
+      color: #fff;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: #c8dbd7;
+      font-size: 12px;
+    }
+
+    .tools {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search,
+    .input,
+    .textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      padding: 9px 10px;
+      min-height: 38px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .summary-card {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      padding: 10px;
+    }
+
+    .summary-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .list {
+      padding: 10px;
+      overflow: auto;
+      display: grid;
+      gap: 8px;
+    }
+
+    .item {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      padding: 11px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .item.active {
+      border-color: var(--brand);
+      background: #f8fbfa;
+      box-shadow: inset 3px 0 0 var(--brand);
+    }
+
+    .item-title {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .item-id {
+      color: var(--brand);
+      font-weight: 800;
+      flex: 0 0 42px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-name {
+      font-weight: 730;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .item-use {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 11px;
+      color: var(--muted);
+      background: #f8faf9;
+    }
+
+    .tag.done {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: #c8dfd0;
+    }
+
+    .tag.pending {
+      color: var(--pending);
+      background: var(--pending-bg);
+      border-color: #d7e1e4;
+    }
+
+    .tag.more {
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-color: #ead5a5;
+    }
+
+    .main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      min-height: 70px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .94);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 22px;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+
+    .title h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 780;
+      letter-spacing: 0;
+    }
+
+    .title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .view-toggle {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      min-height: 36px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .tab-btn {
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-radius: 0;
+      background: #fff;
+      color: var(--muted);
+      min-height: 34px;
+      padding: 7px 11px;
+    }
+
+    .tab-btn:last-child {
+      border-right: 0;
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .btn.soft {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border-color: #cde0dc;
+    }
+
+    .content {
+      width: 100%;
+      max-width: 1180px;
+      padding: 20px 22px 32px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-card {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      padding: 12px;
+    }
+
+    .metric-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .metric-card strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 26px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dashboard-board {
+      display: grid;
+      gap: 8px;
+    }
+
+    .readiness-row {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      padding: 11px;
+      display: grid;
+      grid-template-columns: 90px minmax(180px, 1.2fr) minmax(180px, 2fr) 110px;
+      gap: 12px;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .readiness-row:hover {
+      border-color: #b8cbc6;
+      background: #fbfdfc;
+    }
+
+    .readiness-id {
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .readiness-title strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .readiness-title span,
+    .readiness-meta {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .progress {
+      height: 8px;
+      border-radius: 999px;
+      background: #edf2ef;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: var(--value);
+      background: var(--brand);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .status-pill.good {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: #c8dfd0;
+    }
+
+    .status-pill.mid {
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-color: #ead5a5;
+    }
+
+    .status-pill.bad {
+      color: #9b3434;
+      background: #fff0ef;
+      border-color: #efc8c3;
+    }
+
+    .source-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .source-badge,
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .source-badge.live,
+    .status-badge.direct {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: #c8dfd0;
+    }
+
+    .source-badge.offline,
+    .status-badge.process,
+    .status-badge.review {
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-color: #ead5a5;
+    }
+
+    .status-badge.missing {
+      color: #9b3434;
+      background: #fff0ef;
+      border-color: #efc8c3;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .module-card {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      padding: 12px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 9px;
+      min-height: 164px;
+    }
+
+    .module-card.active {
+      border-color: var(--brand);
+      box-shadow: inset 3px 0 0 var(--brand);
+      background: #f8fbfa;
+    }
+
+    .module-card h4 {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .module-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .module-card strong {
+      font-size: 28px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .module-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      min-height: 36px;
+      padding: 7px 10px;
+    }
+
+    .anomaly-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .anomaly-item {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      padding: 11px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .anomaly-title {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .field-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    .field-table {
+      width: 100%;
+      min-width: 860px;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    .field-table th,
+    .field-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .field-table th {
+      color: #334146;
+      background: #f8faf9;
+      font-size: 11px;
+    }
+
+    .field-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .sample-grid,
+    .source-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .sample-item,
+    .source-item {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .sample-item code,
+    .source-item code {
+      color: var(--brand-dark);
+      overflow-wrap: anywhere;
+    }
+
+    .sample-kv {
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .dashboard-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .compact-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .compact-item {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      padding: 10px;
+    }
+
+    .compact-item strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .compact-item span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .notice {
+      border: 1px solid #d4dfdc;
+      border-radius: 8px;
+      background: #f8fbfa;
+      padding: 13px 15px;
+    }
+
+    .notice strong {
+      display: block;
+      color: var(--brand-dark);
+    }
+
+    .notice span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      border-bottom: 1px solid var(--line);
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .panel-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 760;
+    }
+
+    .panel-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .panel-body {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      color: #334146;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .textarea {
+      min-height: 122px;
+      resize: vertical;
+    }
+
+    .textarea.small {
+      min-height: 80px;
+    }
+
+    .readonly {
+      background: var(--soft);
+      color: #4f5f67;
+    }
+
+    .use-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .use-card {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      padding: 11px;
+    }
+
+    .use-card strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .use-card span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--brand-dark);
+      color: #fff;
+      padding: 11px 13px;
+      border-radius: 7px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: .16s ease;
+      pointer-events: none;
+      z-index: 10;
+      max-width: 360px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { min-height: auto; max-height: 44vh; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .actions { justify-content: flex-start; }
+      .use-grid { grid-template-columns: 1fr; }
+      .metric-grid,
+      .module-grid,
+      .dashboard-columns,
+      .readiness-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Doris 表登记</h1>
+        <p>只记录板块和表名，字段口径后续再盘</p>
+      </div>
+      <div class="tools">
+        <input id="searchInput" class="search" placeholder="搜索板块或表名">
+        <div class="summary">
+          <div class="summary-card"><span>已登记</span><strong id="doneCount">0</strong></div>
+          <div class="summary-card"><span>未登记</span><strong id="pendingCount">0</strong></div>
+        </div>
+      </div>
+      <div id="recordList" class="list"></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title">
+          <h2 id="recordTitle">加载中</h2>
+          <p id="recordSubtitle"> </p>
+        </div>
+        <div class="actions">
+          <div class="view-toggle" role="tablist" aria-label="视图切换">
+            <button id="productLineViewBtn" class="tab-btn active" type="button">多品线分析</button>
+            <button id="dashboardViewBtn" class="tab-btn" type="button">源表看板</button>
+            <button id="detailViewBtn" class="tab-btn" type="button">登记</button>
+          </div>
+          <button id="reloadBtn" class="btn">刷新</button>
+          <button id="saveBtn" class="btn primary">保存并扫描</button>
+          <button id="syncBtn" class="btn soft">同步台账</button>
+        </div>
+      </header>
+
+      <section id="productLineView" class="content product-line-view">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>多品线竞品数据底座</h3>
+              <p id="productLineGeneratedAt">等待数据加载</p>
+            </div>
+            <div class="source-row">
+              <span id="productLineSourceTag" class="source-badge offline">离线数据</span>
+              <span id="productLineSourceNote">API 不可用时自动回退本地种子</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="metric-grid">
+              <div class="metric-card"><span>品线数</span><strong id="plLineCount">0</strong></div>
+              <div class="metric-card"><span>销售 ASIN</span><strong id="plAsinCount">0</strong></div>
+              <div class="metric-card"><span>最近月份</span><strong id="plLatestMonth">-</strong></div>
+              <div class="metric-card"><span>异常项</span><strong id="plAnomalyCount">0</strong></div>
+            </div>
+            <div class="filter-row">
+              <select id="productLineSelect" class="select" aria-label="选择品线"></select>
+              <span id="productLineFactNote" class="sample-kv">以 C1 销售事实表 + C2 属性宽表为起点</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>品线总览</h3>
+              <p>按 source_date 动态生成品线，待定分类、月份缺口和属性覆盖不足会直接标记。</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="productLineBoard" class="module-grid"></div>
+          </div>
+        </section>
+
+        <div class="dashboard-columns">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 id="plSalesTitle">销售事实</h3>
+                <p>展示 C1 的价格、销量/销额候选、ASP 和价格段；口径不确定项保持待确认。</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="productLineSalesBoard" class="sample-grid"></div>
+              <div id="productLineSalesTable" class="field-table-wrap"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 id="plAttributeTitle">产品属性</h3>
+                <p>通用字段优先展示，再按字段前缀展示当前品线的专属属性。</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="productLineAttributeBoard" class="sample-grid"></div>
+              <div id="productLineAttributeTable" class="field-table-wrap"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>缺口与异常中心</h3>
+              <p>低填充、分类冲突、国家编码混用、口径待确认集中在这里处理。</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="filter-row">
+              <select id="plLineFilter" class="select" aria-label="按品线筛选"></select>
+              <select id="plPriorityFilter" class="select" aria-label="按优先级筛选"></select>
+              <select id="plStatusFilter" class="select" aria-label="按状态筛选"></select>
+            </div>
+            <div id="productLineAnomalyBoard" class="anomaly-grid"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>源表状态</h3>
+              <p>首版只读取两张 dws 竞品表，其他底座表暂不接入。</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="productLineSourceBoard" class="source-grid"></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="dashboardView" class="content dashboard-view hidden">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>数据准备度总览</h3>
+              <p id="scanGeneratedAt">等待扫描结果</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="metric-grid">
+              <div class="metric-card"><span>基本满足</span><strong id="metricGood">0</strong></div>
+              <div class="metric-card"><span>部分满足</span><strong id="metricMid">0</strong></div>
+              <div class="metric-card"><span>不足</span><strong id="metricBad">0</strong></div>
+              <div class="metric-card"><span>未登记</span><strong id="metricEmpty">0</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>板块准备度</h3>
+              <p>按扫描判断和字段覆盖率排序，点击一行进入登记页。</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="readinessBoard" class="dashboard-board"></div>
+          </div>
+        </section>
+
+        <div class="dashboard-columns">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>重点缺口</h3>
+                <p>优先处理字段缺口和未找到表。</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="gapBoard" class="compact-list"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>错放与复用提示</h3>
+                <p>只作为候选提示，不自动覆盖已登记板块。</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="relationBoard" class="compact-list"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="detailView" class="content hidden">
+        <div class="notice">
+          <strong>只填源表即可。</strong>
+          <span>你给 Doris 源表名，我负责补源表中文名、字段盘点和适配判断；底层数据关联统一按 asin 检查。</span>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>板块与 Doris 源表</h3>
+              <p>支持填多个源表，一行一个，或者用逗号分隔；中文名和 asin 关联检查由扫描自动生成。</p>
+            </div>
+            <span id="statusTag" class="tag pending">未登记</span>
+          </div>
+          <div class="panel-body">
+            <div class="field">
+              <label>板块 / 数据对象</label>
+              <input id="name" class="input readonly" readonly>
+            </div>
+            <div class="field">
+              <label>Doris 源表名</label>
+              <textarea id="tableOrReport" class="textarea" placeholder="例如：
+dwd.xxx_table
+dwd.yyy_table"></textarea>
+            </div>
+            <div class="field">
+              <label>备注</label>
+              <textarea id="notes" class="textarea small" placeholder="可选：比如这张表只覆盖美国站、只覆盖 BT、自带月度口径等"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>用在报告哪里</h3>
+              <p>这里帮助你判断这张表是不是找对了。</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="use-grid">
+              <div class="use-card">
+                <strong>报告页面</strong>
+                <span id="reportPages"></span>
+              </div>
+              <div class="use-card">
+                <strong>推荐粒度</strong>
+                <span id="grain"></span>
+              </div>
+              <div class="use-card">
+                <strong>后续要盘字段</strong>
+                <span id="requiredFields"></span>
+              </div>
+              <div class="use-card">
+                <strong>优先级</strong>
+                <span id="priority"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let state = null;
+    let dashboard = { scans: [], relations: [] };
+    let productLineDashboard = null;
+    let productLineSeed = null;
+    let selectedProductLine = "";
+    let selectedId = null;
+    let activeView = "productLine";
+
+    const $ = (id) => document.getElementById(id);
+
+    function nowText() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function toast(message) {
+      const node = $("toast");
+      node.textContent = message;
+      node.classList.add("show");
+      window.setTimeout(() => node.classList.remove("show"), 2000);
+    }
+
+    async function api(path, options = {}) {
+      const response = await fetch(path, {
+        headers: { "Content-Type": "application/json" },
+        ...options
+      });
+      if (!response.ok) throw new Error(await response.text());
+      return response.json();
+    }
+
+    async function jsonFile(path) {
+      const response = await fetch(path, { cache: "no-store" });
+      if (!response.ok) throw new Error(await response.text());
+      return response.json();
+    }
+
+    function cloneData(value) {
+      return JSON.parse(JSON.stringify(value || {}));
+    }
+
+    function mergeProductLineDashboard(seed, live) {
+      const merged = cloneData(seed);
+      if (live) {
+        for (const key of ["generatedAt", "sourceMode", "sourceLabel", "selectedLine", "summary", "lineDetail"]) {
+          if (live[key]) merged[key] = live[key];
+        }
+        for (const key of ["productLines", "commonMetrics", "attributeGroups", "anomalies", "sources"]) {
+          if (Array.isArray(live[key]) && live[key].length) merged[key] = live[key];
+        }
+        merged.notes = [...(seed.notes || []), ...(live.notes || [])];
+      }
+      if (selectedProductLine && (merged.productLines || []).some((line) => line.name === selectedProductLine)) {
+        merged.selectedLine = selectedProductLine;
+      }
+      return merged;
+    }
+
+    async function loadProductLineDashboard() {
+      productLineSeed = await jsonFile("/product-line-dashboard-seed.json");
+      let live = null;
+      try {
+        const suffix = selectedProductLine ? `?line=${encodeURIComponent(selectedProductLine)}` : "";
+        live = await api(`/api/product-line-dashboard${suffix}`);
+      } catch (error) {
+        console.info("product line dashboard API unavailable, using seed", error);
+      }
+      productLineDashboard = mergeProductLineDashboard(productLineSeed, live);
+      if (!selectedProductLine || !(productLineDashboard.productLines || []).some((line) => line.name === selectedProductLine)) {
+        selectedProductLine = productLineDashboard.selectedLine || productLineDashboard.productLines?.[0]?.name || "";
+      }
+      productLineDashboard.selectedLine = selectedProductLine;
+    }
+
+    function formatRate(value) {
+      return `${Math.round(Number(value || 0) * 100)}%`;
+    }
+
+    function statusClass(value, fallback = "") {
+      const text = String(value || fallback || "");
+      if (text.includes("直接") || text === "direct" || text.includes("可访问")) return "direct";
+      if (text.includes("加工") || text === "process") return "process";
+      if (text.includes("缺失") || text === "missing" || text.includes("不可访问")) return "missing";
+      return "review";
+    }
+
+    function statusBadge(value, fallback = "") {
+      const cls = statusClass(value, fallback);
+      return `<span class="status-badge ${cls}">${escapeHtml(value || fallback)}</span>`;
+    }
+
+    function formatCount(value) {
+      return Number(value || 0).toLocaleString("zh-CN");
+    }
+
+    function selectedProductLineRecord() {
+      return (productLineDashboard?.productLines || []).find((item) => item.name === selectedProductLine)
+        || productLineDashboard?.productLines?.[0]
+        || null;
+    }
+
+    function optionHtml(value, label, selectedValue) {
+      return `<option value="${escapeHtml(value)}" ${value === selectedValue ? "selected" : ""}>${escapeHtml(label)}</option>`;
+    }
+
+    function populateProductLineControls() {
+      const lines = productLineDashboard?.productLines || [];
+      const anomalies = productLineDashboard?.anomalies || [];
+      $("productLineSelect").innerHTML = lines
+        .map((line) => optionHtml(line.name, `${line.name} · ${formatCount(line.salesRows)} 行`, selectedProductLine))
+        .join("");
+
+      const lineValue = $("plLineFilter").value || "all";
+      const lineValues = ["all", "当前品线", "全部品线", ...lines.map((line) => line.name)];
+      $("plLineFilter").innerHTML = [...new Set(lineValues)]
+        .map((value) => optionHtml(value, value === "all" ? "全部品线" : value === "全部品线" ? "全局异常" : value, lineValues.includes(lineValue) ? lineValue : "all"))
+        .join("");
+
+      const priorityValue = $("plPriorityFilter").value || "all";
+      const priorities = ["all", ...new Set(anomalies.map((item) => item.priority).filter(Boolean))];
+      $("plPriorityFilter").innerHTML = priorities
+        .map((value) => optionHtml(value, value === "all" ? "全部优先级" : value, priorities.includes(priorityValue) ? priorityValue : "all"))
+        .join("");
+
+      const statusValue = $("plStatusFilter").value || "all";
+      const statuses = ["all", ...new Set(anomalies.map((item) => item.status).filter(Boolean))];
+      $("plStatusFilter").innerHTML = statuses
+        .map((value) => optionHtml(value, value === "all" ? "全部状态" : value, statuses.includes(statusValue) ? statusValue : "all"))
+        .join("");
+    }
+
+    function productLineAnomalyVisible(item) {
+      const lineValue = $("plLineFilter").value || "all";
+      const priorityValue = $("plPriorityFilter").value || "all";
+      const statusValue = $("plStatusFilter").value || "all";
+      const lineMatch = lineValue === "all"
+        || (lineValue === "当前品线" && (item.line === selectedProductLine || item.line === "全部品线"))
+        || item.line === lineValue;
+      return lineMatch
+        && (priorityValue === "all" || item.priority === priorityValue)
+        && (statusValue === "all" || item.status === statusValue);
+    }
+
+    function compactSampleRow(row) {
+      return Object.entries(row || {})
+        .filter(([, value]) => value !== null && value !== "")
+        .slice(0, 7)
+        .map(([key, value]) => `<span class="sample-kv"><strong>${escapeHtml(key)}:</strong> ${escapeHtml(value)}</span>`)
+        .join("");
+    }
+
+    function fillRateText(value) {
+      return `${Math.round(Number(value || 0) * 100)}%`;
+    }
+
+    function renderFillTable(targetId, fields, sourceLabel) {
+      const rows = (fields || []).map((field) => `
+        <tr>
+          <td>${escapeHtml(field.field || field.label || "")}</td>
+          <td>${escapeHtml(field.label || field.field || "")}</td>
+          <td>${statusBadge(field.status || "缺失")}</td>
+          <td>${escapeHtml(sourceLabel)}</td>
+          <td>${fillRateText(field.fillRate)}</td>
+          <td>${escapeHtml(field.note || `${escapeHtml(field.filled ?? 0)} / ${escapeHtml(field.total ?? 0)}`)}</td>
+        </tr>
+      `).join("");
+      $(targetId).innerHTML = `
+        <table class="field-table">
+          <thead>
+            <tr>
+              <th>字段</th>
+              <th>含义</th>
+              <th>状态</th>
+              <th>来源</th>
+              <th>填充率</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>${rows || `<tr><td colspan="6">当前品线暂无可展示字段。</td></tr>`}</tbody>
+        </table>
+      `;
+    }
+
+    function renderProductLineDashboard() {
+      if (!productLineDashboard) return;
+      const summary = productLineDashboard.summary || {};
+      const line = selectedProductLineRecord();
+      $("plLineCount").textContent = formatCount(summary.productLineCount ?? 0);
+      $("plAsinCount").textContent = formatCount(summary.totalAsin ?? 0);
+      $("plLatestMonth").textContent = summary.latestMonth || "-";
+      $("plAnomalyCount").textContent = formatCount(summary.anomalyCount ?? 0);
+      $("productLineGeneratedAt").textContent = `动态品线 ${summary.productLineCount ?? 0} 个 · 更新时间 ${productLineDashboard.generatedAt || "未知"}`;
+      $("productLineSourceTag").textContent = productLineDashboard.sourceLabel || "离线数据";
+      $("productLineSourceTag").className = `source-badge ${productLineDashboard.sourceMode === "live" ? "live" : "offline"}`;
+      $("productLineSourceNote").textContent = productLineDashboard.sourceMode === "live"
+        ? "当前数据来自两张 dws 竞品表实时只读查询"
+        : "当前使用本地多品线静态种子，实时 API 不可用或未配置";
+      $("productLineFactNote").textContent = line
+        ? `当前品线：${line.name} · C1 ${formatCount(line.salesRows)} 行 / ${formatCount(line.salesAsin)} ASIN · C2 ${formatCount(line.infoRows)} 行 / ${formatCount(line.infoAsin)} ASIN`
+        : "请选择品线";
+
+      populateProductLineControls();
+
+      const lineBoard = $("productLineBoard");
+      lineBoard.innerHTML = "";
+      for (const item of productLineDashboard.productLines || []) {
+        const card = document.createElement("button");
+        card.className = `module-card ${item.name === selectedProductLine ? "active" : ""}`;
+        card.innerHTML = `
+          <div class="source-row">
+            ${statusBadge(item.status)}
+            <span class="tag">${escapeHtml(item.minMonth || "-")} → ${escapeHtml(item.maxMonth || "-")}</span>
+          </div>
+          <h4>${escapeHtml(item.name)}</h4>
+          <strong>${formatCount(item.salesAsin)}</strong>
+          <p>C1 ${formatCount(item.salesRows)} 行；C2 ${formatCount(item.infoRows)} 行。${escapeHtml(item.note || "")}</p>
+          <div class="module-counts">
+            <span class="status-badge direct">销售 ${formatCount(item.salesRows)}</span>
+            <span class="status-badge process">属性 ${formatCount(item.infoRows)}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => safeAction(async () => {
+          selectedProductLine = item.name;
+          await loadProductLineDashboard();
+          render();
+        }));
+        lineBoard.appendChild(card);
+      }
+
+      const detail = productLineDashboard.lineDetail?.name === selectedProductLine ? productLineDashboard.lineDetail : {};
+      $("plSalesTitle").textContent = `${selectedProductLine || "品线"} · 销售事实`;
+      $("productLineSalesBoard").innerHTML = (detail.salesSamples || []).slice(0, 3).map((row) => `
+        <div class="sample-item">
+          <strong>${escapeHtml(row.asin || "样例")}</strong>
+          <code>C1 dws_pro_competition_product_sales_info_basic_df</code>
+          <div>${compactSampleRow(row)}</div>
+        </div>
+      `).join("") || `<div class="sample-item"><strong>暂无销售样例</strong><span class="sample-kv">离线 seed 未包含该品线样例，实时 API 可刷新。</span></div>`;
+      renderFillTable("productLineSalesTable", detail.salesFillRates || productLineDashboard.commonMetrics || [], "C1 销售事实表");
+
+      $("plAttributeTitle").textContent = `${selectedProductLine || "品线"} · 产品属性`;
+      const groups = productLineDashboard.attributeGroups || [];
+      $("productLineAttributeBoard").innerHTML = groups.map((group) => `
+        <div class="sample-item">
+          <strong>${escapeHtml(group.name)}</strong>
+          <code>${escapeHtml(group.prefix || group.id || "")}</code>
+          <span class="sample-kv">字段 ${escapeHtml(group.fieldCount ?? group.fields?.length ?? 0)} · 有值字段 ${escapeHtml(group.filledFields ?? "")}</span>
+        </div>
+      `).join("") || `<div class="sample-item"><strong>暂无专属属性</strong><span class="sample-kv">当前品线在 C2 未匹配到有填充的品类字段组。</span></div>`;
+      const attributeFields = groups.flatMap((group) => (group.fields || []).map((field) => ({ ...field, label: `${group.name} · ${field.field}` })));
+      renderFillTable("productLineAttributeTable", attributeFields.length ? attributeFields : detail.infoFillRates || [], "C2 属性宽表");
+
+      const anomalyBoard = $("productLineAnomalyBoard");
+      const anomalies = (productLineDashboard.anomalies || []).filter(productLineAnomalyVisible);
+      anomalyBoard.innerHTML = "";
+      for (const item of anomalies) {
+        const node = document.createElement("div");
+        node.className = "anomaly-item";
+        node.innerHTML = `
+          <div class="anomaly-title">
+            <span class="tag">${escapeHtml(item.priority || "")}</span>
+            ${statusBadge(item.status)}
+            <span>${escapeHtml(item.field)}</span>
+          </div>
+          <span class="sample-kv"><strong>品线:</strong> ${escapeHtml(item.line || "")}</span>
+          <span class="sample-kv"><strong>原因:</strong> ${escapeHtml(item.reason || "")}</span>
+          <span class="sample-kv"><strong>建议:</strong> ${escapeHtml(item.suggestion || "")}</span>
+        `;
+        anomalyBoard.appendChild(node);
+      }
+      if (!anomalies.length) {
+        anomalyBoard.innerHTML = `<div class="anomaly-item"><strong>没有匹配的异常</strong><span class="sample-kv">调整筛选条件后再看。</span></div>`;
+      }
+
+      const sourceBoard = $("productLineSourceBoard");
+      sourceBoard.innerHTML = "";
+      for (const source of productLineDashboard.sources || []) {
+        const node = document.createElement("div");
+        node.className = "source-item";
+        node.innerHTML = `
+          <div class="source-row">
+            <strong>${escapeHtml(source.id)} · ${escapeHtml(source.purpose)}</strong>
+            ${statusBadge(source.status)}
+          </div>
+          <code>${escapeHtml(source.table)}</code>
+          <span class="sample-kv">字段 ${escapeHtml(source.fieldCount)} · 样例 ${escapeHtml(source.sampleRows)} · ${escapeHtml(source.sampleStatus)}</span>
+          <span class="sample-kv">${escapeHtml(source.notes || "")}</span>
+        `;
+        sourceBoard.appendChild(node);
+      }
+    }
+
+    function dataRecords() {
+      return state.records.filter((record) => record.id !== "D001");
+    }
+
+    function tableNames(record) {
+      return sourceText(record);
+    }
+
+    function rawTableNames(record) {
+      return record.tableOrReport || record.confirmedSource || record.candidateSource || "";
+    }
+
+    function isPlaceholderText(value) {
+      const text = String(value || "").trim();
+      if (!text) return true;
+      const tableLike = /[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?/.test(text);
+      const lower = text.toLowerCase();
+      const compact = lower.replace(/[\s,;，；。/\\|_-]+/g, "");
+      if (["", "无", "暂无", "none", "null", "na"].includes(compact)) return true;
+      const markers = ["暂无", "先忽略", "忽略", "先不做", "不用", "不需要", "二期", "待定", "none", "null", "n/a", "na", "ignore", "skip"];
+      return markers.some((marker) => lower.includes(marker)) && !tableLike;
+    }
+
+    function sourceText(record) {
+      for (const key of ["tableOrReport", "confirmedSource", "candidateSource"]) {
+        const value = String(record[key] || "").trim();
+        if (value && !isPlaceholderText(value)) return value;
+      }
+      return "";
+    }
+
+    function status(record) {
+      if (record.status === "需补充" || record.status === "废弃") return record.status;
+      return tableNames(record).trim() ? "已登记" : "未登记";
+    }
+
+    function scanFor(record) {
+      return (dashboard.scans || []).find((scan) => scan.id === record.id) || null;
+    }
+
+    function coveragePercent(scan) {
+      return Math.round(((scan && Number(scan.coverage)) || 0) * 100);
+    }
+
+    function judgment(record) {
+      const scan = scanFor(record);
+      if (!tableNames(record).trim()) return "未登记";
+      return scan?.judgment || "未扫描";
+    }
+
+    function judgmentClass(value) {
+      if (value === "基本满足") return "good";
+      if (value === "部分满足" || value === "需补充") return "mid";
+      return "bad";
+    }
+
+    function riskRank(record) {
+      const j = judgment(record);
+      const order = { "不足": 0, "未找到表": 1, "未登记": 2, "未扫描": 3, "部分满足": 4, "基本满足": 5 };
+      return order[j] ?? 3;
+    }
+
+    function selectedRecord() {
+      return state.records.find((record) => record.id === selectedId) || dataRecords()[0];
+    }
+
+    function visibleRecords() {
+      const q = $("searchInput").value.trim().toLowerCase();
+      return dataRecords().filter((record) => {
+        const text = [record.id, record.name, record.reportPages, record.grain, rawTableNames(record), record.notes].join(" ").toLowerCase();
+        return !q || text.includes(q);
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function tagClass(record) {
+      const s = status(record);
+      if (s === "已登记") return "tag done";
+      if (s === "需补充") return "tag more";
+      return "tag pending";
+    }
+
+    function renderStats() {
+      const records = dataRecords();
+      $("doneCount").textContent = records.filter((record) => status(record) === "已登记").length;
+      $("pendingCount").textContent = records.filter((record) => status(record) !== "已登记" && status(record) !== "废弃").length;
+    }
+
+    function renderList() {
+      const list = $("recordList");
+      list.innerHTML = "";
+      for (const record of visibleRecords()) {
+        const button = document.createElement("button");
+        button.className = `item ${record.id === selectedId ? "active" : ""}`;
+        button.innerHTML = `
+          <div class="item-title">
+            <span class="item-id">${record.id}</span>
+            <span class="item-name">${escapeHtml(record.name)}</span>
+          </div>
+          <div class="item-use">${escapeHtml(record.reportPages)}</div>
+          <div class="tag-row">
+            <span class="${tagClass(record)}">${escapeHtml(status(record))}</span>
+            <span class="tag">${escapeHtml(record.priority || "")}</span>
+          </div>
+        `;
+        button.addEventListener("click", () => {
+          saveForm(false);
+          selectedId = record.id;
+          activeView = "detail";
+          render();
+        });
+        list.appendChild(button);
+      }
+    }
+
+    function fillForm(record) {
+      $("recordTitle").textContent = `${record.id} · ${record.name}`;
+      $("recordSubtitle").textContent = `用在：${record.reportPages}`;
+      $("name").value = `${record.id} · ${record.name}`;
+      $("tableOrReport").value = rawTableNames(record);
+      $("notes").value = record.notes || "";
+      $("reportPages").textContent = record.reportPages || "";
+      $("grain").textContent = record.grain || "";
+      $("requiredFields").textContent = record.requiredFields || "";
+      $("priority").textContent = record.priority || "";
+      $("statusTag").className = tagClass(record);
+      $("statusTag").textContent = status(record);
+    }
+
+    function sourceTableSummary(record, scan) {
+      const assessments = scan?.tableAssessments || [];
+      if (assessments.length) {
+        return assessments
+          .slice(0, 3)
+          .map((item) => `${item.sourceTableNameCn || item.table} / ${item.table}`)
+          .join("、");
+      }
+      return tableNames(record).split(/\n/).filter(Boolean).slice(0, 3).join("、") || "未登记";
+    }
+
+    function joinKeySummary(scan) {
+      const assessments = scan?.tableAssessments || [];
+      if (!assessments.length) return "关联键：asin 待扫描";
+      const missing = assessments.filter((item) => !item.joinKeyAvailable).map((item) => item.table);
+      if (!missing.length) return "关联键：asin 可用";
+      return `关联键：${missing.length} 张表缺少 asin`;
+    }
+
+    function renderDashboard() {
+      const records = dataRecords();
+      const counts = { good: 0, mid: 0, bad: 0, empty: 0 };
+      for (const record of records) {
+        const j = judgment(record);
+        if (j === "基本满足") counts.good += 1;
+        else if (j === "部分满足") counts.mid += 1;
+        else if (j === "未登记") counts.empty += 1;
+        else counts.bad += 1;
+      }
+      $("metricGood").textContent = counts.good;
+      $("metricMid").textContent = counts.mid;
+      $("metricBad").textContent = counts.bad;
+      $("metricEmpty").textContent = counts.empty;
+
+      const scanTimes = (dashboard.scans || []).map((scan) => scan.generatedAt).filter(Boolean).sort();
+      $("scanGeneratedAt").textContent = scanTimes.length ? `最近扫描：${scanTimes.at(-1)}` : "还没有扫描结果";
+
+      const board = $("readinessBoard");
+      board.innerHTML = "";
+      const sorted = [...records].sort((a, b) => {
+        const rank = riskRank(a) - riskRank(b);
+        if (rank) return rank;
+        return coveragePercent(scanFor(a)) - coveragePercent(scanFor(b));
+      });
+      for (const record of sorted) {
+        const scan = scanFor(record);
+        const pct = coveragePercent(scan);
+        const j = judgment(record);
+        const missing = scan?.missingFields?.slice(0, 5).join("、") || "无";
+        const unresolved = scan?.unresolvedTables?.length ? `；未找到：${scan.unresolvedTables.join("、")}` : "";
+        const tables = sourceTableSummary(record, scan);
+        const joinKey = joinKeySummary(scan);
+        const row = document.createElement("button");
+        row.className = "readiness-row";
+        row.innerHTML = `
+          <div class="readiness-id">${record.id}<span class="readiness-meta">${escapeHtml(record.priority || "")}</span></div>
+          <div class="readiness-title">
+            <strong>${escapeHtml(record.name)}</strong>
+            <span>${escapeHtml(record.reportPages || "")}</span>
+          </div>
+          <div>
+            <span class="readiness-meta">${escapeHtml(tables)}</span>
+            <div class="progress" style="--value:${pct}%"><span></span></div>
+            <span class="readiness-meta">${escapeHtml(joinKey)}</span>
+            <span class="readiness-meta">缺口：${escapeHtml(missing + unresolved)}</span>
+          </div>
+          <div><span class="status-pill ${judgmentClass(j)}">${escapeHtml(j)} · ${pct}%</span></div>
+        `;
+        row.addEventListener("click", () => {
+          selectedId = record.id;
+          activeView = "detail";
+          render();
+        });
+        board.appendChild(row);
+      }
+
+      const gapBoard = $("gapBoard");
+      gapBoard.innerHTML = "";
+      const gaps = sorted
+        .map((record) => ({ record, scan: scanFor(record) }))
+        .filter(({ record, scan }) => judgment(record) !== "基本满足" && (scan?.missingFields?.length || scan?.unresolvedTables?.length || !tableNames(record).trim()))
+        .slice(0, 8);
+      for (const item of gaps) {
+        const missing = item.scan?.missingFields?.slice(0, 6).join("、") || "未登记表名";
+        const unresolved = item.scan?.unresolvedTables?.length ? `未找到表：${item.scan.unresolvedTables.join("、")}` : "";
+        const node = document.createElement("div");
+        node.className = "compact-item";
+        node.innerHTML = `<strong>${item.record.id} · ${escapeHtml(item.record.name)}</strong><span>${escapeHtml([missing, unresolved].filter(Boolean).join("；"))}</span>`;
+        gapBoard.appendChild(node);
+      }
+      if (!gaps.length) {
+        gapBoard.innerHTML = `<div class="compact-item"><strong>暂无重点缺口</strong><span>当前扫描没有明显缺口。</span></div>`;
+      }
+
+      const relationBoard = $("relationBoard");
+      relationBoard.innerHTML = "";
+      const relations = (dashboard.relations || []).slice(0, 8);
+      for (const item of relations) {
+        const node = document.createElement("div");
+        node.className = "compact-item";
+        node.innerHTML = `<strong>${escapeHtml(item.sourceId)} · ${escapeHtml(item.relation)}</strong><span>${escapeHtml(item.table)} → ${escapeHtml(item.target)}；命中：${escapeHtml(item.hits)}</span>`;
+        relationBoard.appendChild(node);
+      }
+      if (!relations.length) {
+        relationBoard.innerHTML = `<div class="compact-item"><strong>暂无复用提示</strong><span>扫描后会显示一表多用和疑似放错。</span></div>`;
+      }
+    }
+
+    function renderChrome() {
+      const isProductLine = activeView === "productLine";
+      const isDashboard = activeView === "dashboard";
+      const isDetail = activeView === "detail";
+      $("productLineView").classList.toggle("hidden", !isProductLine);
+      $("dashboardView").classList.toggle("hidden", !isDashboard);
+      $("detailView").classList.toggle("hidden", !isDetail);
+      $("productLineViewBtn").classList.toggle("active", isProductLine);
+      $("dashboardViewBtn").classList.toggle("active", isDashboard);
+      $("detailViewBtn").classList.toggle("active", isDetail);
+      if (isProductLine) {
+        $("recordTitle").textContent = "多品线竞品分析";
+        $("recordSubtitle").textContent = "C1 销售事实 + C2 属性宽表 · 动态品线框架";
+      } else if (isDashboard) {
+        $("recordTitle").textContent = "数据准备度看板";
+        $("recordSubtitle").textContent = "Doris 表结构扫描";
+      }
+    }
+
+    function addChange(id, action, summary) {
+      state.changeLog = state.changeLog || [];
+      state.changeLog.push({
+        time: nowText(),
+        id,
+        action,
+        summary,
+        actor: "页面"
+      });
+    }
+
+    function saveForm(markChanged) {
+      const record = selectedRecord();
+      if (!record) return;
+      const before = JSON.stringify({
+        tableOrReport: record.tableOrReport,
+        confirmedSource: record.confirmedSource,
+        notes: record.notes
+      });
+      record.tableOrReport = $("tableOrReport").value;
+      record.confirmedSource = $("tableOrReport").value;
+      record.notes = $("notes").value;
+      record.sourceType = tableNames(record).trim() ? "Doris" : "";
+      if (!tableNames(record).trim()) {
+        record.status = "待确认";
+      } else if (record.status !== "需补充" && record.status !== "废弃") {
+        record.status = "已登记";
+      }
+      if (markChanged && before !== JSON.stringify({
+        tableOrReport: record.tableOrReport,
+        confirmedSource: record.confirmedSource,
+        notes: record.notes
+      })) {
+        record.updatedAt = nowText();
+        addChange(record.id, "登记表名", `${record.name}：${record.tableOrReport || "清空"}`);
+      }
+    }
+
+    function render() {
+      if (!selectedId) selectedId = dataRecords()[0]?.id;
+      fillForm(selectedRecord());
+      renderStats();
+      renderList();
+      renderProductLineDashboard();
+      renderDashboard();
+      renderChrome();
+    }
+
+    async function loadState() {
+      [state, dashboard] = await Promise.all([
+        api("/api/state"),
+        api("/api/dashboard")
+      ]);
+      await loadProductLineDashboard();
+      if (!selectedId) selectedId = dataRecords()[0]?.id;
+      render();
+      toast("已加载");
+    }
+
+    async function saveState(options = {}) {
+      saveForm(true);
+      state.metadata = state.metadata || {};
+      state.metadata.updatedAt = nowText();
+      await api("/api/state", { method: "POST", body: JSON.stringify(state) });
+      render();
+      if (!options.quiet) toast("已保存");
+    }
+
+    async function runScan() {
+      toast("扫描中");
+      const result = await api("/api/run-scan", { method: "POST", body: "{}" });
+      state = await api("/api/state");
+      dashboard = await api("/api/dashboard");
+      await loadProductLineDashboard();
+      render();
+      toast(result.generatedAt ? `扫描完成：${result.generatedAt}` : "扫描完成");
+    }
+
+    async function saveAndScan() {
+      await saveState({ quiet: true });
+      await runScan();
+    }
+
+    async function syncTracker() {
+      await saveState();
+      await api("/api/sync-tracker", { method: "POST", body: "{}" });
+      toast("已同步台账");
+    }
+
+    function safeAction(fn) {
+      fn().catch((error) => {
+        console.error(error);
+        toast(`操作失败：${error.message}`);
+      });
+    }
+
+    $("tableOrReport").addEventListener("input", () => {
+      saveForm(false);
+      renderStats();
+      $("statusTag").className = tagClass(selectedRecord());
+      $("statusTag").textContent = status(selectedRecord());
+      renderList();
+    });
+    $("notes").addEventListener("input", () => saveForm(false));
+    $("searchInput").addEventListener("input", renderList);
+    $("productLineViewBtn").addEventListener("click", () => {
+      saveForm(false);
+      activeView = "productLine";
+      render();
+    });
+    $("dashboardViewBtn").addEventListener("click", () => {
+      saveForm(false);
+      activeView = "dashboard";
+      render();
+    });
+    $("detailViewBtn").addEventListener("click", () => {
+      activeView = "detail";
+      render();
+    });
+    $("reloadBtn").addEventListener("click", () => safeAction(loadState));
+    $("saveBtn").addEventListener("click", () => safeAction(saveAndScan));
+    $("syncBtn").addEventListener("click", () => safeAction(syncTracker));
+    $("productLineSelect").addEventListener("change", () => safeAction(async () => {
+      selectedProductLine = $("productLineSelect").value;
+      await loadProductLineDashboard();
+      render();
+    }));
+    $("plLineFilter").addEventListener("change", renderProductLineDashboard);
+    $("plPriorityFilter").addEventListener("change", renderProductLineDashboard);
+    $("plStatusFilter").addEventListener("change", renderProductLineDashboard);
+
+    loadState().catch((error) => {
+      console.error(error);
+      toast(`加载失败：${error.message}`);
+    });
+  </script>
+</body>
+</html>

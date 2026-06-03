@@ -1,0 +1,2375 @@
+{
+  "generatedAt": "2026-05-14T08:54:48.187Z",
+  "sourceMode": "offline",
+  "sourceLabel": "离线数据 · 竞品双表优先",
+  "coverageSummary": {
+    "totalFields": 74,
+    "direct": 33,
+    "process": 29,
+    "missing": 12,
+    "coverageRate": 0.838
+  },
+  "modules": [
+    {
+      "id": "M1",
+      "name": "SKU / ASIN 主数据",
+      "priority": "P1",
+      "focus": "BT 主数据 + 竞品双表优先补齐 ASIN、品牌、胶体属性、颜色、容量、HEMA 和素材",
+      "stage": "第一轮",
+      "coverageRate": 0.85,
+      "anomalyCount": 9,
+      "counts": {
+        "total": 20,
+        "direct": 7,
+        "process": 10,
+        "missing": 3
+      },
+      "fields": [
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.1",
+          "name": "SKU",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T1 dim.dim_sku_product_df.msku / country_sku / warehouse_sku",
+          "sample": "FR004",
+          "note": "BT 内部 SKU 可直接取；竞品 T2 无内部 SKU，可置空或生成外部商品键"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.2",
+          "name": "ASIN",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T1.asin; T2.asin",
+          "sample": "B08NPQNQJ7",
+          "note": "BT 与竞品均有 ASIN"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.3",
+          "name": "产品名",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T1.materialName / onepage_name / product_details; T2.title",
+          "sample": "甲片BT-NT134AE全年01",
+          "note": "T1 更偏内部物料名；如需 Amazon 标题，T2.title 或外部抓取补强"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.4",
+          "name": "品牌",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T1.brand_name; T2.brand",
+          "sample": "beetles / Maychao",
+          "note": "BT 与竞品品牌字段均存在"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.5",
+          "name": "胶体细分",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.firstType / secondType / detailType; T2.color_gel_category_class / color_gel_sub_category",
+          "sample": "彩胶 / 混合套组 / 猫眼",
+          "note": "需映射到 8 类：纯色、猫眼、闪粉、螺纹、夜光、温变、透色、混合套"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.6",
+          "name": "颜色族",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.color_detail; T2.color_gel_color",
+          "sample": "Purple紫色 / Green绿色",
+          "note": "需归一到 Pink/White/Nude/Blue/Red/Purple/Green/Black/Brown/Other"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.7",
+          "name": "颜色支数",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.detailType / product_details; T2.color_gel_quantity",
+          "sample": "6色 / 20色",
+          "note": "解析数字并归并为 1色、6色、12色、20色、30+色"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.8",
+          "name": "价格段",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.listing_price_usd; T4.com_month_amz_sid_asin_ad_ASP",
+          "sample": "184.71",
+          "note": "需按阈值分箱；竞品主数据未见彩胶价格字段，可用月度 ASP 或第三方价格补齐"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.9",
+          "name": "容量",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.product_details / filling_qty / kit_filling_qty; T2.color_gel_net_volume",
+          "sample": "彩胶5ml*20",
+          "note": "T1 多为规格文本，需正则解析 ml/支数；T2 有容量字段但样例存在空值"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.10",
+          "name": "是否 HEMA",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.contains_HEMA; T2.color_gel_is_hema_free",
+          "sample": "是 / 否",
+          "note": "T1 是直接“是否含 HEMA”；T2 是 HEMA-free，需取反并统一口径"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.11",
+          "name": "是否 TPO",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现明确 TPO 字段",
+          "sample": "",
+          "note": "建议从合规/研发系统导出或人工维护"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.12",
+          "name": "是否一色一印",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T2.color_gel_one_color_one_impression; T1.has_t_mark 待确认",
+          "sample": "否",
+          "note": "竞品字段直接；BT 表未见明确同义字段，has_t_mark 语义需业务确认"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.13",
+          "name": "上市日期",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.listing_time / first_order_time / amazon_first_order_time; T2.utility_nail_application_date",
+          "sample": "2021-01-19 10:36:21",
+          "note": "BT 可取 listing_time；竞品彩胶上市日期未见稳定字段"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.14",
+          "name": "新老品标识",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T1.new_product_tag / product_status",
+          "sample": "老品",
+          "note": "T1 直接提供新品/老品状态"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.15",
+          "name": "图片 URL",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T1.main_image_url; T2.image_url",
+          "sample": "https://m.media-amazon.com/images/I/711WoSlu21S._SL75_.jpg",
+          "note": "T2 字段存在但部分彩胶样例为空"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.16",
+          "name": "产品链接",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.onepage_url; T1/T2.asin + country_code/site_id",
+          "sample": "B08NPQNQJ7",
+          "note": "onepage_url 多为空；建议按市场域名 + /dp/{asin} 生成 Amazon 链接"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.17",
+          "name": "配方版本",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.latest_bom / single_level_bom / multi_level_bom / final_version",
+          "sample": "3A01010201X002CP5AN1多级_V1.0",
+          "note": "字段更像 BOM/终版资料，作为配方版本前需研发确认口径"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.18",
+          "name": "替换进度",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现 HEMA/TPO 替换进度字段",
+          "sample": "",
+          "note": "建议合规项目表或研发变更台账补充"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.19",
+          "name": "适用市场",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T1.country_code / site_id; T2.country_code",
+          "sample": "US / EU",
+          "note": "可作为 US/EU/CA 等市场口径"
+        },
+        {
+          "module": "底座❶ SKU / ASIN 主数据",
+          "fieldNo": "1.20",
+          "name": "法规风险等级",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现风险等级字段",
+          "sample": "",
+          "note": "建议合规系统输出或人工风险评级"
+        }
+      ],
+      "samples": [
+        {
+          "title": "竞品销售信息优先起点样例",
+          "source": "dws.dws_pro_competition_product_sales_info_basic_df",
+          "rows": [
+            {
+              "s_date": "2024-01",
+              "asin": "B0BDQVTFGW",
+              "source_date": "穿戴甲",
+              "country_code": "US",
+              "first_type": "穿戴甲",
+              "second_type": "速干",
+              "detail_type": "288",
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": "https://m.media-amazon.com/images/I/71WhdJnaKlL._SX425_.jpg",
+              "title": "FANDAMEI Matte Press on Nails, 288PCS Almond Fake Nails Full Cover, Short Glue on Nails with Nail Glue, 12 Solid Color False Nails for Nail Art DIY"
+            },
+            {
+              "s_date": "2024-01",
+              "asin": "B0C4CXLMQM",
+              "source_date": "穿戴甲",
+              "country_code": "US",
+              "first_type": "穿戴甲",
+              "second_type": "UV",
+              "detail_type": "160",
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": "https://m.media-amazon.com/images/I/71Th3WOMI7L._SX569_.jpg",
+              "title": "BTArtboxnails Black French Press On Nails - XCOATTIPS French Series Short Square Nails, Soft Gel Nail Tips, French Tips Press On Nails Soak Off Acrylic Fake Nails Glue On Nails Nail Extension Set"
+            },
+            {
+              "s_date": "2024-01",
+              "asin": "B0BVMBNG1S",
+              "source_date": "穿戴甲",
+              "country_code": "US",
+              "first_type": "穿戴甲",
+              "second_type": "果冻胶",
+              "detail_type": "24pcs",
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": "https://m.media-amazon.com/images/I/61hgjcdu5LL._SY450_.jpg",
+              "title": "Artquee French Tip Press On Nails Short Clear Nude Oval Designs False Nail White Edge Glossy Reusable Stick on Nails Manicure for Women Fake Nails Art in 12 Sizes - 24pcs Nail Kit"
+            }
+          ]
+        },
+        {
+          "title": "竞品产品属性优先起点样例",
+          "source": "dws.dws_pro_competition_product_info_basic_df",
+          "rows": [
+            {
+              "s_date": "2023-07",
+              "asin": "B0BR5B9896",
+              "source_date": "功能胶",
+              "country_code": "US",
+              "first_type": null,
+              "second_type": null,
+              "detail_type": null,
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": null,
+              "title": null
+            },
+            {
+              "s_date": "2023-08",
+              "asin": "B0C4NZBH17",
+              "source_date": "功能胶",
+              "country_code": "US",
+              "first_type": null,
+              "second_type": null,
+              "detail_type": null,
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": null,
+              "title": null
+            },
+            {
+              "s_date": "2023-08",
+              "asin": "B0B8TNG4NJ",
+              "source_date": "功能胶",
+              "country_code": "US",
+              "first_type": null,
+              "second_type": null,
+              "detail_type": null,
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": null,
+              "title": null
+            }
+          ]
+        },
+        {
+          "title": "BT 彩胶主数据样例",
+          "source": "T1 dim.dim_sku_product_df",
+          "rows": [
+            {
+              "msku": "FR004",
+              "asin": "B08NPQNQJ7",
+              "brand_name": "beetles",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "6色",
+              "color_detail": "Purple紫色",
+              "listing_price_usd": "184.71",
+              "product_details": null,
+              "contains_HEMA": "是",
+              "has_t_mark": null,
+              "listing_time": "2021-01-19 10:36:21",
+              "new_product_tag": "老品",
+              "main_image_url": "https://m.media-amazon.com/images/I/711WoSlu21S._SL75_.jpg",
+              "onepage_url": null,
+              "final_version": null,
+              "product_status": "老品",
+              "site_id": "EU"
+            },
+            {
+              "msku": "FR043",
+              "asin": "B08P2NQY9N",
+              "brand_name": "beetles",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "20色",
+              "color_detail": null,
+              "listing_price_usd": "395.89",
+              "product_details": null,
+              "contains_HEMA": "是",
+              "has_t_mark": null,
+              "listing_time": "2021-05-26 10:06:25",
+              "new_product_tag": "老品",
+              "main_image_url": "https://m.media-amazon.com/images/I/81+4V3Ju96S._SL75_.jpg",
+              "onepage_url": null,
+              "final_version": null,
+              "product_status": "老品",
+              "site_id": "EU"
+            },
+            {
+              "msku": "BT-CL308EU-1",
+              "asin": "B0C4GL1RBR",
+              "brand_name": "beetles",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "20色",
+              "color_detail": null,
+              "listing_price_usd": "599.96",
+              "product_details": "\"5ml彩胶*20支\n7.5ml 磨砂封层*1支\n7.5ml 亮面封层*1支\n7.5ml 底胶*1支\"",
+              "contains_HEMA": "是",
+              "has_t_mark": null,
+              "listing_time": "2023-11-25 12:14:52",
+              "new_product_tag": "老品",
+              "main_image_url": "https://m.media-amazon.com/images/I/713+QuNKSNL._SL75_.jpg",
+              "onepage_url": null,
+              "final_version": null,
+              "product_status": "老品",
+              "site_id": "EU"
+            },
+            {
+              "msku": "BT-CL308EU-2",
+              "asin": "B0DB5DLV66",
+              "brand_name": "beetles",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "20色",
+              "color_detail": null,
+              "listing_price_usd": "225.99",
+              "product_details": "彩胶5ml*20\n封层7.5ml*1  \n底胶7.5ml*1\n磨砂封层7.5ml*1\r\n",
+              "contains_HEMA": "是",
+              "has_t_mark": "是",
+              "listing_time": "2025-02-19 04:28:55",
+              "new_product_tag": null,
+              "main_image_url": "https://m.media-amazon.com/images/I/71CJd3Vbs0L._SL75_.jpg",
+              "onepage_url": null,
+              "final_version": null,
+              "product_status": "老品",
+              "site_id": "EU"
+            },
+            {
+              "msku": "BT-CL953EU",
+              "asin": "B0DHXNS64N",
+              "brand_name": "beetles",
+              "firstType": "彩胶",
+              "secondType": "纯色",
+              "detailType": "1色",
+              "color_detail": null,
+              "listing_price_usd": null,
+              "product_details": "彩胶15ml*1",
+              "contains_HEMA": "是",
+              "has_t_mark": "否",
+              "listing_time": null,
+              "new_product_tag": null,
+              "main_image_url": null,
+              "onepage_url": null,
+              "final_version": null,
+              "product_status": null,
+              "site_id": "EU"
+            }
+          ]
+        }
+      ],
+      "prioritySourceTables": [
+        "dws.dws_pro_competition_product_sales_info_basic_df",
+        "dws.dws_pro_competition_product_info_basic_df"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "月度销售 / 利润",
+      "priority": "P1",
+      "focus": "月度销额、销量、ASP、订单、净销售额、毛利",
+      "stage": "第一轮",
+      "coverageRate": 1,
+      "anomalyCount": 3,
+      "counts": {
+        "total": 11,
+        "direct": 9,
+        "process": 2,
+        "missing": 0
+      },
+      "fields": [
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.1",
+          "name": "月份",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T3.statistical_time",
+          "sample": "2025-05-01",
+          "note": "按月字段，可格式化为 YYYY-MM"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.2",
+          "name": "SKU / ASIN",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T3.sku; T3.asin",
+          "sample": "BT-CL1004EU / B0CGZ4WKXG",
+          "note": "可关联底座❶"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.3",
+          "name": "销额",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T3.sales_revenue",
+          "sample": "33.67474308",
+          "note": "月度销售额字段直接存在"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.4",
+          "name": "销量",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T3.sales_volume",
+          "sample": "1",
+          "note": "月度销量字段直接存在"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.5",
+          "name": "ASP",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T3.sales_revenue / T3.sales_volume",
+          "sample": "33.67474308 / 1",
+          "note": "sales_revenue ÷ sales_volume，需处理销量为 0"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.6",
+          "name": "订单数",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T3.order_count",
+          "sample": "1.00000000",
+          "note": "月度订单数量直接存在"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.7",
+          "name": "GMV",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T3.sales_revenue / sales_return / total_income",
+          "sample": "33.67474308",
+          "note": "需确认 GMV 是否为退款前商品销售额；可用 sales_revenue + 退货还原或按业务口径取 sales_revenue"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.8",
+          "name": "退款/退货金额",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T3.sales_return / shipping_revenue_refund / promotion_discount_refund",
+          "sample": "0E-8",
+          "note": "退货相关字段存在，是否合并多退款项需口径确认"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.9",
+          "name": "净销售额（NCM）",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T3.total_income",
+          "sample": "33.67474308",
+          "note": "可作为扣减/调整后的收入口径，需与财务 NCM 定义复核"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.10",
+          "name": "毛利",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T3.gross_profit",
+          "sample": "22.38023192",
+          "note": "字段直接存在"
+        },
+        {
+          "module": "底座❷ 月度销售事实表",
+          "fieldNo": "2.11",
+          "name": "利润率",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T3.gross_profit_rate",
+          "sample": "0.66460078",
+          "note": "字段直接存在；也可 gross_profit ÷ sales_revenue 复算校验"
+        }
+      ],
+      "samples": [
+        {
+          "title": "销售利润样例",
+          "source": "T3 dws.dws_profit_month_realtime_report_di",
+          "rows": [
+            {
+              "statistical_time": "2025-05-01",
+              "sku": "BT-CL573AU",
+              "asin": "B0BWF1HMMK",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "6色",
+              "sales_volume": "0",
+              "sales_revenue": "0E-8",
+              "sales_return": "0E-8",
+              "total_income": "0E-8",
+              "gross_profit": "0E-8",
+              "gross_profit_rate": "0E-8",
+              "order_count": "0E-8",
+              "total_on_site_ad_spend": "0E-8"
+            },
+            {
+              "statistical_time": "2025-05-01",
+              "sku": "BT-CL1004EU",
+              "asin": "B0CGZ4WKXG",
+              "firstType": "彩胶",
+              "secondType": "纯色",
+              "detailType": "25色",
+              "sales_volume": "1",
+              "sales_revenue": "33.67474308",
+              "sales_return": "0E-8",
+              "total_income": "33.67474308",
+              "gross_profit": "22.38023192",
+              "gross_profit_rate": "0.66460078",
+              "order_count": "1.00000000",
+              "total_on_site_ad_spend": "0E-8"
+            },
+            {
+              "statistical_time": "2025-05-01",
+              "sku": "BT-ST245EU",
+              "asin": "B0CH39NDFX",
+              "firstType": "彩胶初学者套装",
+              "secondType": "F13灯套装",
+              "detailType": "F13美甲灯+55色",
+              "sales_volume": "1",
+              "sales_revenue": "45.84701908",
+              "sales_return": "0E-8",
+              "total_income": "45.84701908",
+              "gross_profit": "35.71746834",
+              "gross_profit_rate": "0.77905792",
+              "order_count": "1.00000000",
+              "total_on_site_ad_spend": "0E-8"
+            },
+            {
+              "statistical_time": "2025-05-01",
+              "sku": "BT-FK025CA",
+              "asin": "B0CHBD4HBD",
+              "firstType": "功能胶",
+              "secondType": "功能胶套组",
+              "detailType": "构建胶+胶水",
+              "sales_volume": "6",
+              "sales_revenue": "86.95017054",
+              "sales_return": "0E-8",
+              "total_income": "90.17618570",
+              "gross_profit": "52.51513998",
+              "gross_profit_rate": "3.51383894",
+              "order_count": "6.00000000",
+              "total_on_site_ad_spend": "-0.03749689"
+            },
+            {
+              "statistical_time": "2025-05-01",
+              "sku": "BT-LG022CA",
+              "asin": "B0BYNWSTJJ",
+              "firstType": "款式创作",
+              "secondType": "拉线胶",
+              "detailType": "1色",
+              "sales_volume": "1",
+              "sales_revenue": "7.96717004",
+              "sales_return": "0E-8",
+              "total_income": "7.96717004",
+              "gross_profit": "3.47244023",
+              "gross_profit_rate": "0.43584198",
+              "order_count": "1.00000000",
+              "total_on_site_ad_spend": "-0.13774584"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "市场 / 竞品",
+      "priority": "P2",
+      "focus": "竞品双表优先承接销售、价格、排名、评分、评论数和产品属性，再用 T4/T5/T6 补市场/搜索指标",
+      "stage": "第二轮",
+      "coverageRate": 0.75,
+      "anomalyCount": 7,
+      "counts": {
+        "total": 12,
+        "direct": 4,
+        "process": 5,
+        "missing": 3
+      },
+      "fields": [
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.1",
+          "name": "月份",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T4.time_day / year_month",
+          "sample": "2023-01-01",
+          "note": "建议使用 time_day 派生 YYYY-MM，year_month 样例仅为 1"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.2",
+          "name": "细分类目",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T4.firstType / secondType / detailType",
+          "sample": "彩胶 / 纯色 / 6色",
+          "note": "市场细分字段直接存在"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.3",
+          "name": "品牌",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T4.brand_id / brand_name",
+          "sample": "BT / beetles",
+          "note": "字段存在；但查询未发现 brand_id 非 BT 的行，竞品覆盖不足"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.4",
+          "name": "ASIN",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T4.asin",
+          "sample": "B08H5F38W4",
+          "note": "ASIN 字段直接存在"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.5",
+          "name": "市场销额",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=ato_month_amz_sid_asin_ad_SalesAmount -> metrics_value",
+          "sample": "128.70000000",
+          "note": "T4 是指标行表，需透视；当前指标名为店铺/ASIN/广告口径，不是完整市场口径"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.6",
+          "name": "市场销量",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=ato_month_amz_sid_asin_ad_Sales -> metrics_value",
+          "sample": "字段存在于指标代码",
+          "note": "需按 metrics_code 透视；市场/竞品口径需另校验"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.7",
+          "name": "市占率",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现 share/市占相关 metrics_code",
+          "sample": "",
+          "note": "需第三方市场数据或由品牌销额/总市场销额计算"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.8",
+          "name": "YoY 增长率",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现 YoY/同比字段",
+          "sample": "",
+          "note": "可由同口径历史月份销售额自算，但需先有完整市场销额"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.9",
+          "name": "ASP",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=com_month_amz_sid_asin_ad_ASP -> metrics_value",
+          "sample": "USD",
+          "note": "需透视 T4 指标行"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.10",
+          "name": "Top 排名",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现 rank/top metrics_code",
+          "sample": "",
+          "note": "需 BSR/类目排名/第三方市场工具补充"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.11",
+          "name": "图片 URL",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T1.main_image_url; T2.image_url",
+          "sample": "https://m.media-amazon.com/images/I/711WoSlu21S._SL75_.jpg",
+          "note": "T4 无图片，需按 ASIN 关联主数据/竞品信息"
+        },
+        {
+          "module": "底座❸ 市场/竞品表",
+          "fieldNo": "3.12",
+          "name": "产品链接",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.asin + country/site; T1.onepage_url",
+          "sample": "B08H5F38W4",
+          "note": "T4 无链接，需用 ASIN 构造 Amazon URL"
+        }
+      ],
+      "samples": [
+        {
+          "title": "竞品销售信息优先起点样例",
+          "source": "dws.dws_pro_competition_product_sales_info_basic_df",
+          "rows": [
+            {
+              "s_date": "2024-01",
+              "asin": "B0BDQVTFGW",
+              "source_date": "穿戴甲",
+              "country_code": "US",
+              "first_type": "穿戴甲",
+              "second_type": "速干",
+              "detail_type": "288",
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": "https://m.media-amazon.com/images/I/71WhdJnaKlL._SX425_.jpg",
+              "title": "FANDAMEI Matte Press on Nails, 288PCS Almond Fake Nails Full Cover, Short Glue on Nails with Nail Glue, 12 Solid Color False Nails for Nail Art DIY"
+            },
+            {
+              "s_date": "2024-01",
+              "asin": "B0C4CXLMQM",
+              "source_date": "穿戴甲",
+              "country_code": "US",
+              "first_type": "穿戴甲",
+              "second_type": "UV",
+              "detail_type": "160",
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": "https://m.media-amazon.com/images/I/71Th3WOMI7L._SX569_.jpg",
+              "title": "BTArtboxnails Black French Press On Nails - XCOATTIPS French Series Short Square Nails, Soft Gel Nail Tips, French Tips Press On Nails Soak Off Acrylic Fake Nails Glue On Nails Nail Extension Set"
+            },
+            {
+              "s_date": "2024-01",
+              "asin": "B0BVMBNG1S",
+              "source_date": "穿戴甲",
+              "country_code": "US",
+              "first_type": "穿戴甲",
+              "second_type": "果冻胶",
+              "detail_type": "24pcs",
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": "https://m.media-amazon.com/images/I/61hgjcdu5LL._SY450_.jpg",
+              "title": "Artquee French Tip Press On Nails Short Clear Nude Oval Designs False Nail White Edge Glossy Reusable Stick on Nails Manicure for Women Fake Nails Art in 12 Sizes - 24pcs Nail Kit"
+            }
+          ]
+        },
+        {
+          "title": "竞品产品属性优先起点样例",
+          "source": "dws.dws_pro_competition_product_info_basic_df",
+          "rows": [
+            {
+              "s_date": "2023-07",
+              "asin": "B0BR5B9896",
+              "source_date": "功能胶",
+              "country_code": "US",
+              "first_type": null,
+              "second_type": null,
+              "detail_type": null,
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": null,
+              "title": null
+            },
+            {
+              "s_date": "2023-08",
+              "asin": "B0C4NZBH17",
+              "source_date": "功能胶",
+              "country_code": "US",
+              "first_type": null,
+              "second_type": null,
+              "detail_type": null,
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": null,
+              "title": null
+            },
+            {
+              "s_date": "2023-08",
+              "asin": "B0B8TNG4NJ",
+              "source_date": "功能胶",
+              "country_code": "US",
+              "first_type": null,
+              "second_type": null,
+              "detail_type": null,
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": null,
+              "title": null
+            }
+          ]
+        },
+        {
+          "title": "市场/广告指标行样例",
+          "source": "T4 ads.ads_mkt_month_sid_asin_metrics_summary",
+          "rows": [
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B08H5F38W4",
+              "firstType": "彩胶",
+              "secondType": "纯色",
+              "detailType": "6色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "128.70000000",
+              "unit": "USD"
+            },
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B07X2YCNHZ",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "6色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "0E-8",
+              "unit": "USD"
+            },
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B0BXWTSMT4",
+              "firstType": "彩胶",
+              "secondType": "透色",
+              "detailType": "1色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "0E-8",
+              "unit": "USD"
+            },
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B0CCP8RQ14",
+              "firstType": "彩胶",
+              "secondType": "特色胶",
+              "detailType": "1色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "0E-8",
+              "unit": "USD"
+            },
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B0C6Q4F32T",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "20色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "0E-8",
+              "unit": "USD"
+            },
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B08BHQ3J2B",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "20色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "0E-8",
+              "unit": "USD"
+            },
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B0BGPRPG9Y",
+              "firstType": "彩胶",
+              "secondType": "特色胶",
+              "detailType": "6色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "0E-8",
+              "unit": "USD"
+            },
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B0BGPQNHLH",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "20色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "0E-8",
+              "unit": "USD"
+            },
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B0BGPMS5QB",
+              "firstType": "彩胶",
+              "secondType": "特色胶",
+              "detailType": "6色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "0E-8",
+              "unit": "USD"
+            },
+            {
+              "time_day": "2023-01-01 00:00:00",
+              "year_month": "1",
+              "brand_id": "BT",
+              "brand_name": "beetles",
+              "asin": "B07VVD816R",
+              "firstType": "彩胶",
+              "secondType": "纯色",
+              "detailType": "6色",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_value": "0E-8",
+              "unit": "USD"
+            }
+          ]
+        }
+      ],
+      "prioritySourceTables": [
+        "dws.dws_pro_competition_product_sales_info_basic_df",
+        "dws.dws_pro_competition_product_info_basic_df"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "广告 / 搜索漏斗",
+      "priority": "P2",
+      "focus": "竞品双表作为 ASIN/品牌/类目起点，T4/T5/T6 补广告、搜索词和 SOV",
+      "stage": "第二轮",
+      "coverageRate": 0.917,
+      "anomalyCount": 2,
+      "counts": {
+        "total": 12,
+        "direct": 2,
+        "process": 9,
+        "missing": 1
+      },
+      "fields": [
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.1",
+          "name": "曝光量（Impressions）",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=ato_month_amz_sid_asin_ad_Impressions",
+          "sample": "次",
+          "note": "T4 指标行需透视为宽表"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.2",
+          "name": "点击量（Clicks）",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=ato_month_amz_sid_asin_ad_Clicks",
+          "sample": "次",
+          "note": "T4 指标行需透视为宽表"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.3",
+          "name": "CTR",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=com_month_amz_sid_asin_ad_CTR",
+          "sample": "%",
+          "note": "可直接透视或 Clicks ÷ Impressions 复算"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.4",
+          "name": "CPC",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=com_month_amz_sid_asin_ad_CPC",
+          "sample": "USD",
+          "note": "可直接透视或 AdSpend ÷ Clicks 复算"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.5",
+          "name": "广告花费",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=ato_month_amz_sid_asin_ad_AdSpend; T3.total_on_site_ad_spend",
+          "sample": "USD",
+          "note": "T4 按 ASIN 指标透视；T3 可作月度汇总校验"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.6",
+          "name": "ACoS",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=com_month_amz_sid_asin_ad_ACOS",
+          "sample": "%",
+          "note": "T4 指标行需透视"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.7",
+          "name": "TACoS",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.AdSpend / T4.SalesAmount 或 T3.total_on_site_ad_spend / T3.sales_revenue",
+          "sample": "0E-8 / 33.67474308",
+          "note": "未发现 TACOS 直接指标，需计算"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.8",
+          "name": "关键词",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T5.searchWord; T6.keyword",
+          "sample": "chrome gel polish",
+          "note": "搜索词/关键词字段直接存在"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.9",
+          "name": "搜索量",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现明确 search volume 字段",
+          "sample": "",
+          "note": "T5 有 keyword_sales、minCount/maxCount，但语义不是搜索量；建议接 Amazon SQP/Brand Analytics/Pacvue"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.10",
+          "name": "SOV（搜索份额）",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T6.mobile_total_sov / mobile_paid_sov / mobile_organic_sov",
+          "sample": "0.0289",
+          "note": "Pacvue SOV 字段直接存在"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.11",
+          "name": "CVR",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=com_month_amz_sid_asin_ad_CVR 或 com_month_amz_sid_asin_ad_AdCVR",
+          "sample": "%",
+          "note": "需选择总 CVR 或广告 CVR 口径并透视"
+        },
+        {
+          "module": "底座❹ 广告/搜索漏斗表",
+          "fieldNo": "4.12",
+          "name": "Session（页面访问）",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T4.metrics_code=ato_month_amz_sid_asin_ad_SessionsTotal",
+          "sample": "次",
+          "note": "T4 指标行需透视"
+        }
+      ],
+      "samples": [
+        {
+          "title": "竞品销售信息优先起点样例",
+          "source": "dws.dws_pro_competition_product_sales_info_basic_df",
+          "rows": [
+            {
+              "s_date": "2024-01",
+              "asin": "B0BDQVTFGW",
+              "source_date": "穿戴甲",
+              "country_code": "US",
+              "first_type": "穿戴甲",
+              "second_type": "速干",
+              "detail_type": "288",
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": "https://m.media-amazon.com/images/I/71WhdJnaKlL._SX425_.jpg",
+              "title": "FANDAMEI Matte Press on Nails, 288PCS Almond Fake Nails Full Cover, Short Glue on Nails with Nail Glue, 12 Solid Color False Nails for Nail Art DIY"
+            },
+            {
+              "s_date": "2024-01",
+              "asin": "B0C4CXLMQM",
+              "source_date": "穿戴甲",
+              "country_code": "US",
+              "first_type": "穿戴甲",
+              "second_type": "UV",
+              "detail_type": "160",
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": "https://m.media-amazon.com/images/I/71Th3WOMI7L._SX569_.jpg",
+              "title": "BTArtboxnails Black French Press On Nails - XCOATTIPS French Series Short Square Nails, Soft Gel Nail Tips, French Tips Press On Nails Soak Off Acrylic Fake Nails Glue On Nails Nail Extension Set"
+            },
+            {
+              "s_date": "2024-01",
+              "asin": "B0BVMBNG1S",
+              "source_date": "穿戴甲",
+              "country_code": "US",
+              "first_type": "穿戴甲",
+              "second_type": "果冻胶",
+              "detail_type": "24pcs",
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": "https://m.media-amazon.com/images/I/61hgjcdu5LL._SY450_.jpg",
+              "title": "Artquee French Tip Press On Nails Short Clear Nude Oval Designs False Nail White Edge Glossy Reusable Stick on Nails Manicure for Women Fake Nails Art in 12 Sizes - 24pcs Nail Kit"
+            }
+          ]
+        },
+        {
+          "title": "竞品产品属性优先起点样例",
+          "source": "dws.dws_pro_competition_product_info_basic_df",
+          "rows": [
+            {
+              "s_date": "2023-07",
+              "asin": "B0BR5B9896",
+              "source_date": "功能胶",
+              "country_code": "US",
+              "first_type": null,
+              "second_type": null,
+              "detail_type": null,
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": null,
+              "title": null
+            },
+            {
+              "s_date": "2023-08",
+              "asin": "B0C4NZBH17",
+              "source_date": "功能胶",
+              "country_code": "US",
+              "first_type": null,
+              "second_type": null,
+              "detail_type": null,
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": null,
+              "title": null
+            },
+            {
+              "s_date": "2023-08",
+              "asin": "B0B8TNG4NJ",
+              "source_date": "功能胶",
+              "country_code": "US",
+              "first_type": null,
+              "second_type": null,
+              "detail_type": null,
+              "first_category": null,
+              "second_category": null,
+              "third_category": null,
+              "image_url": null,
+              "title": null
+            }
+          ]
+        },
+        {
+          "title": "T4 指标代码样例",
+          "source": "T4 ads.ads_mkt_month_sid_asin_metrics_summary",
+          "rows": [
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_CVR",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_总CVR",
+              "unit": "%"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_AdOrderCount",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_广告订单量",
+              "unit": "个"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_AdSpend",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_广告花费",
+              "unit": "USD"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_Clicks",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_点击次数",
+              "unit": "次"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_Clicks/Session",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_点击/session",
+              "unit": "%"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_CPA",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_CPA",
+              "unit": "USD"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_AdAvgOrderValue",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_广告订单均价",
+              "unit": "USD"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_SalesAmount",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销售额",
+              "unit": "USD"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_AdCVR",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_广告CVR",
+              "unit": "%"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_ACOAS",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_ACOAS",
+              "unit": "%"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_ASOAS",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_ASOAS",
+              "unit": "%"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_DOSalesAmount",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_直接+Other销售额",
+              "unit": "USD"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_Impressions",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_展示次数",
+              "unit": "次"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_SessionsTotal",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_sessionsTotal",
+              "unit": "次"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_OrderCount",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_订单量",
+              "unit": "个"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_DirectSalesAmount",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_直接销售额",
+              "unit": "USD"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_ROAS",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_ROAS",
+              "unit": "%"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_ACOS",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_ACOS",
+              "unit": "%"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_ASP",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_ASP",
+              "unit": "USD"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_Sales",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_销量",
+              "unit": "个"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_DirectOrderCount",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_直接订单量",
+              "unit": "个"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_OtherSalesAmount",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_Other销售额",
+              "unit": "USD"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_DOACOAS",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_ASOAS（直+other）",
+              "unit": "%"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_CTR",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_CTR",
+              "unit": "%"
+            },
+            {
+              "metrics_code": "ato_month_amz_sid_asin_ad_AdSalesAmount",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_广告销售额",
+              "unit": "USD"
+            },
+            {
+              "metrics_code": "com_month_amz_sid_asin_ad_CPC",
+              "metrics_name": "月_亚马逊_店铺_asin_广告_CPC",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "title": "搜索词销售样例",
+          "source": "T5 ads.ads_mkt_day_search_term_sales_amount_cmp_agg",
+          "rows": [
+            {
+              "sales_date": "2025-10-14",
+              "brand": "AZUREBEAUTY",
+              "searchWord": "chrome gel polish",
+              "brand_sales": "358.00",
+              "keyword_sales": "7416.00",
+              "brand_sales_share_percent": "0.04827",
+              "brand_sales_amount": "2126.52",
+              "keyword_sales_amount": "59978.98",
+              "brand_sales_amount_share_percent": "0.03545",
+              "oneTag": "彩胶",
+              "twoTag": "彩胶",
+              "threeTag": "",
+              "minCount": "776",
+              "maxCount": "14280"
+            },
+            {
+              "sales_date": "2025-10-14",
+              "brand": "COSCELIA",
+              "searchWord": "beetles gel polish kit with uv light",
+              "brand_sales": "156.00",
+              "keyword_sales": "11868.00",
+              "brand_sales_share_percent": "0.01314",
+              "brand_sales_amount": "4518.44",
+              "keyword_sales_amount": "261831.00",
+              "brand_sales_amount_share_percent": "0.01726",
+              "oneTag": "初学者套组",
+              "twoTag": "彩胶初学者套装",
+              "threeTag": "Beetles品牌词",
+              "minCount": "9814",
+              "maxCount": "7568"
+            },
+            {
+              "sales_date": "2025-10-14",
+              "brand": "COSCELIA",
+              "searchWord": "gel polish set",
+              "brand_sales": "148.00",
+              "keyword_sales": "11472.00",
+              "brand_sales_share_percent": "0.01290",
+              "brand_sales_amount": "4438.52",
+              "keyword_sales_amount": "198962.67",
+              "brand_sales_amount_share_percent": "0.02231",
+              "oneTag": "彩胶",
+              "twoTag": "彩胶",
+              "threeTag": "",
+              "minCount": "75792",
+              "maxCount": "2492668"
+            },
+            {
+              "sales_date": "2025-10-14",
+              "brand": "GAOY",
+              "searchWord": "nail color gel polish",
+              "brand_sales": "3553.00",
+              "keyword_sales": "18993.00",
+              "brand_sales_share_percent": "0.18707",
+              "brand_sales_amount": "35585.47",
+              "keyword_sales_amount": "232034.84",
+              "brand_sales_amount_share_percent": "0.15336",
+              "oneTag": "彩胶",
+              "twoTag": "彩胶",
+              "threeTag": "",
+              "minCount": "363",
+              "maxCount": "1196"
+            },
+            {
+              "sales_date": "2025-10-14",
+              "brand": "GAOY",
+              "searchWord": "builder gel polish",
+              "brand_sales": "2511.00",
+              "keyword_sales": "13438.00",
+              "brand_sales_share_percent": "0.18686",
+              "brand_sales_amount": "24052.89",
+              "keyword_sales_amount": "133791.41",
+              "brand_sales_amount_share_percent": "0.17978",
+              "oneTag": "构建美甲",
+              "twoTag": "构建胶",
+              "threeTag": "",
+              "minCount": "444",
+              "maxCount": "30720"
+            }
+          ]
+        },
+        {
+          "title": "Pacvue SOV 样例",
+          "source": "T6 ods.ods_pacvue_month_keyword_sov_di",
+          "rows": [
+            {
+              "start_date": "2025-01-01",
+              "end_date": "2025-01-31",
+              "keyword": "Chrismas gifts",
+              "sov_category": "NAIL POLISH",
+              "market": "US",
+              "brand": "Urban Accents",
+              "mobile_total_sov": "0.0289",
+              "mobile_paid_sov": "0.0000",
+              "mobile_organic_sov": "0.0649",
+              "rank": "291226",
+              "mobile_top10_sov": "0.0267"
+            },
+            {
+              "start_date": "2025-01-01",
+              "end_date": "2025-01-31",
+              "keyword": "Chrismas gifts",
+              "sov_category": "NAIL POLISH",
+              "market": "US",
+              "brand": "Mabel Swgglo",
+              "mobile_total_sov": "0.0318",
+              "mobile_paid_sov": "0.0000",
+              "mobile_organic_sov": "0.0713",
+              "rank": "291226",
+              "mobile_top10_sov": "0.0801"
+            },
+            {
+              "start_date": "2025-01-01",
+              "end_date": "2025-01-31",
+              "keyword": "Chrismas gifts",
+              "sov_category": "NAIL POLISH",
+              "market": "US",
+              "brand": "Burt's Bees",
+              "mobile_total_sov": "0.0330",
+              "mobile_paid_sov": "0.0031",
+              "mobile_organic_sov": "0.0702",
+              "rank": "291226",
+              "mobile_top10_sov": "0.0872"
+            },
+            {
+              "start_date": "2025-01-01",
+              "end_date": "2025-01-31",
+              "keyword": "Chrismas gifts",
+              "sov_category": "NAIL POLISH",
+              "market": "US",
+              "brand": "Eddie Bauer",
+              "mobile_total_sov": "0.0333",
+              "mobile_paid_sov": "0.0001",
+              "mobile_organic_sov": "0.0747",
+              "rank": "291226",
+              "mobile_top10_sov": "0.0154"
+            },
+            {
+              "start_date": "2025-01-01",
+              "end_date": "2025-01-31",
+              "keyword": "Chrismas gifts",
+              "sov_category": "NAIL POLISH",
+              "market": "US",
+              "brand": "jteman",
+              "mobile_total_sov": "0.0371",
+              "mobile_paid_sov": "0.0095",
+              "mobile_organic_sov": "0.0713",
+              "rank": "291226",
+              "mobile_top10_sov": "0.0869"
+            }
+          ]
+        }
+      ],
+      "prioritySourceTables": [
+        "dws.dws_pro_competition_product_sales_info_basic_df",
+        "dws.dws_pro_competition_product_info_basic_df"
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "成本 / 库存",
+      "priority": "P2",
+      "focus": "采购、头程、FBA、仓储、库存和 ROIC",
+      "stage": "第二轮",
+      "coverageRate": 0.6,
+      "anomalyCount": 5,
+      "counts": {
+        "total": 10,
+        "direct": 5,
+        "process": 1,
+        "missing": 4
+      },
+      "fields": [
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.1",
+          "name": "SKU / ASIN",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T7.sku; T1.msku/asin",
+          "sample": "BT-CL512-EU",
+          "note": "T7 有 SKU 无 ASIN，需关联 T1 映射 ASIN"
+        },
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.2",
+          "name": "月份",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T7.month",
+          "sample": "2024-11",
+          "note": "月字段直接存在"
+        },
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.3",
+          "name": "采购成本",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T7.productUnitCost / productTotalCost",
+          "sample": "1.6696",
+          "note": "单位与总采购成本均存在"
+        },
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.4",
+          "name": "头程费用",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T7.firstPassUnitCost / firstPassTotalCost",
+          "sample": "0.2436",
+          "note": "单位与总头程费用均存在"
+        },
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.5",
+          "name": "FBA/物流费",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T7.fbaFees",
+          "sample": "82.8000",
+          "note": "FBA 费用直接存在"
+        },
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.6",
+          "name": "仓储费",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T7.warehousingFee / generalStorageFree / thirdPartyStorageFee",
+          "sample": "2.8900",
+          "note": "可按费用科目合并仓储费"
+        },
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.7",
+          "name": "平均库存",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现月均库存数量字段",
+          "sample": "",
+          "note": "需 FBA/ERP/WMS 月度库存快照"
+        },
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.8",
+          "name": "库存金额",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现月均库存金额字段",
+          "sample": "",
+          "note": "可由月均库存 × 单位成本计算，但前提是补齐库存数量"
+        },
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.9",
+          "name": "周转次数",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现库存周转字段",
+          "sample": "",
+          "note": "可由销量/平均库存加工，但平均库存缺失"
+        },
+        {
+          "module": "底座❺ 成本/库存表",
+          "fieldNo": "5.10",
+          "name": "ROIC",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现投入资本/ROIC 字段",
+          "sample": "",
+          "note": "需库存资本或投入资本口径后计算"
+        }
+      ],
+      "samples": [
+        {
+          "title": "成本毛利样例",
+          "source": "T7 ods.ods_sqt_bi_bi_gross_margin_month_df",
+          "rows": [
+            {
+              "month": "2024-11",
+              "sku": "BT-CL512-EU",
+              "brand": "BT",
+              "salesMarket": "EU",
+              "shop": "beetles-DE",
+              "firstType": "甲油胶",
+              "secondType": "彩胶",
+              "firstCategory": "UV彩胶体系",
+              "secondCategory": "三步彩胶",
+              "thirdCategory": "胶体混合套组",
+              "productCommonName": "6色彩胶",
+              "productUnitCost": "1.6696",
+              "firstPassUnitCost": "0.2436",
+              "fbaFees": "82.8000",
+              "warehousingFee": "0.0000",
+              "generalStorageFree": "2.8900",
+              "salesCount": "24",
+              "salesAmount": "373.0100",
+              "returnAmount": "0.0000",
+              "totalRevenue": "391.8900",
+              "productTotalCost": "36.7311",
+              "firstPassTotalCost": "5.3589",
+              "operatingProfit": "199.4042",
+              "grossProfit": "0.5088"
+            },
+            {
+              "month": "2022-01",
+              "sku": "FR073",
+              "brand": "BT",
+              "salesMarket": "EU",
+              "shop": "beetles-SE",
+              "firstType": "甲油胶",
+              "secondType": "彩胶",
+              "firstCategory": "UV彩胶体系",
+              "secondCategory": "三步彩胶",
+              "thirdCategory": "胶体混合套组",
+              "productCommonName": "20色彩胶",
+              "productUnitCost": "6.9600",
+              "firstPassUnitCost": "9.2739",
+              "fbaFees": "46.7339",
+              "warehousingFee": "0.0000",
+              "generalStorageFree": "0.0000",
+              "salesCount": "1",
+              "salesAmount": "344.6122",
+              "returnAmount": "0.0000",
+              "totalRevenue": "344.6122",
+              "productTotalCost": "6.9600",
+              "firstPassTotalCost": "9.2739",
+              "operatingProfit": "217.7666",
+              "grossProfit": "0.0063"
+            },
+            {
+              "month": "2022-06",
+              "sku": "CL093_CA",
+              "brand": "BT",
+              "salesMarket": "CA & MX",
+              "shop": "beetles-CA",
+              "firstType": "甲油胶",
+              "secondType": "彩胶",
+              "firstCategory": "UV彩胶体系",
+              "secondCategory": "三步彩胶",
+              "thirdCategory": "胶体混合套组",
+              "productCommonName": "6色彩胶",
+              "productUnitCost": "2.0800",
+              "firstPassUnitCost": "3.6100",
+              "fbaFees": "95.1277",
+              "warehousingFee": "0.0000",
+              "generalStorageFree": "1.5589",
+              "salesCount": "21",
+              "salesAmount": "437.6438",
+              "returnAmount": "-18.7870",
+              "totalRevenue": "421.3760",
+              "productTotalCost": "41.6000",
+              "firstPassTotalCost": "72.2000",
+              "operatingProfit": "128.8731",
+              "grossProfit": "0.0000"
+            },
+            {
+              "month": "2022-07",
+              "sku": "UK089",
+              "brand": "BT",
+              "salesMarket": "UK",
+              "shop": "beetles-UK",
+              "firstType": "甲油胶",
+              "secondType": "彩胶",
+              "firstCategory": "UV彩胶体系",
+              "secondCategory": "三步彩胶",
+              "thirdCategory": "胶体混合套组",
+              "productCommonName": "6色彩胶",
+              "productUnitCost": "1.9200",
+              "firstPassUnitCost": "1.5073",
+              "fbaFees": "119.6261",
+              "warehousingFee": "0.0000",
+              "generalStorageFree": "42.3134",
+              "salesCount": "36",
+              "salesAmount": "429.0756",
+              "returnAmount": "-10.0697",
+              "totalRevenue": "398.6123",
+              "productTotalCost": "67.2000",
+              "firstPassTotalCost": "52.7549",
+              "operatingProfit": "47.5363",
+              "grossProfit": "0.0000"
+            },
+            {
+              "month": "2022-12",
+              "sku": "UK025",
+              "brand": "BT",
+              "salesMarket": "UK",
+              "shop": "beetles-UK",
+              "firstType": "甲油胶",
+              "secondType": "彩胶",
+              "firstCategory": "UV彩胶体系",
+              "secondCategory": "三步彩胶",
+              "thirdCategory": "胶体混合套组",
+              "productCommonName": "6色彩胶",
+              "productUnitCost": "1.8055",
+              "firstPassUnitCost": "0.6753",
+              "fbaFees": "135.4980",
+              "warehousingFee": "0.0000",
+              "generalStorageFree": "6.3918",
+              "salesCount": "41",
+              "salesAmount": "557.9315",
+              "returnAmount": "0.0000",
+              "totalRevenue": "563.2206",
+              "productTotalCost": "74.0264",
+              "firstPassTotalCost": "27.6892",
+              "operatingProfit": "203.5605",
+              "grossProfit": "0.0036"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "name": "VOC / 评论",
+      "priority": "P2",
+      "focus": "评论、星级、主题标签和风险投诉标记",
+      "stage": "第二轮",
+      "coverageRate": 0.889,
+      "anomalyCount": 1,
+      "counts": {
+        "total": 9,
+        "direct": 6,
+        "process": 2,
+        "missing": 1
+      },
+      "fields": [
+        {
+          "module": "底座❻ VOC / 评论表",
+          "fieldNo": "6.1",
+          "name": "ASIN",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T8.asin",
+          "sample": "B0F18RZN9H",
+          "note": "评论表直接提供 ASIN"
+        },
+        {
+          "module": "底座❻ VOC / 评论表",
+          "fieldNo": "6.2",
+          "name": "评论日期",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T8.evaluationTime / dateStart / dateEnd",
+          "sample": "2025-12-11",
+          "note": "evaluationTime 为评论时间字符串，建议转 date"
+        },
+        {
+          "module": "底座❻ VOC / 评论表",
+          "fieldNo": "6.3",
+          "name": "星级",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T8.level",
+          "sample": "5",
+          "note": "1-5 星评分字段存在"
+        },
+        {
+          "module": "底座❻ VOC / 评论表",
+          "fieldNo": "6.4",
+          "name": "评论文本",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T8.evaluation",
+          "sample": "Good Gel Nail polish variation...",
+          "note": "评论正文直接存在"
+        },
+        {
+          "module": "底座❻ VOC / 评论表",
+          "fieldNo": "6.5",
+          "name": "VOC 主题标签",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T8.bigType / smallType",
+          "sample": "色差 / 灼烧 皮疹 水泡",
+          "note": "已有人工/规则标签字段"
+        },
+        {
+          "module": "底座❻ VOC / 评论表",
+          "fieldNo": "6.6",
+          "name": "过敏/灼热标记",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T8.smallType / bigType / evaluation",
+          "sample": "灼烧 皮疹 水泡",
+          "note": "按 smallType/evaluation 关键词生成布尔标记"
+        },
+        {
+          "module": "底座❻ VOC / 评论表",
+          "fieldNo": "6.7",
+          "name": "固化问题标记",
+          "status": "🔧 需加工",
+          "statusKey": "process",
+          "source": "T8.smallType / bigType / evaluation",
+          "sample": "固化类关键词",
+          "note": "按“不干、固化、起皱、peel”等词典或 NLP 分类"
+        },
+        {
+          "module": "底座❻ VOC / 评论表",
+          "fieldNo": "6.8",
+          "name": "关联 SKU",
+          "status": "✅ 直接可用",
+          "statusKey": "direct",
+          "source": "T8.sku",
+          "sample": "BT-CL1358US",
+          "note": "评论表直接提供 SKU"
+        },
+        {
+          "module": "底座❻ VOC / 评论表",
+          "fieldNo": "6.9",
+          "name": "竞品评论标记",
+          "status": "❌ 缺失",
+          "statusKey": "missing",
+          "source": "未发现 brand/source/competitor 标记字段",
+          "sample": "",
+          "note": "当前 T8 看起来为 BT 评论；竞品评论需单独采集或在爬虫源头打标"
+        }
+      ],
+      "samples": [
+        {
+          "title": "评论 VOC 样例",
+          "source": "T8 ods.ods_sqt_bi_review_df",
+          "rows": [
+            {
+              "asin": "B0F18RZN9H",
+              "sku": "BT-CL1358US",
+              "firstType": "彩胶",
+              "secondType": "混合套组",
+              "detailType": "36色",
+              "productTitle": "Beetles Fall Gel Nail Kit, Mystic Wonderland Gel Polish Set, 36 Colors Burgundy Brown Orange Red Polish Kit with Base Coat Glossy Matte & Glitter Top Coat Soak Off UV Led Nails Gifts for Women",
+              "reviewTitle": "Review",
+              "evaluationTime": "2025-12-11",
+              "level": "5",
+              "evaluation": "Good Gel Nail polish variation gave it as a gift have heard great things about this as a gift would recommend buying it I’m going to have to get one for myself .🩷",
+              "bigType": null,
+              "smallType": null,
+              "siteName": "beetles-US",
+              "country": "美国"
+            },
+            {
+              "asin": "B08BL3DCR4",
+              "sku": "CL168",
+              "firstType": "彩胶",
+              "secondType": "纯色",
+              "detailType": "6色",
+              "productTitle": "Beetles Blue Green Gel Nail Polish Set, 6 Colors Misty Gray Dark Green Gel Polish Kit Baby Blue Nail Gel Polish Soak Off Uv LED Nail Lamp Gel DIY Home Nails Manicure Gifts for Women",
+              "reviewTitle": "Beware and Monitor for Reaction",
+              "evaluationTime": "2024-03-05",
+              "level": "1",
+              "evaluation": "At first, I was pleased with the performance of this gel nail polish, but unfortunately, it led to a severe allergic reaction. After a few uses, I experienced intense itching, hives, and skin peeling,",
+              "bigType": "过敏",
+              "smallType": "痒 皮疹 脱皮",
+              "siteName": "beetles-US",
+              "country": "美国"
+            },
+            {
+              "asin": "B0BGPT3XNW",
+              "sku": "CL556",
+              "firstType": "彩胶",
+              "secondType": "特色胶",
+              "detailType": "6色",
+              "productTitle": "Beetles Reflective Glitter Neon Gel Polish Set Summer 6 Colors Gel Nail Polish Set Nails Gel Blue Hot Pink Purple Soak Off Uv Led Gel Nail Polish Kit Nail Gift for Her",
+              "reviewTitle": "Very bright, rich colors",
+              "evaluationTime": "2024-09-18",
+              "level": "5",
+              "evaluation": "These colors are great. No need for a color base underneath. They are very sparkly and pretty all on their own and highly pigmented.",
+              "bigType": null,
+              "smallType": null,
+              "siteName": "beetles-US",
+              "country": "美国"
+            },
+            {
+              "asin": "B0C46VZZDZ",
+              "sku": "BT-NG032US",
+              "firstType": "功能胶",
+              "secondType": "胶水",
+              "detailType": "胶水1支",
+              "productTitle": "Beetles Gel Polish 9 in 1 Nail Glue with New Formula, 0.5 Fl Oz Super Strong Brush in Nail Gel Glue for False Nails Tips, Rhinestone, Base Gel, Blooming Gel, ect, UV Led Lamp Required",
+              "reviewTitle": ":(",
+              "evaluationTime": "2024-11-26",
+              "level": "1",
+              "evaluation": "I really wanted to try gel x nails, but these caused blistering around my nails. My skin was peeling around my nails, on one finger, the skin was peeling to the knuckle.",
+              "bigType": "过敏",
+              "smallType": "水泡 脱皮",
+              "siteName": "beetles-US",
+              "country": "美国"
+            },
+            {
+              "asin": "B0BD8LVDHJ",
+              "sku": "ST106",
+              "firstType": "彩胶初学者套装",
+              "secondType": "四指灯套装",
+              "detailType": "四指灯F5+6色",
+              "productTitle": "Beetles Gel Nail Polish Kit with Uv Light Starter Kit 6 Colors Soft Pink Nude White Gel with Base Gel Top Coat Cuticle Oils Nail Accessories for Girls Women Glitter Gel Polish Set Gift for Her",
+              "reviewTitle": "Does not do what it’s suppose to",
+              "evaluationTime": "2024-12-13",
+              "level": "1",
+              "evaluation": "The colors are pretty, but after following the instructions the polish peeled right off the next day! Dissatisfied with this product",
+              "bigType": "脱胶",
+              "smallType": "一天脱胶",
+              "siteName": "beetles-US",
+              "country": "美国"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "anomalies": [
+    {
+      "id": "A001",
+      "module": "SKU / ASIN 主数据",
+      "field": "1.11 是否 TPO",
+      "priority": "P0",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "合规/研发系统导出成分清单，或人工维护 SKU-ASIN 级 TPO 标记"
+    },
+    {
+      "id": "A002",
+      "module": "SKU / ASIN 主数据",
+      "field": "1.18 替换进度",
+      "priority": "P0",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "HEMA/TPO 替换项目台账、研发变更单、合规项目表"
+    },
+    {
+      "id": "A003",
+      "module": "SKU / ASIN 主数据",
+      "field": "1.20 法规风险等级",
+      "priority": "P0",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "合规规则引擎或人工评级：成分、市场、替换状态综合打分"
+    },
+    {
+      "id": "A004",
+      "module": "市场/竞品表",
+      "field": "3.7 市占率",
+      "priority": "P1",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "第三方市场数据、Amazon Brand Analytics/SQP、Pacvue，或品牌销额/市场总销额计算"
+    },
+    {
+      "id": "A005",
+      "module": "市场/竞品表",
+      "field": "3.8 YoY 增长率",
+      "priority": "P1",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "同口径历史月销售额自算；前提是补齐完整市场/竞品销额"
+    },
+    {
+      "id": "A006",
+      "module": "市场/竞品表",
+      "field": "3.10 Top 排名",
+      "priority": "P1",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "BSR/关键词排名/类目排名来源，如 Keepa、Helium 10、Pacvue 或自采集"
+    },
+    {
+      "id": "A007",
+      "module": "广告/搜索漏斗表",
+      "field": "4.9 搜索量",
+      "priority": "P1",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "Amazon Search Query Performance、Brand Analytics、Pacvue/第三方关键词工具"
+    },
+    {
+      "id": "A008",
+      "module": "成本/库存表",
+      "field": "5.7 平均库存",
+      "priority": "P1",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "FBA 库存报表、ERP/WMS 月度库存快照"
+    },
+    {
+      "id": "A009",
+      "module": "成本/库存表",
+      "field": "5.8 库存金额",
+      "priority": "P1",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "平均库存 × 单位成本；需先补库存数量"
+    },
+    {
+      "id": "A010",
+      "module": "成本/库存表",
+      "field": "5.9 周转次数",
+      "priority": "P2",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "销量或 COGS ÷ 平均库存；需先补库存数量/金额"
+    },
+    {
+      "id": "A011",
+      "module": "成本/库存表",
+      "field": "5.10 ROIC",
+      "priority": "P2",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "经营利润与投入资本口径；需库存资本、应收/应付或财务口径"
+    },
+    {
+      "id": "A012",
+      "module": "VOC / 评论表",
+      "field": "6.9 竞品评论标记",
+      "priority": "P1",
+      "status": "缺失",
+      "reason": "源表未发现可直接覆盖字段",
+      "suggestion": "竞品评论抓取表、评论采集源头 brand/source 打标，或 ASIN 关联竞品主数据"
+    },
+    {
+      "id": "A901",
+      "module": "市场 / 竞品",
+      "field": "竞品月度指标",
+      "priority": "P1",
+      "status": "异常/待确认",
+      "reason": "T4 未验证到非 BT 品牌记录；现改为优先从竞品销售表和竞品属性表起步，再补 T4 指标。",
+      "suggestion": "以 dws_pro_competition_product_sales_info_basic_df 做竞品销售/排名/评分起点，以 dws_pro_competition_product_info_basic_df 做竞品属性起点。"
+    },
+    {
+      "id": "A902",
+      "module": "市场 / 竞品",
+      "field": "T4 指标口径",
+      "priority": "P1",
+      "status": "需加工",
+      "reason": "T4 是 metrics_code + metrics_value 指标行表，不是宽表。",
+      "suggestion": "按 metrics_code 透视 SalesAmount、Sales、ASP、Impressions、Clicks、ACOS 等字段。"
+    },
+    {
+      "id": "A903",
+      "module": "月度销售 / 利润",
+      "field": "GMV / NCM",
+      "priority": "P1",
+      "status": "异常/待确认",
+      "reason": "GMV 是否为退款前口径、total_income 是否等同 NCM 需要财务确认。",
+      "suggestion": "保留 sales_revenue、sales_return、total_income 三列，做口径确认后再固定计算。"
+    },
+    {
+      "id": "A904",
+      "module": "VOC / 评论",
+      "field": "过敏/灼热与固化标记",
+      "priority": "P2",
+      "status": "需加工",
+      "reason": "T8 有 bigType/smallType/evaluation，但目标布尔标记需规则或 NLP 生成。",
+      "suggestion": "先用关键词词典生成标记，再抽样人工校验。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "C1",
+      "purpose": "竞品销售信息优先起点",
+      "table": "dws.dws_pro_competition_product_sales_info_basic_df",
+      "status": "可访问",
+      "fieldCount": 27,
+      "sampleRows": 5,
+      "sampleStatus": "已抽样",
+      "notes": "优先作为竞品销售、价格、ASP、季节和上架天数等市场信息起点。"
+    },
+    {
+      "id": "C2",
+      "purpose": "竞品产品属性优先起点",
+      "table": "dws.dws_pro_competition_product_info_basic_df",
+      "status": "可访问",
+      "fieldCount": 99,
+      "sampleRows": 5,
+      "sampleStatus": "已抽样",
+      "notes": "优先作为竞品 ASIN、品牌、标题、图片、胶体属性、颜色、容量、HEMA 和工艺属性起点。"
+    },
+    {
+      "id": "T1",
+      "purpose": "SKU/ASIN 主数据",
+      "table": "dim.dim_sku_product_df",
+      "status": "可访问",
+      "fieldCount": 158,
+      "sampleRows": 5,
+      "sampleStatus": "已抽样",
+      "notes": "DESCRIBE 与 SELECT LIMIT 5 已通过"
+    },
+    {
+      "id": "T3",
+      "purpose": "月度销售/利润",
+      "table": "dws.dws_profit_month_realtime_report_di",
+      "status": "可访问",
+      "fieldCount": 108,
+      "sampleRows": 5,
+      "sampleStatus": "已抽样",
+      "notes": "DESCRIBE 与 SELECT LIMIT 5 已通过"
+    },
+    {
+      "id": "T4",
+      "purpose": "市场/竞品月度指标",
+      "table": "ads.ads_mkt_month_sid_asin_metrics_summary",
+      "status": "可访问",
+      "fieldCount": 26,
+      "sampleRows": 5,
+      "sampleStatus": "已抽样",
+      "notes": "DESCRIBE 与 SELECT LIMIT 5 已通过"
+    },
+    {
+      "id": "T5",
+      "purpose": "搜索词日度汇总",
+      "table": "ads.ads_mkt_day_search_term_sales_amount_cmp_agg",
+      "status": "可访问",
+      "fieldCount": 36,
+      "sampleRows": 5,
+      "sampleStatus": "已抽样",
+      "notes": "DESCRIBE 与 SELECT LIMIT 5 已通过"
+    },
+    {
+      "id": "T6",
+      "purpose": "SOV（搜索份额）",
+      "table": "ods.ods_pacvue_month_keyword_sov_di",
+      "status": "可访问",
+      "fieldCount": 30,
+      "sampleRows": 5,
+      "sampleStatus": "已抽样",
+      "notes": "DESCRIBE 与 SELECT LIMIT 5 已通过"
+    },
+    {
+      "id": "T7",
+      "purpose": "成本/毛利",
+      "table": "ods.ods_sqt_bi_bi_gross_margin_month_df",
+      "status": "可访问",
+      "fieldCount": 67,
+      "sampleRows": 5,
+      "sampleStatus": "已抽样",
+      "notes": "DESCRIBE 与 SELECT LIMIT 5 已通过"
+    },
+    {
+      "id": "T8",
+      "purpose": "评论/VOC",
+      "table": "ods.ods_sqt_bi_review_df",
+      "status": "可访问",
+      "fieldCount": 43,
+      "sampleRows": 5,
+      "sampleStatus": "已抽样",
+      "notes": "DESCRIBE 与 SELECT LIMIT 5 已通过"
+    }
+  ],
+  "notes": [
+    "信息起点调整：所有竞品和市场相关信息优先从 dws.dws_pro_competition_product_sales_info_basic_df 与 dws.dws_pro_competition_product_info_basic_df 取数，再补 T4/T5/T6/T7/T8。",
+    "首版以数据底座准备度和可用样例为目标，不承诺完整经营月报。",
+    "缺失和异常口径必须显式展示，不用空白或默认 0 代替。",
+    "T4 需要按 metrics_code 透视后才能进入市场/广告宽表。"
+  ],
+  "prioritySources": [
+    {
+      "id": "C1",
+      "table": "dws.dws_pro_competition_product_sales_info_basic_df",
+      "purpose": "竞品销售信息优先起点",
+      "priority": "P0",
+      "status": "可访问",
+      "fieldCount": 27,
+      "sampleRows": 5,
+      "sample": [
+        {
+          "s_date": "2024-01",
+          "asin": "B0BDQVTFGW",
+          "source_date": "穿戴甲",
+          "country_code": "US",
+          "first_type": "穿戴甲",
+          "second_type": "速干",
+          "detail_type": "288",
+          "first_category": null,
+          "second_category": null,
+          "third_category": null,
+          "image_url": "https://m.media-amazon.com/images/I/71WhdJnaKlL._SX425_.jpg",
+          "title": "FANDAMEI Matte Press on Nails, 288PCS Almond Fake Nails Full Cover, Short Glue on Nails with Nail Glue, 12 Solid Color False Nails for Nail Art DIY"
+        },
+        {
+          "s_date": "2024-01",
+          "asin": "B0C4CXLMQM",
+          "source_date": "穿戴甲",
+          "country_code": "US",
+          "first_type": "穿戴甲",
+          "second_type": "UV",
+          "detail_type": "160",
+          "first_category": null,
+          "second_category": null,
+          "third_category": null,
+          "image_url": "https://m.media-amazon.com/images/I/71Th3WOMI7L._SX569_.jpg",
+          "title": "BTArtboxnails Black French Press On Nails - XCOATTIPS French Series Short Square Nails, Soft Gel Nail Tips, French Tips Press On Nails Soak Off Acrylic Fake Nails Glue On Nails Nail Extension Set"
+        },
+        {
+          "s_date": "2024-01",
+          "asin": "B0BVMBNG1S",
+          "source_date": "穿戴甲",
+          "country_code": "US",
+          "first_type": "穿戴甲",
+          "second_type": "果冻胶",
+          "detail_type": "24pcs",
+          "first_category": null,
+          "second_category": null,
+          "third_category": null,
+          "image_url": "https://m.media-amazon.com/images/I/61hgjcdu5LL._SY450_.jpg",
+          "title": "Artquee French Tip Press On Nails Short Clear Nude Oval Designs False Nail White Edge Glossy Reusable Stick on Nails Manicure for Women Fake Nails Art in 12 Sizes - 24pcs Nail Kit"
+        }
+      ],
+      "notes": "优先作为竞品销售、价格、ASP、季节和上架天数等市场信息起点。"
+    },
+    {
+      "id": "C2",
+      "table": "dws.dws_pro_competition_product_info_basic_df",
+      "purpose": "竞品产品属性优先起点",
+      "priority": "P0",
+      "status": "可访问",
+      "fieldCount": 99,
+      "sampleRows": 5,
+      "sample": [
+        {
+          "s_date": "2023-07",
+          "asin": "B0BR5B9896",
+          "source_date": "功能胶",
+          "country_code": "US",
+          "first_type": null,
+          "second_type": null,
+          "detail_type": null,
+          "first_category": null,
+          "second_category": null,
+          "third_category": null,
+          "image_url": null,
+          "title": null
+        },
+        {
+          "s_date": "2023-08",
+          "asin": "B0C4NZBH17",
+          "source_date": "功能胶",
+          "country_code": "US",
+          "first_type": null,
+          "second_type": null,
+          "detail_type": null,
+          "first_category": null,
+          "second_category": null,
+          "third_category": null,
+          "image_url": null,
+          "title": null
+        },
+        {
+          "s_date": "2023-08",
+          "asin": "B0B8TNG4NJ",
+          "source_date": "功能胶",
+          "country_code": "US",
+          "first_type": null,
+          "second_type": null,
+          "detail_type": null,
+          "first_category": null,
+          "second_category": null,
+          "third_category": null,
+          "image_url": null,
+          "title": null
+        }
+      ],
+      "notes": "优先作为竞品 ASIN、品牌、标题、图片、胶体属性、颜色、容量、HEMA 和工艺属性起点。"
+    }
+  ]
+}

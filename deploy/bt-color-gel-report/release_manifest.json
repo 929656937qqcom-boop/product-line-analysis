@@ -1,0 +1,10 @@
+﻿{
+    "generated_at":  "2026-05-26 14:18:17 +08:00",
+    "site_id":  "dd3ec5fd-137c-4ece-94ca-6eda59d10c16",
+    "source_html":  "bt_color_gel_template_v8_aligned.html",
+    "publish_dir":  "deploy/bt-color-gel-report",
+    "entry_file":  "index.html",
+    "sha256":  "A0F14595484C3C7C60F2D995C4F9ADCABAD59072D16A5AFAF0B95EDEDE3C181E",
+    "mode":  "production",
+    "manual_conclusions":  "netlify/functions/manual-conclusions.mjs"
+}
