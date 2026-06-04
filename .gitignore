@@ -27,6 +27,41 @@ bt_analysis_v1.db*
 offline/
 outputs/
 exports/
+deploy/bt-color-gel-report/
+
+# Generated root-level analysis snapshots and reports
+/*_analysis_report.html
+/*_analysis_report.md
+/*_analysis_results.json
+/*_m1_m2_results.json
+/bt_analysis_v1_results.json
+/bt_analysis_v1_m1_m2_report*
+/bt_color_gel_*.html
+/color_gel_*.csv
+/color_gel_*.html
+/color_gel_*.json
+/color_gel_*.md
+/competition_table_*.json
+/competition_table_*.md
+/db_*.json
+/dimension_standardization_*.json
+/dimension_standardization_*.md
+/inventory_*.csv
+/m1_m2_results*.json
+/m3_m5_analysis_report.md
+/m3_m5_results.json
+/nail_lamp_*.html
+/nail_lamp_*.json
+/nail_lamp_*.md
+/result_field_mapping.csv
+/result_field_mapping.md
+/source_*.json
+/bsr_nr_validation_checker.html
+/reference_template_v8.html
+
+# Local installer/tooling scratch files
+/datagrip-silent.config
+/winget-*.log
 
 # Local runtime scratch files
 .tmp_*
